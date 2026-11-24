@@ -1,0 +1,1593 @@
+<!--
+  AIESEC BIRTHDAY · 36 · Almaty — лендинг регистрации для Tilda (блок T123 «HTML-код»)
+  ─────────────────────────────────────────────────────────────────────────────────
+
+  КАК ПОДКЛЮЧИТЬ РЕГИСТРАЦИЮ (заявки идут в CRM / «Заявки» Tilda)
+  1. На эту же страницу добавьте блок формы Tilda: «Форма в попапе» (BF502N) или обычную форму (BF201N).
+     Если это попап — в его настройках «Ссылка для открытия попапа» = #popup:reg
+  2. В форме Tilda создайте поля типа «Поле ввода» (Input) с такими «Именами переменных»:
+        Name     — имя и фамилия
+        Contact  — Telegram или телефон
+        Email    — email
+        Role     — кто гость (мембер / алюмни / партнёр / гость)
+        Entity   — LC, департамент, роль (необязательно)
+        Ticket   — номер билета гостя (удобно для чек-ина на входе)
+     Обязательность полей в Tilda можно НЕ включать — проверку делает эта страница.
+     Не ставьте в настройках формы «редирект после успешной отправки».
+  3. Готово. Гость заполняет форму на странице, данные тихо уходят в форму Tilda,
+     после успешной отправки гость получает персональный билет.
+
+  Если поля с такими именами не найдены, но есть попап #popup:reg — кнопки просто откроют
+  стандартную форму Tilda (билет всё равно покажется после её отправки).
+  Если на странице нет ни того, ни другого (просмотр файла локально) — работает демо-режим.
+
+  ДАТА / МЕСТО / ДРЕСС-КОД / ПОЛЯ ФОРМЫ — объект CONFIG и массив FIELDS внизу файла.
+  SEO и OpenGraph на Tilda задаются в «Настройках страницы» (тексты-подсказки — в meta ниже).
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIESEC Birthday · 36 · Almaty</title>
+<meta name="description" content="AIESEC in Almaty празднует 36 лет. Один вечер, все поколения AIESEC. Регистрация в гостевой лист открыта.">
+<meta property="og:title" content="AIESEC Birthday · 36 — Tonight, you are part of the story">
+<meta property="og:description" content="Один вечер. Одна история. Все поколения AIESEC в Алматы. Получите своё приглашение.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#8e0f24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* Всё обёрнуто в .ab36 — стили не трогают Tilda и её формы */
+.ab36 {
+  --red: #b3122d;
+  --red-hi: #d92a46;
+  --red-deep: #6d0a1c;
+  --red-ink: #4a0715;
+  --blue: #037ef3;
+  --blue-bg: #0a6ee0;
+  --blue-deep: #0848a8;
+  --navy: #0a2463;
+  --gold: #ffc845;
+  --gold-hi: #ffe39a;
+  --gold-deep: #e0a21a;
+  --cream: #fff4e1;
+  --cream-2: #fbe5c3;
+  --ink: #2a0a12;
+  --ink-2: rgba(42, 10, 18, 0.74);
+  --on-dark: #fff6e8;
+  --on-dark-2: rgba(255, 246, 232, 0.82);
+  --error: #d62839;
+  --ok: #0a8f5a;
+
+  --gut: clamp(16px, 5vw, 64px);
+  --max: 1240px;
+  --sec: clamp(88px, 10vw, 148px);
+  --navh: 64px;
+  --f-d: 'Oswald', 'Arial Narrow', 'Roboto Condensed', Impact, sans-serif;
+  --f-b: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --e-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --e-io: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --velvet: repeating-linear-gradient(90deg,
+      rgba(0,0,0,0.30) 0px, rgba(0,0,0,0.05) 14px, rgba(255,255,255,0.09) 26px,
+      rgba(0,0,0,0.05) 38px, rgba(0,0,0,0.30) 52px);
+
+  position: relative;
+  background: var(--red);
+  color: var(--on-dark);
+  font-family: var(--f-b);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.ab36 *, .ab36 *::before, .ab36 *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.ab36 [hidden] { display: none !important; }
+.ab36 a { color: inherit; text-decoration: none; }
+.ab36 svg { display: block; }
+.ab36 button, .ab36 input { font: inherit; color: inherit; }
+.ab36 button { background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ab36 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.ab36 .on-light :focus-visible { outline-color: var(--blue); }
+.ab36 .sr { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; display: block; }
+
+/* ── primitives ── */
+.ab36 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); position: relative; z-index: 3; }
+.ab36 .sec { padding: var(--sec) 0; position: relative; overflow: hidden; }
+.ab36 .on-light { color: var(--ink); }
+.ab36 .scene {
+  display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  font-family: var(--f-d); font-size: 14px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+  margin-bottom: 22px;
+}
+.ab36 .scene b {
+  font-weight: 600; padding: 5px 10px 4px; border-radius: 4px;
+  background: var(--gold); color: var(--red-ink);
+}
+.ab36 .on-light .scene b { background: var(--red); color: var(--gold); }
+.ab36 .h2 {
+  font-family: var(--f-d); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(52px, 8.6vw, 128px); line-height: 0.9; letter-spacing: -0.005em;
+}
+.ab36 .h2 .y { color: var(--gold); }
+.ab36 .h2 .r { color: var(--red); }
+.ab36 .h2 .b { color: var(--blue); }
+.ab36 .ru { display: block; margin-top: 14px; font-size: 15px; font-weight: 700; letter-spacing: 0.06em; opacity: 0.8; }
+.ab36 .lead { font-size: clamp(16px, 1.35vw, 19px); line-height: 1.7; max-width: 36em; }
+.ab36 .lead + .lead { margin-top: 1em; }
+
+/* ── ticket button (main CTA) ── */
+.ab36 .tbtn { display: inline-flex; position: relative; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 10px 22px rgba(60, 0, 12, 0.45)); transition: filter .3s, transform .4s var(--e-out); }
+.ab36 .tbtn-body {
+  --stub: 64px;
+  position: relative; display: flex; align-items: stretch; min-height: 64px; overflow: hidden; border-radius: 6px;
+  background: var(--gold); color: var(--red-ink);
+  -webkit-mask: radial-gradient(circle 8px at calc(100% - var(--stub)) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle 8px at calc(100% - var(--stub)) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle 8px at calc(100% - var(--stub)) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle 8px at calc(100% - var(--stub)) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+  transition: background .3s;
+}
+.ab36 .tbtn-body::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.85), transparent);
+  transform: skewX(-20deg); pointer-events: none;
+}
+.ab36 .tbtn-main {
+  display: flex; align-items: center; gap: 12px; padding: 0 28px 0 30px; white-space: nowrap;
+  font-family: var(--f-d); font-size: 18px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.ab36 .tbtn-stub { width: var(--stub); flex-shrink: 0; display: grid; place-items: center; border-left: 2px dashed rgba(74, 7, 21, 0.35); }
+.ab36 .tbtn-stub svg { width: 22px; height: 22px; transition: transform .5s var(--e-out); }
+.ab36 .tbtn:hover { transform: translateY(-2px); filter: drop-shadow(0 16px 28px rgba(60, 0, 12, 0.5)); }
+.ab36 .tbtn:hover .tbtn-body { background: var(--gold-hi); }
+.ab36 .tbtn:hover .tbtn-body::after { left: 130%; transition: left .9s var(--e-out); }
+.ab36 .tbtn:hover .tbtn-stub svg { transform: translateX(3px) rotate(-10deg); }
+.ab36 .tbtn:active { transform: translateY(0) scale(0.98); }
+.ab36 .tbtn--red .tbtn-body { background: var(--red); color: var(--gold); }
+.ab36 .tbtn--red .tbtn-stub { border-left-color: rgba(255, 200, 69, 0.45); }
+.ab36 .tbtn--red:hover .tbtn-body { background: var(--red-hi); }
+.ab36 .tbtn[disabled] { cursor: not-allowed; transform: none; }
+.ab36 .tbtn[disabled] .tbtn-body { opacity: 0.6; }
+
+/* ── NAV ── */
+.ab36 .nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900; height: var(--navh);
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 0 var(--gut);
+  background: rgba(74, 7, 21, 0.92);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: inset 0 -2px 0 var(--gold-deep);
+}
+.ab36 .logo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--f-d); font-weight: 700; font-size: 20px; letter-spacing: 0.06em; }
+.ab36 .logo-36 {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--blue); color: #fff; font-size: 14px; letter-spacing: 0; box-shadow: 0 0 0 2px var(--gold);
+}
+.ab36 .nav-links { display: flex; gap: clamp(18px, 2.4vw, 36px); list-style: none; }
+.ab36 .nav-links a { font-family: var(--f-d); font-size: 15px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-2); padding: 10px 0; transition: color .25s; }
+.ab36 .nav-links a:hover { color: var(--gold); }
+.ab36 .nav-cta {
+  display: inline-flex; align-items: center; min-height: 42px; padding: 0 18px; border-radius: 6px;
+  background: var(--gold); color: var(--red-ink);
+  font-family: var(--f-d); font-size: 15px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  transition: background .25s, transform .3s var(--e-out);
+}
+.ab36 .nav-cta:hover { background: var(--gold-hi); transform: translateY(-1px); }
+
+/* ── HERO: theatre ── */
+.ab36 .hero {
+  position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  padding: calc(var(--navh) + 72px) 0 72px;
+  background:
+    radial-gradient(60% 55% at 50% 42%, rgba(255, 196, 120, 0.42), transparent 70%),
+    var(--velvet) 0 0 / 52px 100%,
+    linear-gradient(180deg, #8e0f24, #b3122d 55%, #7a0c1f);
+}
+.ab36 .beam {
+  position: absolute; bottom: -6%; width: 46vw; height: 120%; z-index: 1; pointer-events: none;
+  background: conic-gradient(from -12deg at 50% 100%, transparent 0deg, rgba(220, 238, 255, 0.28) 6deg, rgba(220, 238, 255, 0.10) 12deg, transparent 18deg);
+  -webkit-mask: linear-gradient(to top, #000 20%, transparent 95%); mask: linear-gradient(to top, #000 20%, transparent 95%);
+  transform-origin: 50% 100%;
+}
+.ab36 .beam--l { left: 2vw; transform: rotate(-22deg); animation: ab36-sweep-l 7s var(--e-io) infinite alternate; }
+.ab36 .beam--r { right: 2vw; transform: rotate(22deg); animation: ab36-sweep-r 8s var(--e-io) infinite alternate; }
+@keyframes ab36-sweep-l { to { transform: rotate(8deg); } }
+@keyframes ab36-sweep-r { to { transform: rotate(-6deg); } }
+.ab36 .carpet {
+  position: absolute; left: 50%; bottom: 0; z-index: 1; width: min(160vw, 1800px); height: 34%;
+  transform: translateX(-50%); pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(0,0,0,0.0), rgba(0,0,0,0.25)),
+    linear-gradient(90deg, var(--gold) 0 3px, transparent 3px calc(100% - 3px), var(--gold) calc(100% - 3px)) ,
+    linear-gradient(to top, #e2233f, #b3122d);
+  clip-path: polygon(42% 0, 58% 0, 80% 100%, 20% 100%);
+}
+.ab36 .carpet::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, transparent, rgba(80, 0, 14, 0.55));
+}
+.ab36 .valance {
+  position: absolute; top: var(--navh); left: 0; right: 0; z-index: 6; height: clamp(40px, 6vw, 64px); pointer-events: none;
+  background: var(--velvet) 0 0 / 40px 100%, linear-gradient(#6d0a1c, #9a1028);
+  box-shadow: 0 10px 24px rgba(40, 0, 8, 0.45);
+}
+.ab36 .valance::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 12px;
+  background:
+    linear-gradient(var(--gold), var(--gold-deep)) top / 100% 4px no-repeat,
+    repeating-linear-gradient(90deg, var(--gold-deep) 0 2px, transparent 2px 6px) bottom / 100% 8px no-repeat;
+}
+.ab36 .curtain {
+  position: absolute; top: 0; bottom: 0; z-index: 5; width: 56%; pointer-events: none;
+  background: var(--velvet) 0 0 / 46px 100%, linear-gradient(90deg, #7a0c1f, #a5112a 50%, #7a0c1f);
+  transition: transform 1.9s var(--e-io);
+}
+.ab36 .curtain--l { left: 0; transform: translateX(-82%); box-shadow: 14px 0 30px rgba(40, 0, 8, 0.5); }
+.ab36 .curtain--r { right: 0; transform: translateX(82%); box-shadow: -14px 0 30px rgba(40, 0, 8, 0.5); }
+.ab36 .curtain::after { /* tie-back */
+  content: ""; position: absolute; top: 58%; width: 26px; height: 46px; border-radius: 6px;
+  background: linear-gradient(var(--gold-hi), var(--gold-deep)); box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+.ab36 .curtain--l::after { right: 2%; }
+.ab36 .curtain--r::after { left: 2%; }
+.ab36.js:not(.c-open) .curtain--l, .ab36.js:not(.c-open) .curtain--r { transform: none; }
+
+.ab36 .hero-inner { position: relative; z-index: 3; width: 100%; max-width: 980px; padding: 0 calc(var(--gut) + 6vw); }
+
+/* marquee sign */
+.ab36 .sign {
+  position: relative; display: inline-block; padding: 24px; border-radius: 18px;
+  background: linear-gradient(#3a0610, #24030a);
+  box-shadow: 0 0 0 3px var(--gold-deep), 0 0 0 7px #3a0610, 0 30px 70px rgba(40, 0, 8, 0.55), 0 0 90px rgba(255, 200, 69, 0.25);
+}
+.ab36 .bulbs { position: absolute; inset: 0; pointer-events: none; }
+.ab36 .bulb {
+  position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffdf0, #ffe07a 40%, #f0a812 80%);
+  box-shadow: 0 0 8px 2px rgba(255, 210, 90, 0.85), 0 0 18px 4px rgba(255, 200, 69, 0.35);
+}
+.ab36.lit .bulb.a { animation: ab36-blink 1.1s steps(1) infinite; }
+.ab36.lit .bulb.b { animation: ab36-blink 1.1s steps(1) infinite .55s; }
+@keyframes ab36-blink { 50% { opacity: 0.35; box-shadow: none; } }
+.ab36 .sign-inner {
+  position: relative; border-radius: 8px; padding: clamp(18px, 3vw, 34px) clamp(22px, 4.4vw, 56px) clamp(20px, 3.2vw, 38px);
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(255, 255, 255, 0.22), transparent 70%),
+    linear-gradient(180deg, #1590ff, #037ef3 45%, #0858c4);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25), inset 0 -20px 40px rgba(0, 30, 90, 0.35);
+}
+.ab36 .sign-top {
+  font-family: var(--f-d); font-weight: 500; font-size: clamp(12px, 1.4vw, 16px); letter-spacing: 0.3em; text-transform: uppercase;
+  color: #fff; opacity: 0.92; margin-bottom: clamp(6px, 1vw, 12px);
+}
+.ab36 .sign-title { font-family: var(--f-d); font-weight: 700; text-transform: uppercase; line-height: 0.88; font-size: clamp(50px, min(10.4vw, 15vh), 132px); letter-spacing: 0.01em; }
+.ab36 .sign-title span { display: block; }
+.ab36 .sign-title .t1 { color: #fff; text-shadow: 0 0 22px rgba(255, 255, 255, 0.45), 0 4px 0 #0848a8; }
+.ab36 .sign-title .t2 { color: var(--gold); text-shadow: 0 0 26px rgba(255, 200, 69, 0.55), 0 4px 0 #a0640a; }
+.ab36 .burst {
+  position: absolute; top: clamp(-46px, -4vw, -30px); right: clamp(-46px, -4vw, -24px); z-index: 4;
+  width: clamp(92px, 12vw, 148px); aspect-ratio: 1;
+  display: grid; place-items: center; text-align: center;
+  background: var(--gold); color: var(--red-ink);
+  clip-path: polygon(50.0% 0.0%, 57.1% 9.6%, 67.1% 3.0%, 70.5% 14.5%, 82.1% 11.7%, 81.4% 23.6%, 93.3% 25.0%, 88.5% 36.0%, 99.2% 41.3%, 91.0% 50.0%, 99.2% 58.7%, 88.5% 64.0%, 93.3% 75.0%, 81.4% 76.4%, 82.1% 88.3%, 70.5% 85.5%, 67.1% 97.0%, 57.1% 90.4%, 50.0% 100.0%, 42.9% 90.4%, 32.9% 97.0%, 29.5% 85.5%, 17.9% 88.3%, 18.6% 76.4%, 6.7% 75.0%, 11.5% 64.0%, 0.8% 58.7%, 9.0% 50.0%, 0.8% 41.3%, 11.5% 36.0%, 6.7% 25.0%, 18.6% 23.6%, 17.9% 11.7%, 29.5% 14.5%, 32.9% 3.0%, 42.9% 9.6%);
+  transform: rotate(12deg); filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+  animation: ab36-wiggle 4s var(--e-io) infinite;
+}
+.ab36 .burst-in { font-family: var(--f-d); font-weight: 700; line-height: 0.85; text-transform: uppercase; }
+.ab36 .burst-in b { display: block; font-size: clamp(36px, 4.8vw, 58px); font-weight: 700; color: var(--red); }
+.ab36 .burst-in small { display: block; font-size: clamp(11px, 1.3vw, 15px); letter-spacing: 0.12em; }
+@keyframes ab36-wiggle { 50% { transform: rotate(4deg) scale(1.04); } }
+
+.ab36 .tagline {
+  margin-top: clamp(28px, 3.4vw, 40px);
+  font-family: var(--f-d); font-weight: 500; text-transform: uppercase; letter-spacing: 0.16em;
+  font-size: clamp(15px, 1.6vw, 20px); color: var(--on-dark);
+}
+.ab36 .tagline-ru { margin-top: 6px; font-size: 15px; color: var(--on-dark-2); }
+.ab36 .meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+.ab36 .meta > div {
+  display: flex; align-items: baseline; gap: 10px; padding: 9px 16px; border-radius: 8px;
+  background: rgba(60, 0, 14, 0.42); box-shadow: inset 0 0 0 1px rgba(255, 200, 69, 0.35);
+}
+.ab36 .meta dt { font-family: var(--f-d); font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+.ab36 .meta dd { font-weight: 700; font-size: 16px; }
+.ab36 .hero-actions { display: flex; align-items: center; justify-content: center; gap: 18px 28px; flex-wrap: wrap; margin-top: 30px; }
+.ab36 .countdown { display: flex; gap: 6px; align-items: flex-start; }
+.ab36 .flap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.ab36 .flap b {
+  position: relative; display: block; min-width: 50px; padding: 6px 6px 4px; border-radius: 6px;
+  font-family: var(--f-d); font-weight: 600; font-size: 30px; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums;
+  background: linear-gradient(#3a0610 50%, #2a040b 50%); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+.ab36 .flap b::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, 0.6); }
+.ab36 .flap span { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--on-dark-2); }
+
+/* opening sequence */
+.ab36.js .hero [data-seq] { opacity: 0; transform: translateY(16px); }
+.ab36.js .sign { opacity: 0; transform: scale(0.92); }
+.ab36.play .hero [data-seq], .ab36.play .sign { animation: ab36-in 1s var(--e-out) both; animation-delay: var(--sd, 0s); }
+@keyframes ab36-in { from { opacity: 0; transform: translateY(16px) scale(0.96); } to { opacity: 1; transform: none; } }
+.ab36 .flash { position: fixed; inset: 0; z-index: 960; pointer-events: none; background: #fffbf0; opacity: 0; }
+@keyframes ab36-flash { 0% { opacity: 0; } 5% { opacity: 0.6; } 16% { opacity: 0; } 32% { opacity: 0; } 36% { opacity: 0.38; } 50% { opacity: 0; } 100% { opacity: 0; } }
+
+/* reveal */
+.ab36.js .rv { opacity: 0; transform: translateY(22px); transition: opacity .9s var(--e-out), transform .9s var(--e-out); transition-delay: var(--d, 0s); }
+.ab36.js .rv.in { opacity: 1; transform: none; }
+
+/* ── TICKER ── */
+.ab36 .ticker { position: relative; z-index: 4; overflow: hidden; white-space: nowrap; background: var(--gold); color: var(--red-ink); box-shadow: inset 0 3px 0 var(--gold-deep), inset 0 -3px 0 var(--gold-deep); }
+.ab36 .ticker-track { display: inline-flex; animation: ab36-mq 34s linear infinite; padding: 15px 0 13px; }
+.ab36 .ticker-track span { display: inline-flex; align-items: center; gap: 26px; padding-right: 26px; font-family: var(--f-d); font-weight: 700; font-size: clamp(17px, 2vw, 24px); letter-spacing: 0.08em; text-transform: uppercase; }
+.ab36 .ticker-track span::after { content: "★"; color: var(--red); font-size: 0.8em; }
+@keyframes ab36-mq { to { transform: translateX(-50%); } }
+
+/* ── STORY ── */
+.ab36 .story { background: var(--cream); }
+.ab36 .story::before { /* soft spotlight */
+  content: ""; position: absolute; top: -20%; right: -10%; width: 60vw; height: 60vw; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 200, 69, 0.35), transparent 65%); pointer-events: none;
+}
+.ab36 .story-lines { font-family: var(--f-d); font-weight: 700; text-transform: uppercase; line-height: 0.96; font-size: clamp(40px, 6.6vw, 100px); color: var(--red-ink); }
+.ab36 .story-lines span { display: block; }
+.ab36 .story-lines .l2 { color: var(--red); }
+.ab36 .story-lines .l3 { color: var(--blue); }
+.ab36 .hl { background: linear-gradient(transparent 62%, var(--gold) 62%, var(--gold) 92%, transparent 92%); padding: 0 0.06em; }
+.ab36 .story-body { display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px 56px; margin-top: clamp(48px, 6vw, 88px); align-items: start; }
+.ab36 .story-body .label { font-family: var(--f-d); font-size: clamp(24px, 2.4vw, 32px); font-weight: 600; text-transform: uppercase; line-height: 1.1; color: var(--red); }
+.ab36 .story-body .lead { color: var(--ink-2); }
+.ab36 .figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: clamp(48px, 6vw, 88px); }
+.ab36 .figure { padding: 24px 22px 22px; border-radius: 14px; background: #fff; box-shadow: 0 2px 0 rgba(42, 10, 18, 0.08), 0 14px 30px -18px rgba(110, 10, 28, 0.35); border-top: 6px solid var(--fc); }
+.ab36 .figure dt { font-family: var(--f-d); font-weight: 700; font-size: clamp(56px, 6vw, 88px); line-height: 0.95; color: var(--fc); }
+.ab36 .figure dd { margin-top: 8px; font-size: 14.5px; font-weight: 600; color: var(--ink-2); }
+.ab36 .figure:nth-child(1) { --fc: var(--red); }
+.ab36 .figure:nth-child(2) { --fc: var(--blue); }
+.ab36 .figure:nth-child(3) { --fc: var(--gold-deep); }
+.ab36 .figure:nth-child(4) { --fc: #f48924; }
+
+/* ── CAST (posters) ── */
+.ab36 .cast {
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(255, 255, 255, 0.22), transparent 70%),
+    linear-gradient(180deg, var(--blue), var(--blue-bg) 60%, #0858c4);
+}
+.ab36 .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(40px, 5vw, 64px); }
+.ab36 .poster-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px); list-style: none; }
+.ab36 .poster {
+  position: relative; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden;
+  display: flex; flex-direction: column; padding: 26px 24px 20px; text-align: center;
+  background: var(--pbg); color: var(--pfg);
+  box-shadow: 0 30px 50px -24px rgba(0, 20, 70, 0.7), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  transition: transform .6s var(--e-out), box-shadow .6s var(--e-out);
+}
+.ab36 .poster::before { content: ""; position: absolute; inset: 10px; border: 2px solid var(--pline); border-radius: 4px; pointer-events: none; }
+.ab36 .poster:nth-child(1) { --pbg: var(--velvet) 0 0 / 38px 100%, linear-gradient(#c4173a, #7a0c1f); --pfg: var(--on-dark); --pacc: var(--gold); --pline: rgba(255, 200, 69, 0.55); transform: rotate(-1.6deg); }
+.ab36 .poster:nth-child(2) { --pbg: radial-gradient(80% 50% at 50% 30%, #fff1b8, var(--gold) 70%); --pfg: var(--red-ink); --pacc: var(--red); --pline: rgba(179, 18, 45, 0.5); transform: translateY(18px); }
+.ab36 .poster:nth-child(3) { --pbg: radial-gradient(80% 60% at 50% 20%, #163a8f, var(--navy) 75%); --pfg: var(--on-dark); --pacc: #6fc3ff; --pline: rgba(111, 195, 255, 0.5); transform: rotate(1.6deg); }
+.ab36 .poster:hover { transform: translateY(-10px) rotate(0deg); box-shadow: 0 40px 60px -24px rgba(0, 20, 70, 0.8); }
+.ab36 .p-top { font-family: var(--f-d); font-size: 11px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.85; margin-top: 6px; }
+.ab36 .p-stars { margin-top: auto; font-size: 18px; letter-spacing: 0.3em; color: var(--pacc); }
+.ab36 .p-role { margin-top: 10px; font-family: var(--f-d); font-size: 15px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--pacc); }
+.ab36 .poster h3 { font-family: var(--f-d); font-weight: 700; text-transform: uppercase; font-size: clamp(44px, 4.6vw, 70px); line-height: 0.88; margin-top: 8px; }
+.ab36 .p-ru { display: block; margin-top: 10px; font-weight: 800; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pacc); }
+.ab36 .poster p { margin: 12px auto 0; max-width: 22em; font-size: 14.5px; line-height: 1.5; opacity: 0.92; }
+.ab36 .p-bill { margin-top: auto; padding-top: 16px; font-family: var(--f-d); font-size: 10px; font-weight: 500; letter-spacing: 0.08em; line-height: 1.35; text-transform: uppercase; opacity: 0.7; }
+
+.ab36 .tlink {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 6px;
+  font-family: var(--f-d); font-size: 17px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+  transition: background .3s, color .3s;
+}
+.ab36 .tlink:hover { background: #fff; color: var(--blue); }
+.ab36 .tlink svg { width: 18px; height: 18px; transition: transform .4s var(--e-out); }
+.ab36 .tlink:hover svg { transform: translateX(4px); }
+
+/* ── PROGRAM (letter board) ── */
+.ab36 .program { background: var(--velvet) 0 0 / 52px 100%, linear-gradient(180deg, #9a1028, #b3122d 40%, #8e0f24); }
+.ab36 .program-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+.ab36 .program-side .lead { margin-top: 24px; color: var(--on-dark-2); font-size: 16px; }
+.ab36 .board {
+  position: relative; border-radius: 12px; padding: 14px;
+  background: linear-gradient(145deg, var(--gold-hi), var(--gold-deep) 40%, #b67c10 70%, var(--gold));
+  box-shadow: 0 40px 70px -30px rgba(30, 0, 6, 0.8);
+}
+.ab36 .board-in {
+  border-radius: 6px; padding: 22px clamp(18px, 2.6vw, 34px) 10px;
+  background: repeating-linear-gradient(180deg, #1d1416 0 22px, #120c0e 22px 24px);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.7);
+}
+.ab36 .board-head { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 14px; margin-bottom: 4px; border-bottom: 2px solid rgba(255, 200, 69, 0.4); font-family: var(--f-d); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+.ab36 .board-head span:first-child { color: var(--gold); font-size: 18px; }
+.ab36 .board-head span:last-child { color: rgba(255, 255, 255, 0.55); font-size: 13px; align-self: center; }
+.ab36 .timeline { list-style: none; }
+.ab36 .tl { display: grid; grid-template-columns: 92px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.14); transition: background .3s; }
+.ab36 .tl:last-child { border-bottom: 0; }
+.ab36 .tl-time { font-family: var(--f-d); font-weight: 600; font-size: 26px; line-height: 1.1; color: var(--gold); font-variant-numeric: tabular-nums; }
+.ab36 .tl h3 { font-family: var(--f-d); font-weight: 600; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.1; text-transform: uppercase; letter-spacing: 0.04em; color: #fff; }
+.ab36 .tl p { margin-top: 4px; font-size: 14.5px; color: rgba(255, 255, 255, 0.66); }
+.ab36 .tl:hover h3 { color: var(--gold-hi); }
+
+/* ── INFO (big ticket) ── */
+.ab36 .info { background: var(--cream); text-align: center; }
+.ab36 .info::before { content: ""; position: absolute; left: -10%; bottom: -30%; width: 60vw; height: 60vw; border-radius: 50%; background: radial-gradient(circle, rgba(3, 126, 243, 0.14), transparent 65%); pointer-events: none; }
+.ab36 .bigticket {
+  --stubw: 150px;
+  position: relative; display: flex; margin: clamp(40px, 5vw, 64px) auto 0; max-width: 1060px; text-align: left;
+  filter: drop-shadow(0 30px 40px rgba(110, 10, 28, 0.3));
+}
+.ab36 .bt-shape {
+  display: flex; width: 100%; border-radius: 16px; overflow: hidden;
+  -webkit-mask: radial-gradient(circle 18px at calc(100% - var(--stubw)) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle 18px at calc(100% - var(--stubw)) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle 18px at calc(100% - var(--stubw)) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle 18px at calc(100% - var(--stubw)) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+}
+.ab36 .bt-main { flex: 1; position: relative; padding: clamp(26px, 3vw, 40px); background: var(--velvet) 0 0 / 44px 100%, linear-gradient(135deg, #c4173a, #8e0f24); color: var(--on-dark); }
+.ab36 .bt-main::before { content: ""; position: absolute; inset: 12px; border: 2px dashed rgba(255, 200, 69, 0.45); border-radius: 8px; pointer-events: none; }
+.ab36 .bt-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--f-d); font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-size: 14px; }
+.ab36 .bt-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 28px; margin-top: 26px; }
+.ab36 .bt-grid dt { font-family: var(--f-d); font-size: 13px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.ab36 .bt-grid .v { display: block; margin-top: 6px; font-family: var(--f-d); font-weight: 700; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.05; text-transform: uppercase; }
+.ab36 .bt-grid .n { display: block; margin-top: 8px; font-size: 13.5px; color: var(--on-dark-2); }
+.ab36 .bt-stub {
+  width: var(--stubw); flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: var(--gold); color: var(--red-ink); border-left: 3px dashed rgba(74, 7, 21, 0.35);
+}
+.ab36 .bt-admit { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--f-d); font-weight: 700; font-size: 34px; letter-spacing: 0.08em; text-transform: uppercase; }
+.ab36 .bt-no { font-family: var(--f-d); font-weight: 600; font-size: 16px; letter-spacing: 0.1em; color: var(--red); }
+.ab36 .smallprint { max-width: 760px; margin: 28px auto 0; font-family: var(--f-d); font-size: 13px; font-weight: 500; letter-spacing: 0.14em; line-height: 1.8; text-transform: uppercase; color: var(--ink-2); }
+.ab36 .smallprint b { color: var(--red); font-weight: 600; }
+
+/* ── FAQ ── */
+.ab36 .faq { background: var(--gold); }
+.ab36 .faq-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
+.ab36 .faq .h2 { color: var(--red-ink); }
+.ab36 .faq-list { display: flex; flex-direction: column; gap: 10px; }
+.ab36 .faq-item { border-radius: 12px; background: var(--cream); box-shadow: 0 2px 0 rgba(110, 60, 0, 0.25); overflow: hidden; }
+.ab36 .faq-q {
+  width: 100%; display: grid; grid-template-columns: 1fr 36px; align-items: center; gap: 14px;
+  min-height: 68px; padding: 16px 18px 16px 22px; text-align: left;
+  font-size: clamp(16px, 1.4vw, 18px); font-weight: 700; color: var(--red-ink);
+}
+.ab36 .faq-x { position: relative; width: 36px; height: 36px; border-radius: 50%; background: var(--red); color: var(--gold); transition: transform .45s var(--e-out), background .3s; }
+.ab36 .faq-x::before, .ab36 .faq-x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2.5px; border-radius: 2px; background: currentColor; transform: translate(-50%, -50%); }
+.ab36 .faq-x::after { transform: translate(-50%, -50%) rotate(90deg); }
+.ab36 .faq-item.open .faq-x { transform: rotate(135deg); background: var(--blue); color: #fff; }
+.ab36 .faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--e-out); }
+.ab36 .faq-item.open .faq-a { grid-template-rows: 1fr; }
+.ab36 .faq-a > div { overflow: hidden; }
+.ab36 .faq-a p { padding: 0 22px 22px; font-size: 15.5px; color: var(--ink-2); }
+
+/* ── FINAL (curtains + walk of fame) ── */
+.ab36 .final {
+  text-align: center; isolation: isolate;
+  background:
+    radial-gradient(55% 60% at 50% 45%, rgba(255, 196, 120, 0.45), transparent 70%),
+    var(--velvet) 0 0 / 52px 100%,
+    linear-gradient(180deg, #8e0f24, #b3122d);
+}
+.ab36 .final .curtain { width: 14%; transform: none !important; }
+.ab36 .final .curtain::after { display: none; }
+.ab36 .final .wrap { padding: 0 calc(var(--gut) + 10vw); }
+.ab36 .wof {
+  width: clamp(200px, 22vw, 260px); aspect-ratio: 1; margin: 0 auto 36px; border-radius: 10px; position: relative;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.18) 0 1.5px, transparent 2px) 0 0 / 18px 18px,
+    radial-gradient(circle at 70% 60%, rgba(0,0,0,0.25) 0 1.5px, transparent 2px) 0 0 / 14px 14px,
+    linear-gradient(135deg, #4a2a30, #2e171c);
+  box-shadow: 0 0 0 4px #1d0d10, 0 24px 40px rgba(40, 0, 8, 0.5);
+  display: grid; place-items: center;
+}
+.ab36 .wof-gold, .ab36 .wof-pink { position: absolute; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.ab36 .wof-gold { inset: 7%; background: linear-gradient(135deg, var(--gold-hi), #c88d14 50%, var(--gold)); }
+.ab36 .wof-pink { inset: 11%; background: radial-gradient(circle at 40% 35%, #ffc9cf, #f08a98 70%); }
+.ab36 .wof-text { position: relative; z-index: 2; margin-top: 8%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ab36 .wof-name { font-family: var(--f-d); font-weight: 700; font-size: 18px; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; color: #8a5a06; max-width: 9em; }
+.ab36 .wof-emb { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--gold-hi), #c88d14); color: var(--red-ink); font-family: var(--f-d); font-weight: 700; font-size: 16px; box-shadow: inset 0 0 0 2px rgba(138, 90, 6, 0.5); }
+.ab36 .final .h2 { font-size: clamp(46px, 8vw, 120px); }
+.ab36 .final .lead { margin: 26px auto 36px; color: var(--on-dark-2); }
+.ab36 .final .note { margin-top: 22px; font-family: var(--f-d); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--on-dark-2); }
+
+/* ── CONTACTS ── */
+.ab36 .contacts { background: var(--navy); padding: clamp(64px, 8vw, 104px) 0; }
+.ab36 .contacts-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 30px; }
+.ab36 .contacts-head h2 { font-family: var(--f-d); font-weight: 700; text-transform: uppercase; font-size: clamp(40px, 5vw, 68px); line-height: 0.95; }
+.ab36 .contacts-head h2 span { color: var(--gold); }
+.ab36 .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.ab36 .contact {
+  display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 12px; min-height: 84px;
+  background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  transition: background .3s, transform .4s var(--e-out);
+}
+.ab36 .contact:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-3px); }
+.ab36 .contact-ico { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; background: var(--cc); color: #fff; }
+.ab36 .contact-ico svg { width: 22px; height: 22px; }
+.ab36 .contact small { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+.ab36 .contact b { font-family: var(--f-d); font-weight: 600; font-size: 21px; letter-spacing: 0.02em; word-break: break-word; }
+.ab36 .foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 22px var(--gut) 26px; background: var(--red-ink); font-family: var(--f-d); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 246, 232, 0.7); }
+.ab36 .foot b { color: var(--gold); font-weight: 600; }
+
+/* ── MOBILE STICKY CTA ── */
+.ab36 .m-cta { position: fixed; left: 14px; right: 14px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 905; display: none; transform: translateY(160%); transition: transform .55s var(--e-out); }
+.ab36 .m-cta.show { transform: none; }
+.ab36 .m-cta .tbtn, .ab36 .m-cta .tbtn-body { width: 100%; }
+.ab36 .m-cta .tbtn-main { flex: 1; justify-content: center; padding: 0 14px; }
+
+/* ── REGISTRATION ── */
+.ab36 .reg { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.ab36 .reg-backdrop { position: absolute; inset: 0; background: rgba(45, 3, 12, 0.78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: 0; transition: opacity .45s var(--e-out); }
+.ab36 .reg-panel {
+  position: relative; width: 100%; max-width: 600px; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
+  overflow-y: auto; overscroll-behavior: contain; border-radius: 18px; outline: none;
+  background: var(--cream); color: var(--ink); box-shadow: 0 40px 80px rgba(20, 0, 5, 0.5);
+  opacity: 0; transform: translateY(28px) scale(0.98); transition: opacity .45s var(--e-out), transform .6s var(--e-out);
+}
+.ab36 .reg.open .reg-backdrop { opacity: 1; }
+.ab36 .reg.open .reg-panel { opacity: 1; transform: none; }
+.ab36 .reg-close {
+  position: absolute; top: 12px; right: 12px; z-index: 5; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(0, 0, 0, 0.22); color: #fff; transition: background .3s, transform .45s var(--e-out);
+}
+.ab36 .reg-close:hover { background: rgba(0, 0, 0, 0.4); transform: rotate(90deg); }
+.ab36 .reg-close svg { width: 20px; height: 20px; }
+.ab36 .reg-head {
+  position: relative; padding: 30px clamp(22px, 4vw, 40px) 28px; color: var(--on-dark); overflow: hidden;
+  background: radial-gradient(70% 90% at 50% 0%, rgba(255, 196, 120, 0.35), transparent 70%), var(--velvet) 0 0 / 40px 100%, linear-gradient(#b3122d, #8e0f24);
+  box-shadow: inset 0 -4px 0 var(--gold);
+}
+.ab36 .reg-head .scene { margin-bottom: 14px; }
+.ab36 .reg-title { font-family: var(--f-d); font-weight: 700; text-transform: uppercase; font-size: clamp(40px, 6vw, 56px); line-height: 0.92; color: var(--gold); }
+.ab36 .reg-sub { margin-top: 10px; font-size: 15px; color: var(--on-dark-2); max-width: 30em; }
+.ab36 .reg-body { padding: 10px clamp(22px, 4vw, 40px) 32px; }
+
+.ab36 .field { position: relative; margin-top: 16px; }
+.ab36 .field input {
+  width: 100%; height: 62px; padding: 26px 46px 8px 16px; border-radius: 10px;
+  background: #fff; border: 2px solid rgba(42, 10, 18, 0.16);
+  font-size: 17px; font-weight: 600; color: var(--ink); -webkit-appearance: none; appearance: none;
+  transition: border-color .25s, box-shadow .25s, background .25s;
+}
+.ab36 .field input:hover { border-color: rgba(42, 10, 18, 0.32); }
+.ab36 .field input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(3, 126, 243, 0.18); }
+.ab36 .field label {
+  position: absolute; left: 18px; top: 20px; font-size: 16px; font-weight: 500; color: rgba(42, 10, 18, 0.6); pointer-events: none;
+  transform-origin: left top; transition: transform .3s var(--e-out), color .25s;
+}
+.ab36 .field .opt { margin-left: 6px; font-size: 13px; opacity: 0.75; }
+.ab36 .field input:focus + label, .ab36 .field input:not(:placeholder-shown) + label, .ab36 .field input:-webkit-autofill + label {
+  transform: translateY(-11px) scale(0.76); color: var(--blue); font-weight: 700;
+}
+.ab36 .field input:-webkit-autofill { -webkit-box-shadow: 0 0 0 100px #fff inset; -webkit-text-fill-color: var(--ink); }
+.ab36 .field .ok { position: absolute; right: 14px; top: 19px; width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: var(--ok); color: #fff; opacity: 0; transform: scale(0.5); transition: opacity .25s, transform .4s var(--e-out); }
+.ab36 .field.valid .ok { opacity: 1; transform: none; }
+.ab36 .hint, .ab36 .err { display: block; font-size: 13px; line-height: 1.45; margin: 7px 0 0 4px; }
+.ab36 .hint { color: rgba(42, 10, 18, 0.6); }
+.ab36 .err { color: var(--error); font-weight: 700; }
+.ab36 .err:empty { display: none; }
+.ab36 .field.invalid input { border-color: var(--error); background: #fff6f6; }
+.ab36 .field.invalid input:focus { box-shadow: 0 0 0 4px rgba(214, 40, 57, 0.16); }
+.ab36 .field.invalid label, .ab36 .field.invalid input + label { color: var(--error); }
+.ab36 .field.invalid .hint { display: none; }
+.ab36 .choice { border: 0; margin-top: 24px; }
+.ab36 .choice legend { font-size: 15px; font-weight: 800; margin-bottom: 10px; }
+.ab36 .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ab36 .choice label { position: relative; display: block; cursor: pointer; }
+.ab36 .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ab36 .choice label span {
+  display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 14px; border-radius: 10px;
+  background: #fff; border: 2px solid rgba(42, 10, 18, 0.16); font-size: 15px; font-weight: 700;
+  transition: border-color .25s, background .25s, color .25s;
+}
+.ab36 .choice label span::before { content: "★"; font-size: 15px; color: rgba(42, 10, 18, 0.25); transition: color .25s, transform .4s var(--e-out); }
+.ab36 .choice label:hover span { border-color: rgba(42, 10, 18, 0.32); }
+.ab36 .choice input:checked + span { border-color: var(--red); background: var(--red); color: var(--gold); }
+.ab36 .choice input:checked + span::before { color: var(--gold); transform: rotate(72deg) scale(1.15); }
+.ab36 .choice input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+.ab36 .choice.invalid label span { border-color: rgba(214, 40, 57, 0.6); }
+.ab36 .consent { position: relative; display: flex; gap: 12px; align-items: flex-start; margin-top: 22px; cursor: pointer; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.ab36 .consent input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ab36 .consent .box { flex-shrink: 0; width: 24px; height: 24px; border-radius: 6px; background: #fff; border: 2px solid rgba(42, 10, 18, 0.3); display: grid; place-items: center; transition: background .2s, border-color .2s; }
+.ab36 .consent .box svg { width: 15px; height: 15px; color: #fff; opacity: 0; transform: scale(0.4); transition: opacity .2s, transform .35s var(--e-out); }
+.ab36 .consent input:checked + .box { background: var(--blue); border-color: var(--blue); }
+.ab36 .consent input:checked + .box svg { opacity: 1; transform: none; }
+.ab36 .consent input:focus-visible + .box { outline: 3px solid var(--blue); outline-offset: 2px; }
+.ab36 .consent.invalid .box { border-color: var(--error); }
+.ab36 .consent-wrap .err { margin-left: 36px; }
+.ab36 .form-alert { margin-top: 20px; padding: 14px 16px; border-radius: 10px; background: #ffe9e9; color: #8a1020; font-size: 14px; font-weight: 600; }
+.ab36 .submit { width: 100%; margin-top: 26px; }
+.ab36 .submit .tbtn-body { width: 100%; }
+.ab36 .submit .tbtn-main { flex: 1; justify-content: center; }
+.ab36 .spin { display: none; width: 18px; height: 18px; border: 2.5px solid rgba(255, 200, 69, 0.35); border-top-color: var(--gold); border-radius: 50%; animation: ab36-spin .8s linear infinite; }
+.ab36 .submit.loading .spin { display: block; }
+@keyframes ab36-spin { to { transform: rotate(360deg); } }
+.ab36 .form-foot { margin-top: 14px; font-size: 12.5px; text-align: center; color: rgba(42, 10, 18, 0.6); }
+
+/* confirmation */
+.ab36 .done { text-align: center; padding: 48px clamp(20px, 4vw, 40px) 34px; position: relative; overflow: hidden; }
+.ab36 .done-kicker { display: inline-block; padding: 6px 12px 5px; border-radius: 4px; background: var(--blue); color: #fff; font-family: var(--f-d); font-size: 14px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+.ab36 .done-title { margin-top: 14px; font-family: var(--f-d); font-weight: 700; text-transform: uppercase; font-size: clamp(44px, 7vw, 64px); line-height: 0.9; color: var(--red); outline: none; }
+.ab36 .done-sub { margin: 10px 0 26px; font-size: 17px; font-weight: 700; color: var(--ink-2); }
+.ab36 .done-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+.ab36 .dbtn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 8px; font-family: var(--f-d); font-size: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; transition: background .25s, transform .3s var(--e-out); }
+.ab36 .dbtn svg { width: 18px; height: 18px; }
+.ab36 .dbtn--main { background: var(--red); color: var(--gold); }
+.ab36 .dbtn--main:hover { background: var(--red-hi); transform: translateY(-1px); }
+.ab36 .dbtn--ghost { box-shadow: inset 0 0 0 2px rgba(42, 10, 18, 0.2); color: var(--ink); }
+.ab36 .dbtn--ghost:hover { box-shadow: inset 0 0 0 2px var(--ink); }
+.ab36 .done-note { margin-top: 14px; font-size: 13px; color: rgba(42, 10, 18, 0.6); }
+.ab36 .confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
+.ab36 .confetti i { position: absolute; top: -20px; width: 9px; height: 14px; border-radius: 2px; animation: ab36-fall var(--t, 2.6s) cubic-bezier(.2,.6,.4,1) forwards; animation-delay: var(--dl, 0s); }
+@keyframes ab36-fall { to { transform: translate3d(var(--dx, 0), 110vh, 0) rotate(var(--rot, 720deg)); opacity: 0.9; } }
+
+/* ── DIGITAL TICKET ── */
+.ab36 .ticket-stage { filter: drop-shadow(0 22px 34px rgba(110, 10, 28, 0.35)); }
+.ab36 .ticket {
+  --stub: 108px;
+  position: relative; width: min(100%, 350px); margin: 0 auto; text-align: left; border-radius: 16px; overflow: hidden;
+  -webkit-mask: radial-gradient(circle 13px at 0 calc(100% - var(--stub)), #0000 97%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 13px at 100% calc(100% - var(--stub)), #0000 97%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 13px at 0 calc(100% - var(--stub)), #0000 97%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 13px at 100% calc(100% - var(--stub)), #0000 97%, #000) right / 51% 100% no-repeat;
+}
+.ab36 .reg.done-in .ticket-stage { animation: ab36-print 1.1s var(--e-out) both .15s; }
+@keyframes ab36-print { from { opacity: 0; transform: translateY(50px) rotate(-4deg) scale(0.94); } to { opacity: 1; transform: none; } }
+.ab36 .t-main { position: relative; padding: 26px 26px 22px; color: var(--on-dark); background: radial-gradient(90% 50% at 50% 0%, rgba(255, 196, 120, 0.35), transparent 70%), var(--velvet) 0 0 / 34px 100%, linear-gradient(160deg, #c4173a, #8e0f24); }
+.ab36 .t-main::before { content: ""; position: absolute; inset: 10px 10px 0; border: 2px dashed rgba(255, 200, 69, 0.45); border-bottom: 0; border-radius: 8px 8px 0 0; pointer-events: none; }
+.ab36 .t-top { display: flex; justify-content: space-between; gap: 12px; font-family: var(--f-d); font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.ab36 .t-title { margin-top: 18px; font-family: var(--f-d); font-weight: 700; font-size: 50px; line-height: 0.88; text-transform: uppercase; }
+.ab36 .t-title span { display: block; }
+.ab36 .t-title .y { color: var(--gold); }
+.ab36 .t-pass { display: inline-block; margin-top: 12px; padding: 4px 9px 3px; border-radius: 4px; background: var(--blue); font-family: var(--f-d); font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #fff; }
+.ab36 .t-name { margin-top: 18px; padding-top: 12px; border-top: 2px solid rgba(255, 200, 69, 0.4); }
+.ab36 .t-k { display: block; font-family: var(--f-d); font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.ab36 .t-v { display: block; margin-top: 2px; font-size: 14.5px; font-weight: 700; }
+.ab36 .t-name .t-v { font-family: var(--f-d); font-weight: 700; font-size: 30px; line-height: 1.05; text-transform: uppercase; overflow-wrap: anywhere; }
+.ab36 .t-grid { display: grid; grid-template-columns: 1fr 0.85fr; gap: 12px 14px; margin-top: 14px; }
+.ab36 .t-stub { height: var(--stub); display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 0 26px; background: var(--gold); color: var(--red-ink); border-top: 3px dashed rgba(74, 7, 21, 0.35); }
+.ab36 .t-stub svg { height: 46px; width: 128px; }
+.ab36 .t-code { text-align: right; font-family: var(--f-d); font-weight: 600; font-size: 16px; letter-spacing: 0.08em; }
+.ab36 .t-code small { display: block; font-size: 11px; letter-spacing: 0.2em; color: var(--red); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+  .ab36 .bt-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 960px) {
+  .ab36 .nav-links { display: none; }
+  .ab36 .program-grid, .ab36 .faq-grid, .ab36 .story-body { grid-template-columns: 1fr; }
+  .ab36 .figures { grid-template-columns: repeat(2, 1fr); }
+  .ab36 .poster-grid { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; gap: 28px; }
+  .ab36 .poster { aspect-ratio: auto; min-height: 420px; }
+  .ab36 .poster:nth-child(n) { transform: rotate(var(--pr, 0deg)); }
+  .ab36 .poster:nth-child(1) { --pr: -1.2deg; } .ab36 .poster:nth-child(3) { --pr: 1.2deg; }
+  .ab36 .contact-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .ab36 { --sec: 80px; --navh: 58px; }
+  .ab36 .nav-cta { display: none; }
+  .ab36 .hero { padding: calc(var(--navh) + 64px) 0 56px; }
+  .ab36 .hero-inner { padding: 0 calc(var(--gut) + 5vw); }
+  .ab36 .curtain--l { transform: translateX(-88%); } .ab36 .curtain--r { transform: translateX(88%); }
+  .ab36 .curtain::after { width: 14px; height: 30px; }
+  .ab36 .sign { padding: 18px; border-radius: 14px; }
+  .ab36 .bulb { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; }
+  .ab36 .sign-top { letter-spacing: 0.18em; }
+  .ab36 .burst { top: -34px; right: -14px; }
+  .ab36 .sign-top .st { display: none; }
+  .ab36 .tagline { letter-spacing: 0.1em; }
+  .ab36 .meta { gap: 6px; }
+  .ab36 .meta > div { padding: 8px 12px; gap: 8px; }
+  .ab36 .meta dt { font-size: 12px; }
+  .ab36 .meta dd { font-size: 15px; }
+  .ab36 .hero-actions { flex-direction: column; gap: 22px; }
+  .ab36 .hero-actions .tbtn, .ab36 .hero-actions .tbtn-body { width: 100%; }
+  .ab36 .hero-actions .tbtn-main { flex: 1; justify-content: center; padding: 0 14px; }
+  .ab36 .flap b { min-width: 46px; font-size: 26px; }
+  .ab36 .beam { width: 90vw; }
+  .ab36 .figures { gap: 10px; }
+  .ab36 .figure { padding: 18px 14px 16px; }
+  .ab36 .figure dd { font-size: 13px; }
+  .ab36 .tl { grid-template-columns: 1fr; gap: 2px; padding: 14px 0; }
+  .ab36 .tl-time { font-size: 22px; }
+  .ab36 .board { padding: 10px; }
+  .ab36 .board-head { flex-direction: column; gap: 4px; }
+  .ab36 .bigticket { --stubh: 92px; }
+  .ab36 .bt-shape {
+    flex-direction: column;
+    -webkit-mask: radial-gradient(circle 16px at 0 calc(100% - var(--stubh)), #0000 97%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle 16px at 100% calc(100% - var(--stubh)), #0000 97%, #000) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle 16px at 0 calc(100% - var(--stubh)), #0000 97%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle 16px at 100% calc(100% - var(--stubh)), #0000 97%, #000) right / 51% 100% no-repeat;
+  }
+  .ab36 .bt-grid { grid-template-columns: 1fr; gap: 18px; }
+  .ab36 .bt-stub { width: auto; height: var(--stubh); flex-direction: row; gap: 18px; border-left: 0; border-top: 3px dashed rgba(74, 7, 21, 0.35); }
+  .ab36 .bt-admit { writing-mode: horizontal-tb; transform: none; font-size: 28px; }
+  .ab36 .info { text-align: left; }
+  .ab36 .smallprint { letter-spacing: 0.08em; }
+  .ab36 .final .curtain { width: 7%; }
+  .ab36 .final .wrap { padding: 0 calc(var(--gut) + 7vw); }
+  .ab36 .final .tbtn, .ab36 .final .tbtn-body { width: 100%; }
+  .ab36 .final .tbtn-main { flex: 1; justify-content: center; padding: 0 12px; }
+  .ab36 .m-cta { display: block; }
+  .ab36 .foot { padding-bottom: calc(100px + env(safe-area-inset-bottom)); flex-direction: column; }
+  .ab36 .reg { padding: 0; align-items: stretch; }
+  .ab36 .reg-panel { max-width: none; max-height: none; height: 100%; border-radius: 0; transform: translateY(40px); }
+  .ab36 .reg-head { padding-top: 64px; }
+  .ab36 .reg-close { position: fixed; top: 10px; right: 10px; }
+  .ab36 .reg-body { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+  .ab36 .choice-grid { grid-template-columns: 1fr; }
+  .ab36 .done { padding-top: 70px; }
+}
+@media (max-width: 360px) {
+  .ab36 .sign { padding: 15px; }
+  .ab36 .sign-inner { padding-left: 14px; padding-right: 14px; }
+  .ab36 .sign-top { font-size: 10.5px; letter-spacing: 0.12em; }
+  .ab36 .burst { width: 78px; top: -30px; right: -10px; }
+  .ab36 .flap b { min-width: 40px; font-size: 22px; }
+  .ab36 .tbtn-main { font-size: 16px; letter-spacing: 0.05em; }
+  .ab36 .t-main { padding: 24px 20px 20px; } .ab36 .t-stub { padding: 0 20px; } .ab36 .t-stub svg { width: 100px; }
+  .ab36 .figure dt { font-size: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab36 .beam, .ab36 .burst, .ab36 .ticker-track, .ab36.lit .bulb { animation: none !important; }
+  .ab36 .flash, .ab36 .confetti { display: none; }
+  .ab36 .curtain { transition: none !important; }
+  .ab36.js .hero [data-seq], .ab36.js .sign, .ab36.js .rv { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+  .ab36 .reg-panel, .ab36 .reg-backdrop, .ab36 .ticket-stage { transition: none !important; animation: none !important; }
+}
+</style>
+
+<div class="ab36" id="ab36">
+  <div class="flash" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="ab36-nav" aria-label="Навигация">
+    <a href="#ab36-top" class="logo" data-scroll aria-label="AIESEC Birthday, в начало"><span class="logo-36">36</span>AIESEC</a>
+    <ul class="nav-links">
+      <li><a href="#ab36-about" data-scroll>О вечере</a></li>
+      <li><a href="#ab36-program" data-scroll>Программа</a></li>
+      <li><a href="#ab36-info" data-scroll>Детали</a></li>
+      <li><a href="#ab36-faq" data-scroll>FAQ</a></li>
+      <li><a href="#ab36-contacts" data-scroll>Контакты</a></li>
+    </ul>
+    <a href="#popup:reg" class="nav-cta js-reg">Get invitation</a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="ab36-top">
+    <span class="beam beam--l" aria-hidden="true"></span>
+    <span class="beam beam--r" aria-hidden="true"></span>
+    <span class="carpet" aria-hidden="true"></span>
+    <span class="valance" aria-hidden="true"></span>
+    <span class="curtain curtain--l" aria-hidden="true"></span>
+    <span class="curtain curtain--r" aria-hidden="true"></span>
+
+    <div class="hero-inner">
+      <div class="sign" id="ab36-sign" style="--sd:1.5s">
+        <div class="bulbs" id="ab36-bulbs" aria-hidden="true"></div>
+        <div class="burst" aria-hidden="true"><div class="burst-in"><b>36</b><small>years</small></div></div>
+        <div class="sign-inner">
+          <p class="sign-top"><span class="st">★ </span>AIESEC in Almaty presents<span class="st"> ★</span></p>
+          <h1 class="sign-title"><span class="t1">AIESEC</span><span class="t2">Birthday</span><span class="sr"> — 36 лет</span></h1>
+        </div>
+      </div>
+
+      <p class="tagline" data-seq style="--sd:2s">One night · One story · One unforgettable celebration</p>
+      <p class="tagline-ru" data-seq style="--sd:2.1s">36 лет AIESEC в Алматы — вечер для всех поколений</p>
+      <dl class="meta" data-seq style="--sd:2.2s">
+        <div><dt>Date</dt><dd data-ab="date">—</dd></div>
+        <div><dt>Time</dt><dd data-ab="time">—</dd></div>
+        <div><dt>Place</dt><dd data-ab="city">—</dd></div>
+      </dl>
+      <div class="hero-actions" data-seq style="--sd:2.35s">
+        <a href="#popup:reg" class="tbtn js-reg" id="ab36-hero-cta">
+          <span class="tbtn-body"><span class="tbtn-main">Get your invitation</span><span class="tbtn-stub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </a>
+        <div class="countdown" aria-label="До начала вечера">
+          <div class="flap"><b id="ab36-d">00</b><span>дней</span></div>
+          <div class="flap"><b id="ab36-h">00</b><span>часов</span></div>
+          <div class="flap"><b id="ab36-m">00</b><span>минут</span></div>
+          <div class="flap"><b id="ab36-s">00</b><span>секунд</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Now showing</span><span>AIESEC Birthday</span><span>36 years</span><span>One night only</span><span>Almaty</span><span>Members · Alumni · Partners</span>
+      <span>Now showing</span><span>AIESEC Birthday</span><span>36 years</span><span>One night only</span><span>Almaty</span><span>Members · Alumni · Partners</span>
+    </div>
+  </div>
+
+  <!-- SCENE 01 · STORY -->
+  <section class="sec story on-light" id="ab36-about" aria-labelledby="ab36-story-h">
+    <div class="wrap">
+      <p class="scene rv"><b>Scene 01</b> The story</p>
+      <h2 class="story-lines rv" id="ab36-story-h">
+        <span>Every year has its <span class="hl" style="display:inline">story.</span></span>
+        <span class="l2">Every generation leaves its mark.</span>
+        <span class="l3">Tonight, we celebrate ours.</span>
+      </h2>
+      <div class="story-body">
+        <p class="label rv">О вечере</p>
+        <div>
+          <p class="lead rv">AIESEC в Алматы празднует 36-летие. Это вечер для всех, кто был, есть или хочет стать частью большой семьи: действующих мемберов, алюмни разных лет, партнёров и друзей организации.</p>
+          <p class="lead rv" style="--d:.1s">Вспомним, с чего всё начиналось, услышим истории тех, кто строил AIESEC в Казахстане, наградим тех, кто делает это сейчас, — и вместе откроем следующую главу.</p>
+        </div>
+      </div>
+      <dl class="figures">
+        <div class="figure rv"><dt>36</dt><dd>лет AIESEC в Алматы</dd></div>
+        <div class="figure rv" style="--d:.08s"><dt>1</dt><dd>вечер, чтобы собрать все поколения</dd></div>
+        <div class="figure rv" style="--d:.16s"><dt>100+</dt><dd>стран, где есть AIESEC</dd></div>
+        <div class="figure rv" style="--d:.24s"><dt>∞</dt><dd>историй, знакомств и тостов</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- SCENE 02 · CAST -->
+  <section class="sec cast" aria-labelledby="ab36-cast-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="scene rv"><b>Scene 02</b> The cast</p>
+          <h2 class="h2 rv" id="ab36-cast-h">Starring <span class="y">you</span></h2>
+          <span class="ru rv">Кого мы ждём на премьере</span>
+        </div>
+        <a href="#popup:reg" class="tlink js-reg rv">Я приду <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <ul class="poster-grid">
+        <li class="poster rv">
+          <span class="p-top">AIESEC in Almaty presents</span>
+          <span class="p-stars" aria-hidden="true">★★★★★</span>
+          <span class="p-role">Starring</span>
+          <h3>The Members</h3>
+          <span class="p-ru">Мемберы</span>
+          <p>Все, кто сейчас в AIESEC: от новичков, только что прошедших рекрутмент, до EB. Это ваш праздник.</p>
+          <span class="p-bill">A 36 years production · Members · Alumni · Partners · Almaty · One night only</span>
+        </li>
+        <li class="poster rv" style="--d:.1s">
+          <span class="p-top">AIESEC in Almaty presents</span>
+          <span class="p-stars" aria-hidden="true">★★★★★</span>
+          <span class="p-role">With</span>
+          <h3>The Alumni</h3>
+          <span class="p-ru">Алюмни</span>
+          <p>Те, кто строил AIESEC до нас. Встретьте своих, поделитесь историями и посмотрите, каким стал комитет.</p>
+          <span class="p-bill">A 36 years production · Members · Alumni · Partners · Almaty · One night only</span>
+        </li>
+        <li class="poster rv" style="--d:.2s">
+          <span class="p-top">AIESEC in Almaty presents</span>
+          <span class="p-stars" aria-hidden="true">★★★★★</span>
+          <span class="p-role">And</span>
+          <h3>Partners &amp; Friends</h3>
+          <span class="p-ru">Партнёры и друзья</span>
+          <p>Компании, университеты и люди, которые поддерживали AIESEC все эти годы. Без вас этих 36 лет бы не было.</p>
+          <span class="p-bill">A 36 years production · Members · Alumni · Partners · Almaty · One night only</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SCENE 03 · PROGRAM -->
+  <section class="sec program" id="ab36-program" aria-labelledby="ab36-prog-h">
+    <div class="wrap program-grid">
+      <div class="program-side">
+        <p class="scene rv"><b>Scene 03</b> Showtimes</p>
+        <h2 class="h2 rv" id="ab36-prog-h">The <span class="y">Night</span></h2>
+        <span class="ru rv">Как пройдёт вечер</span>
+        <p class="lead rv">Тайминг ориентировочный — финальную программу пришлём всем, кто в гостевом листе, ближе к дате.</p>
+      </div>
+      <div class="board rv">
+        <div class="board-in">
+          <div class="board-head"><span>★ Сеансы вечера</span><span data-ab="date">—</span></div>
+          <ol class="timeline">
+            <li class="tl"><span class="tl-time">18:30</span><div><h3>Сбор гостей</h3><p>Welcome-зона, красная дорожка, фотостена и первые встречи старых друзей.</p></div></li>
+            <li class="tl"><span class="tl-time">19:00</span><div><h3>Открытие</h3><p>Приветственное слово от команды AIESEC in Almaty.</p></div></li>
+            <li class="tl"><span class="tl-time">19:30</span><div><h3>36 лет за 36 минут</h3><p>История комитета в лицах: алюмни разных поколений рассказывают, как всё было.</p></div></li>
+            <li class="tl"><span class="tl-time">20:15</span><div><h3>Награждение</h3><p>Отмечаем мемберов, команды и партнёров, которые сделали этот год.</p></div></li>
+            <li class="tl"><span class="tl-time">21:00</span><div><h3>Торт и свечи</h3><p>Тот самый момент: загадываем желание на следующие 36 лет.</p></div></li>
+            <li class="tl"><span class="tl-time">21:30</span><div><h3>Afterparty</h3><p>Музыка, танцы и нетворкинг до конца вечера.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 04 · INFO -->
+  <section class="sec info on-light" id="ab36-info" aria-labelledby="ab36-info-h">
+    <div class="wrap">
+      <p class="scene rv"><b>Scene 04</b> Premiere details</p>
+      <h2 class="h2 rv" id="ab36-info-h">The <span class="r">Details</span></h2>
+      <span class="ru rv">Что нужно знать</span>
+      <div class="bigticket rv">
+        <div class="bt-shape">
+          <div class="bt-main">
+            <div class="bt-head"><span>★ AIESEC Birthday</span><span>Admit one · N°36</span></div>
+            <dl class="bt-grid">
+              <div><dt>Date</dt><dd><span class="v" data-ab="date">—</span><span class="n" data-ab="weekday">—</span></dd></div>
+              <div><dt>Time</dt><dd><span class="v" data-ab="time">—</span><span class="n">Сбор гостей · начало в <span data-ab="startTime">—</span></span></dd></div>
+              <div><dt>Location</dt><dd><span class="v" data-ab="place">—</span><span class="n" data-ab="placeNote">—</span></dd></div>
+              <div><dt>Dress code</dt><dd><span class="v" data-ab="dress">—</span><span class="n" data-ab="dressNote">—</span></dd></div>
+            </dl>
+          </div>
+          <div class="bt-stub" aria-hidden="true"><span class="bt-admit">Admit one</span><span class="bt-no">N°36</span></div>
+        </div>
+      </div>
+      <p class="smallprint rv">AIESEC in Almaty presents · <b>AIESEC Birthday</b> · 36th anniversary · регистрация до <b data-ab="deadline">—</b> · вход только по гостевому листу</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec faq on-light" id="ab36-faq" aria-labelledby="ab36-faq-h">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="scene rv"><b>Before the premiere</b></p>
+        <h2 class="h2 rv" id="ab36-faq-h">Questions</h2>
+        <span class="ru rv">Частые вопросы</span>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item rv">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Кто может прийти?</span><span class="faq-x" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Действующие мемберы AIESEC, алюмни любых лет, партнёры и друзья организации. Если вы когда-либо были связаны с AIESEC — вас здесь ждут.</p></div></div>
+        </div>
+        <div class="faq-item rv">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Участие платное?</span><span class="faq-x" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p data-ab="price">—</p></div></div>
+        </div>
+        <div class="faq-item rv">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Можно прийти с +1?</span><span class="faq-x" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Да, но каждому гостю нужна своя регистрация — так мы внесём всех в гостевой лист и рассчитаем места.</p></div></div>
+        </div>
+        <div class="faq-item rv">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Как я узнаю, что регистрация прошла?</span><span class="faq-x" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Сразу после отправки формы вы получите персональный гостевой билет — сохраните его. Ближе к дате мы свяжемся с вами и пришлём все детали.</p></div></div>
+        </div>
+        <div class="faq-item rv">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Я алюмни и хочу выступить или помочь</span><span class="faq-x" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Будем очень рады! Напишите об этом организаторам — контакты ниже.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="sec final" aria-labelledby="ab36-final-h">
+    <span class="curtain curtain--l" aria-hidden="true"></span>
+    <span class="curtain curtain--r" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="wof rv" aria-hidden="true">
+        <span class="wof-gold"></span><span class="wof-pink"></span>
+        <span class="wof-text"><span class="wof-name" id="ab36-wof-name">Твоё имя</span><span class="wof-emb">36</span></span>
+      </div>
+      <p class="scene rv"><b>Final scene</b> Guest list</p>
+      <h2 class="h2 rv" id="ab36-final-h">Tonight, you are <span class="y">part of the story</span></h2>
+      <p class="lead rv">Гостевой лист открыт. Заполните его меньше чем за минуту — и получите персональное приглашение.</p>
+      <a href="#popup:reg" class="tbtn js-reg rv" id="ab36-final-cta">
+        <span class="tbtn-body"><span class="tbtn-main">Claim my invitation</span><span class="tbtn-stub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </a>
+      <p class="note rv">Места ограничены · регистрация до <span data-ab="deadline">—</span></p>
+    </div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section class="contacts" id="ab36-contacts" aria-labelledby="ab36-contacts-h">
+    <div class="wrap">
+      <div class="contacts-head">
+        <h2 id="ab36-contacts-h" class="rv">Box <span>office</span></h2>
+        <span class="ru rv" style="margin:0">Контакты организаторов</span>
+      </div>
+      <div class="contact-grid">
+        <a class="contact rv" href="https://instagram.com/aieseckz" target="_blank" rel="noopener" style="--cc: linear-gradient(135deg,#f58529,#dd2a7b,#8134af)">
+          <span class="contact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+          <span><small>Instagram</small><b>@aieseckz</b></span>
+        </a>
+        <a class="contact rv" href="https://t.me/USERNAME" target="_blank" rel="noopener" style="--cc: #229ed9; --d:.08s">
+          <span class="contact-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5l18.5-7.1c.9-.3 1.6.2 1.4 1.2z"/></svg></span>
+          <span><small>Telegram · организатор</small><b>@username</b></span>
+        </a>
+        <a class="contact rv" href="https://wa.me/77000000000" target="_blank" rel="noopener" style="--cc: #25d366; --d:.16s">
+          <span class="contact-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5 0-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.1z"/></svg></span>
+          <span><small>WhatsApp · вопросы</small><b>+7 700 000 00 00</b></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span><b>AIESEC in Almaty</b> presents AIESEC Birthday · N°36</span>
+    <span>© 2026 AIESEC in Kazakhstan</span>
+  </footer>
+
+  <!-- MOBILE STICKY CTA -->
+  <div class="m-cta" id="ab36-mcta">
+    <a href="#popup:reg" class="tbtn js-reg" tabindex="-1">
+      <span class="tbtn-body"><span class="tbtn-main">Get invitation</span><span class="tbtn-stub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+    </a>
+  </div>
+
+  <!-- REGISTRATION -->
+  <div class="reg" id="ab36-reg" role="dialog" aria-modal="true" aria-labelledby="ab36-reg-title" hidden>
+    <div class="reg-backdrop" data-close></div>
+    <div class="reg-panel on-light" id="ab36-reg-panel" tabindex="-1">
+      <button class="reg-close" type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+
+      <div id="ab36-view-form">
+        <div class="reg-head">
+          <p class="scene"><b>Scene 05</b> Guest list</p>
+          <h2 class="reg-title" id="ab36-reg-title">Your invitation</h2>
+          <p class="reg-sub">Внесите себя в гостевой лист — это меньше минуты. Персональный билет появится сразу после отправки.</p>
+        </div>
+        <div class="reg-body">
+          <form class="reg-form" id="ab36-form" novalidate>
+            <div id="ab36-fields"></div>
+            <div class="form-alert" id="ab36-alert" role="alert" hidden></div>
+            <button class="tbtn tbtn--red submit" type="submit" id="ab36-submit">
+              <span class="tbtn-body"><span class="tbtn-main"><span class="spin" aria-hidden="true"></span><span class="lbl">Claim my invitation</span></span><span class="tbtn-stub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+            </button>
+            <p class="form-foot" id="ab36-mode-note"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="done" id="ab36-view-done" hidden>
+        <div class="confetti" id="ab36-confetti" aria-hidden="true"></div>
+        <span class="done-kicker">Confirmed ★</span>
+        <h2 class="done-title" tabindex="-1" id="ab36-done-title">You’re on the list!</h2>
+        <p class="done-sub">See you at AIESEC Birthday.</p>
+        <div class="ticket-stage">
+          <article class="ticket" id="ab36-ticket" aria-label="Гостевой билет">
+            <div class="t-main">
+              <div class="t-top"><span>AIESEC in Almaty presents</span><span id="ab36-t-no">N° 000</span></div>
+              <p class="t-title"><span>AIESEC</span><span class="y">Birthday</span></p>
+              <span class="t-pass">Guest pass · Admit one</span>
+              <div class="t-name"><span class="t-k">Guest</span><span class="t-v" id="ab36-t-name">—</span></div>
+              <div class="t-grid">
+                <div><span class="t-k">Date</span><span class="t-v" data-ab="date">—</span></div>
+                <div><span class="t-k">Time</span><span class="t-v" data-ab="time">—</span></div>
+                <div><span class="t-k">Place</span><span class="t-v" data-ab="city">—</span></div>
+                <div><span class="t-k">Role</span><span class="t-v" id="ab36-t-role">—</span></div>
+              </div>
+            </div>
+            <div class="t-stub">
+              <svg id="ab36-t-bars" viewBox="0 0 128 46" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div class="t-code"><small>Ticket</small><span id="ab36-t-code">AB36</span></div>
+            </div>
+          </article>
+        </div>
+        <div class="done-actions">
+          <button type="button" class="dbtn dbtn--main" id="ab36-save">Сохранить билет <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg></button>
+          <button type="button" class="dbtn dbtn--ghost" id="ab36-again">Ещё один гость</button>
+        </div>
+        <p class="done-note">Сохраните билет или сделайте скриншот — детали пришлём ближе к дате.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ══════════ CONFIG — меняйте здесь ══════════ */
+  var CONFIG = {
+    eventStart: '2026-12-12T18:30:00+05:00', // начало (Алматы, UTC+5): из этого считаются дата, день недели, время и таймер
+    startTime:  '19:00',                      // официальное начало программы
+    city:       'Алматы',
+    deadline:   '10 декабря',
+    place:      'Алматы',
+    placeNote:  'Точный адрес пришлём всем, кто в гостевом листе.',
+    dress:      'Red carpet',
+    dressNote:  'Вечер премьеры: нарядно, акцент — красный, синий AIESEC или золото.',
+    price:      'Вход бесплатный, но только по гостевому листу — количество мест ограничено.',
+    popup:      '#popup:reg',   // хук попап-формы Tilda (запасной вариант)
+    ticketField: 'Ticket'       // имя переменной в Tilda для номера билета (если поле есть)
+  };
+
+  /* Поля формы. Чтобы добавить поле — добавьте объект в массив.
+     tilda: «Имя переменной» поля в форме Tilda, куда уйдёт значение. */
+  var FIELDS = [
+    { id: 'name', tilda: 'Name', type: 'text', label: 'Имя и фамилия', required: true,
+      attrs: { autocomplete: 'name', autocapitalize: 'words', enterkeyhint: 'next', maxlength: '80' },
+      validate: function (v) {
+        if (!v) return 'Как вас записать в гостевой лист?';
+        if (v.split(/\s+/).length < 2) return 'Добавьте фамилию — так мы найдём вас в списке на входе';
+        if (/\d/.test(v)) return 'Похоже, в имени есть цифры';
+        return '';
+      } },
+    { id: 'contact', tilda: 'Contact', type: 'text', label: 'Telegram или телефон', required: true,
+      hint: '@username или +7 7XX XXX XX XX',
+      attrs: { autocomplete: 'tel', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'next', maxlength: '40' },
+      validate: function (v) {
+        if (!v) return 'Нужен контакт, чтобы прислать детали вечера';
+        var tg = v.replace(/^https?:\/\/(t\.me|telegram\.me)\//i, '@');
+        if (/^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(tg)) return '';
+        var digits = v.replace(/\D/g, '');
+        if (/^[+\d][\d\s()\-]*$/.test(v) && digits.length >= 10 && digits.length <= 15) return '';
+        return 'Укажите @username в Telegram или номер телефона';
+      } },
+    { id: 'email', tilda: 'Email', type: 'email', label: 'Email', required: true,
+      attrs: { autocomplete: 'email', inputmode: 'email', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'next', maxlength: '120' },
+      validate: function (v) {
+        if (!v) return 'Email нужен, чтобы отправить приглашение';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Проверьте email — кажется, в нём опечатка';
+        return '';
+      } },
+    { id: 'role', tilda: 'Role', type: 'choice', label: 'Кто вы на этом вечере?', required: true,
+      options: ['Мембер AIESEC', 'Алюмни', 'Партнёр', 'Гость / друг'],
+      validate: function (v) { return v ? '' : 'Выберите один вариант'; } },
+    { id: 'entity', tilda: 'Entity', type: 'text', label: 'LC, департамент или роль', required: false,
+      hint: 'Например: AIESEC in Almaty · OGX · VP',
+      attrs: { autocomplete: 'organization', enterkeyhint: 'done', maxlength: '120' } },
+    { id: 'consent', type: 'consent', required: true,
+      label: 'Согласен(на) на обработку персональных данных для регистрации на мероприятие',
+      validate: function (v) { return v ? '' : 'Нужно ваше согласие, чтобы внести вас в список'; } }
+  ];
+  /* ═════════════════════════════════════════════ */
+
+  var root = document.getElementById('ab36');
+  if (!root) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var $ = function (s, c) { return (c || root).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || root).querySelectorAll(s)); };
+  var store = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    sget: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    sset: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  };
+  root.classList.add('js');
+
+  /* ── дата из CONFIG.eventStart ── */
+  var MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  var DAYS = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+  var p = CONFIG.eventStart.match(/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+  var Y = +p[1], Mo = +p[2], D = +p[3];
+  CONFIG.date = D + ' ' + MONTHS[Mo - 1];
+  CONFIG.time = p[4] + ':' + p[5];
+  CONFIG.weekday = DAYS[new Date(Date.UTC(Y, Mo - 1, D)).getUTCDay()] + ', ' + Y;
+  $$('[data-ab]').forEach(function (el) { var v = CONFIG[el.getAttribute('data-ab')]; if (v) el.textContent = v; });
+
+  /* ── marquee bulbs ── */
+  var sign = document.getElementById('ab36-sign'), bulbsBox = document.getElementById('ab36-bulbs');
+  function placeBulbs() {
+    var w = sign.offsetWidth, h = sign.offsetHeight;
+    if (!w || !h) return;
+    var inset = w < 400 ? 9 : 12, step = w < 400 ? 22 : 28, html = '', i = 0;
+    function side(x1, y1, x2, y2, skipEnd) {
+      var len = Math.hypot(x2 - x1, y2 - y1), n = Math.max(1, Math.round(len / step));
+      for (var k = 0; k < n + (skipEnd ? 0 : 1); k++) {
+        var t = k / n;
+        html += '<i class="bulb ' + (i++ % 2 ? 'b' : 'a') + '" style="left:' + (x1 + (x2 - x1) * t).toFixed(1) + 'px;top:' + (y1 + (y2 - y1) * t).toFixed(1) + 'px"></i>';
+      }
+    }
+    var a = inset, r = w - inset, b = h - inset;
+    side(a, a, r, a, true); side(r, a, r, b, true); side(r, b, a, b, true); side(a, b, a, a, true);
+    bulbsBox.innerHTML = html;
+  }
+  placeBulbs();
+  if ('ResizeObserver' in window) new ResizeObserver(placeBulbs).observe(sign); else window.addEventListener('resize', placeBulbs);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeBulbs);
+
+  /* ── opening: занавес раздвигается, лампочки загораются, вспышки ── */
+  var flash = $('.flash');
+  if (reduce) {
+    root.classList.add('c-open', 'lit');
+  } else {
+    var first = !store.sget('ab36-seen');
+    store.sset('ab36-seen', '1');
+    if (!first) { // повторный визит в сессии — без долгого вступления
+      root.classList.add('c-open', 'lit');
+      $$('.hero [data-seq]').concat([sign]).forEach(function (el) { el.style.setProperty('--sd', '0s'); });
+      requestAnimationFrame(function () { root.classList.add('play'); });
+    } else {
+      setTimeout(function () { root.classList.add('c-open'); }, 350);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('play'); }); });
+      setTimeout(function () { root.classList.add('lit'); }, 2000);
+      flash.style.animation = 'ab36-flash 1.1s linear 1.9s both';
+    }
+  }
+
+  /* ── smooth anchors ── */
+  $$('[data-scroll]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var t = document.querySelector(a.getAttribute('href'));
+      if (!t) return;
+      e.preventDefault();
+      window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - 56, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* ── countdown ── */
+  var target = new Date(CONFIG.eventStart).getTime();
+  var cd = ['ab36-d', 'ab36-h', 'ab36-m', 'ab36-s'].map(function (id) { return document.getElementById(id); });
+  function pad(n) { n = Math.max(0, Math.floor(n)); return n < 10 ? '0' + n : '' + n; }
+  function tick() {
+    var d = Math.max(0, target - Date.now());
+    cd[0].textContent = pad(d / 864e5); cd[1].textContent = pad(d % 864e5 / 36e5);
+    cd[2].textContent = pad(d % 36e5 / 6e4); cd[3].textContent = pad(d % 6e4 / 1e3);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ── FAQ ── */
+  $$('.faq-q').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var item = b.closest('.faq-item'), open = !item.classList.contains('open');
+      $$('.faq-item.open').forEach(function (i) { i.classList.remove('open'); $('.faq-q', i).setAttribute('aria-expanded', 'false'); });
+      if (open) { item.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+
+  /* ── reveal on scroll ── */
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    $$('.rv').forEach(function (el) { io.observe(el); });
+  } else {
+    $$('.rv').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ── sticky CTA ── */
+  var mcta = document.getElementById('ab36-mcta');
+  var heroCta = document.getElementById('ab36-hero-cta'), finalCta = document.getElementById('ab36-final-cta');
+  var ticking = false, regOpen = false;
+  function inView(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; }
+  function onScroll() {
+    ticking = false;
+    mcta.classList.toggle('show', window.pageYOffset > 200 && !inView(heroCta) && !inView(finalCta) && !regOpen);
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+
+  /* ── звезда на «Аллее славы» с именем гостя ── */
+  function setStarName(name) {
+    var el = document.getElementById('ab36-wof-name');
+    var n = (name || 'Твоё имя').trim();
+    el.textContent = n;
+    el.style.fontSize = n.length > 22 ? '12px' : n.length > 14 ? '14px' : '18px';
+  }
+  var savedGuest = store.get('ab36-guest');
+  if (savedGuest && savedGuest.name) setStarName(savedGuest.name);
+
+  /* ══════════ REGISTRATION ══════════ */
+  var reg = document.getElementById('ab36-reg'), panel = document.getElementById('ab36-reg-panel');
+  var form = document.getElementById('ab36-form'), fieldsBox = document.getElementById('ab36-fields');
+  var alertBox = document.getElementById('ab36-alert'), submitBtn = document.getElementById('ab36-submit');
+  var viewForm = document.getElementById('ab36-view-form'), viewDone = document.getElementById('ab36-view-done');
+  var lastFocus = null, touched = {};
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  fieldsBox.innerHTML = FIELDS.map(function (f) {
+    var id = 'ab36-f-' + f.id, err = id + '-err', hint = id + '-hint';
+    if (f.type === 'choice') {
+      return '<fieldset class="choice" id="' + id + '" aria-describedby="' + err + '"><legend>' + esc(f.label) + '</legend><div class="choice-grid">' +
+        f.options.map(function (o) {
+          return '<label><input type="radio" name="' + f.id + '" value="' + esc(o) + '"' + (f.required ? ' required' : '') + '><span>' + esc(o) + '</span></label>';
+        }).join('') + '</div><span class="err" id="' + err + '" aria-live="polite"></span></fieldset>';
+    }
+    if (f.type === 'consent') {
+      return '<div class="consent-wrap"><label class="consent" id="' + id + '-wrap"><input type="checkbox" id="' + id + '" name="' + f.id + '" aria-describedby="' + err + '"' + (f.required ? ' required' : '') + '>' +
+        '<span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' +
+        '<span>' + esc(f.label) + '</span></label><span class="err" id="' + err + '" aria-live="polite"></span></div>';
+    }
+    var attrs = Object.keys(f.attrs || {}).map(function (k) { return k + '="' + esc(f.attrs[k]) + '"'; }).join(' ');
+    return '<div class="field" data-f="' + f.id + '"><input id="' + id + '" name="' + f.id + '" type="' + f.type + '" placeholder=" " ' + attrs +
+      (f.required ? ' required aria-required="true"' : '') + ' aria-describedby="' + (f.hint ? hint + ' ' : '') + err + '">' +
+      '<label for="' + id + '">' + esc(f.label) + (f.required ? '' : '<span class="opt">необязательно</span>') + '</label>' +
+      '<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' +
+      (f.hint ? '<span class="hint" id="' + hint + '">' + esc(f.hint) + '</span>' : '') +
+      '<span class="err" id="' + err + '" aria-live="polite"></span></div>';
+  }).join('');
+
+  function valueOf(f) {
+    if (f.type === 'choice') { var c = form.querySelector('input[name="' + f.id + '"]:checked'); return c ? c.value : ''; }
+    if (f.type === 'consent') return form.querySelector('#ab36-f-' + f.id).checked;
+    return form.querySelector('#ab36-f-' + f.id).value.trim().replace(/\s+/g, ' ');
+  }
+  function check(f, show) {
+    var v = valueOf(f), msg = f.validate ? f.validate(v) : '';
+    if (!f.required && !v) msg = '';
+    if (show) {
+      document.getElementById('ab36-f-' + f.id + '-err').textContent = msg;
+      var box = f.type === 'choice' ? document.getElementById('ab36-f-' + f.id)
+              : f.type === 'consent' ? document.getElementById('ab36-f-' + f.id + '-wrap')
+              : form.querySelector('[data-f="' + f.id + '"]');
+      box.classList.toggle('invalid', !!msg);
+      box.classList.toggle('valid', !msg && !!v && f.type !== 'consent' && f.type !== 'choice');
+      if (f.type !== 'choice') document.getElementById('ab36-f-' + f.id).setAttribute('aria-invalid', msg ? 'true' : 'false');
+    }
+    return msg;
+  }
+  FIELDS.forEach(function (f) {
+    $$('[name="' + f.id + '"]', form).forEach(function (el) {
+      el.addEventListener('blur', function () { if (el.value || touched[f.id]) { touched[f.id] = true; check(f, true); } });
+      el.addEventListener('input', function () { if (touched[f.id]) check(f, true); });
+      el.addEventListener('change', function () { if (f.type === 'choice' || f.type === 'consent') { touched[f.id] = true; check(f, true); } });
+    });
+  });
+
+  /* режим отправки: bridge (форма Tilda на странице) → popup (попап Tilda) → preview */
+  function findTildaForm() {
+    var forms = Array.prototype.slice.call(document.querySelectorAll('form'));
+    return forms.filter(function (f) {
+      return !root.contains(f) && f.querySelector('[name="' + FIELDS[0].tilda + '"]') && f.querySelector('[name="Email"], [name="' + FIELDS[1].tilda + '"]');
+    })[0] || null;
+  }
+  function hasTildaPopup() { return !!document.querySelector('[data-tooltip-hook="' + CONFIG.popup + '"]'); }
+  function mode() { return findTildaForm() ? 'bridge' : hasTildaPopup() ? 'popup' : 'preview'; }
+  function hideDonor() {
+    var f = findTildaForm();
+    if (!f) return;
+    var rec = f.closest('.t-rec');
+    if (rec && !f.closest('.t-popup')) {
+      rec.setAttribute('aria-hidden', 'true');
+      rec.style.cssText += ';position:absolute!important;left:-10000px!important;top:0!important;width:1px!important;height:1px!important;overflow:hidden!important;';
+    }
+  }
+  hideDonor(); window.addEventListener('load', hideDonor);
+
+  function lockScroll(on) { document.documentElement.style.overflow = on ? 'hidden' : ''; document.body.style.overflow = on ? 'hidden' : ''; }
+  function openReg(e) {
+    var m = mode();
+    if (m === 'popup') return; // Tilda сама откроет свой попап по href
+    if (e) e.preventDefault();
+    lastFocus = document.activeElement;
+    var saved = store.get('ab36-guest');
+    if (saved && saved.code) showTicket(saved, false); else showForm();
+    document.getElementById('ab36-mode-note').textContent = m === 'preview' ? 'Демо-режим: форма Tilda не найдена на странице, заявка не отправится.' : 'Нажимая кнопку, вы попадаете в гостевой лист AIESEC Birthday.';
+    reg.hidden = false; regOpen = true; lockScroll(true);
+    mcta.classList.remove('show');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { reg.classList.add('open'); }); });
+    setTimeout(function () {
+      var first = viewDone.hidden ? form.querySelector('input') : document.getElementById('ab36-done-title');
+      (finePointer && first ? first : panel).focus({ preventScroll: true });
+    }, 60);
+  }
+  function closeReg() {
+    if (!regOpen) return;
+    reg.classList.remove('open'); regOpen = false; lockScroll(false);
+    setTimeout(function () { reg.hidden = true; reg.classList.remove('done-in'); onScroll(); }, reduce ? 0 : 420);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  $$('.js-reg').forEach(function (a) { a.setAttribute('href', CONFIG.popup); a.addEventListener('click', openReg); });
+  $$('[data-close]', reg).forEach(function (b) { b.addEventListener('click', closeReg); });
+  document.addEventListener('keydown', function (e) {
+    if (!regOpen) return;
+    if (e.key === 'Escape') closeReg();
+    if (e.key === 'Tab') {
+      var f = $$('button:not([disabled]), input, [href], [tabindex]:not([tabindex="-1"])', panel).filter(function (el) { return el.offsetParent !== null; });
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  function showForm() { viewDone.hidden = true; viewForm.hidden = false; reg.classList.remove('done-in'); }
+
+  function setLoading(on) {
+    submitBtn.disabled = on; submitBtn.classList.toggle('loading', on);
+    submitBtn.setAttribute('aria-busy', on ? 'true' : 'false');
+    $('.lbl', submitBtn).textContent = on ? 'Вносим в список…' : 'Claim my invitation';
+    $$('input', form).forEach(function (i) { i.readOnly = on; });
+  }
+  function makeCode() {
+    var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '';
+    var rnd = window.crypto && crypto.getRandomValues ? crypto.getRandomValues(new Uint8Array(6)) : [0, 0, 0, 0, 0, 0].map(function () { return Math.random() * 256; });
+    for (var i = 0; i < 6; i++) s += A[rnd[i] % A.length];
+    return 'AB36-' + s.slice(0, 3) + '-' + s.slice(3);
+  }
+  function sendViaTilda(tform, data) {
+    return new Promise(function (resolve, reject) {
+      FIELDS.forEach(function (f) {
+        if (!f.tilda) return;
+        var el = tform.querySelector('[name="' + f.tilda + '"]');
+        if (!el) return;
+        el.value = data[f.id] || '';
+        el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      var tk = tform.querySelector('[name="' + CONFIG.ticketField + '"]');
+      if (tk) tk.value = data.code;
+      var done = false, timer, mo;
+      function finish(ok, msg) {
+        if (done) return; done = true; clearTimeout(timer); if (mo) mo.disconnect();
+        document.removeEventListener('tildaform:aftersuccess', onOk, true);
+        ok ? resolve() : reject(new Error(msg || ''));
+      }
+      function onOk(e) { if (e.target === tform || tform.contains(e.target) || (e.target.contains && e.target.contains(tform))) finish(true); }
+      document.addEventListener('tildaform:aftersuccess', onOk, true);
+      mo = new MutationObserver(function () {
+        var ok = tform.querySelector('.js-successbox');
+        if (tform.classList.contains('js-send-form-success') || (ok && ok.style.display && ok.style.display !== 'none')) return finish(true);
+        var er = tform.querySelector('.js-errorbox-all');
+        if (er && er.style.display && er.style.display !== 'none' && er.textContent.trim()) finish(false, er.textContent.trim());
+      });
+      mo.observe(tform, { attributes: true, subtree: true, attributeFilter: ['style', 'class'] });
+      timer = setTimeout(function () { finish(false, 'timeout'); }, 15000);
+      var btn = tform.querySelector('[type="submit"], .t-submit');
+      if (btn) btn.click(); else if (tform.requestSubmit) tform.requestSubmit(); else tform.submit();
+    });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    alertBox.hidden = true;
+    var firstBad = null, data = {};
+    FIELDS.forEach(function (f) {
+      touched[f.id] = true; data[f.id] = valueOf(f);
+      if (check(f, true) && !firstBad) firstBad = f;
+    });
+    if (firstBad) {
+      var el = firstBad.type === 'choice' ? form.querySelector('input[name="' + firstBad.id + '"]') : document.getElementById('ab36-f-' + firstBad.id);
+      el.focus();
+      var box = el.closest('.field, .choice, .consent-wrap');
+      if (box && box.scrollIntoView) box.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+      return;
+    }
+    data.code = makeCode();
+    data.no = String(100 + Math.floor(Math.random() * 900));
+    var m = mode(), tform = findTildaForm();
+    setLoading(true);
+    var job = m === 'bridge' && tform ? sendViaTilda(tform, data) : new Promise(function (r) { setTimeout(r, 1200); });
+    job.then(function () {
+      setLoading(false);
+      var guest = { name: data.name, role: data.role, code: data.code, no: data.no };
+      store.set('ab36-guest', guest);
+      setStarName(guest.name);
+      showTicket(guest, true);
+    }, function (err) {
+      setLoading(false);
+      alertBox.hidden = false;
+      alertBox.textContent = (err && err.message && err.message !== 'timeout')
+        ? 'Не получилось отправить: ' + err.message
+        : 'Не получилось отправить заявку. Проверьте интернет и попробуйте ещё раз — или напишите организаторам.';
+    });
+  });
+
+  document.getElementById('ab36-again').addEventListener('click', function () {
+    form.reset(); touched = {};
+    $$('.invalid, .valid', form).forEach(function (el) { el.classList.remove('invalid', 'valid'); });
+    $$('.err', form).forEach(function (el) { el.textContent = ''; });
+    store.set('ab36-guest', null);
+    showForm(); panel.scrollTop = 0;
+    form.querySelector('input').focus();
+  });
+
+  /* ── ticket ── */
+  function bars(code) {
+    var x = 0, out = '', s = code.replace(/\W/g, '');
+    for (var i = 0; i < s.length * 3 && x < 128; i++) {
+      var c = s.charCodeAt(i % s.length) + i * 7, w = 1 + (c % 3), gap = 1 + ((c >> 2) % 3);
+      if (x + w > 128) break;
+      out += '<rect x="' + x + '" y="0" width="' + w + '" height="46" fill="currentColor"/>';
+      x += w + gap;
+    }
+    return out;
+  }
+  function confetti() {
+    if (reduce) return;
+    var box = document.getElementById('ab36-confetti'), colors = ['#037ef3', '#ffc845', '#b3122d', '#f48924', '#0cb9c1', '#ffffff'], html = '';
+    for (var i = 0; i < 70; i++) {
+      html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;background:' + colors[i % colors.length] +
+        ';--dx:' + (Math.random() * 200 - 100).toFixed(0) + 'px;--rot:' + (Math.random() * 1080 - 540).toFixed(0) + 'deg;--t:' + (2 + Math.random() * 1.6).toFixed(2) +
+        's;--dl:' + (Math.random() * 0.5).toFixed(2) + 's;' + (i % 3 === 0 ? 'border-radius:50%;width:9px;height:9px' : '') + '"></i>';
+    }
+    box.innerHTML = html;
+    setTimeout(function () { box.innerHTML = ''; }, 4500);
+  }
+  function showTicket(g, fresh) {
+    document.getElementById('ab36-t-name').textContent = g.name;
+    document.getElementById('ab36-t-role').textContent = g.role || 'Guest';
+    document.getElementById('ab36-t-code').textContent = g.code;
+    document.getElementById('ab36-t-no').textContent = 'N° ' + g.no;
+    document.getElementById('ab36-t-bars').innerHTML = bars(g.code);
+    viewForm.hidden = true; viewDone.hidden = false; panel.scrollTop = 0;
+    if (fresh && !reduce) {
+      reg.classList.remove('done-in'); void reg.offsetWidth; reg.classList.add('done-in');
+      confetti();
+      flash.style.zIndex = 2147483001; flash.style.animation = 'none'; void flash.offsetWidth;
+      flash.style.animation = 'ab36-flash 1s linear .3s both';
+    }
+    if (fresh) setTimeout(function () { document.getElementById('ab36-done-title').focus({ preventScroll: true }); }, 50);
+  }
+
+  /* ── сохранить билет как картинку 1080×1920 (для сторис) ── */
+  document.getElementById('ab36-save').addEventListener('click', function () {
+    var g = store.get('ab36-guest') || { name: document.getElementById('ab36-t-name').textContent, role: '', code: document.getElementById('ab36-t-code').textContent, no: '000' };
+    var ready = document.fonts && document.fonts.load ? Promise.all([
+      document.fonts.load('700 120px Oswald'), document.fonts.load('600 40px Oswald'), document.fonts.load('700 30px Manrope')
+    ]).catch(function () {}) : Promise.resolve();
+    ready.then(function () {
+      var W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
+      var x = c.getContext('2d'), F = 'Oswald, "Arial Narrow", sans-serif', B = 'Manrope, sans-serif';
+      // velvet background
+      var bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#8e0f24'); bg.addColorStop(0.5, '#b3122d'); bg.addColorStop(1, '#6d0a1c');
+      x.fillStyle = bg; x.fillRect(0, 0, W, H);
+      for (var fx = 0; fx < W; fx += 90) {
+        var fold = x.createLinearGradient(fx, 0, fx + 90, 0);
+        fold.addColorStop(0, 'rgba(0,0,0,0.28)'); fold.addColorStop(0.5, 'rgba(255,255,255,0.08)'); fold.addColorStop(1, 'rgba(0,0,0,0.28)');
+        x.fillStyle = fold; x.fillRect(fx, 0, 90, H);
+      }
+      var glow = x.createRadialGradient(W / 2, 900, 0, W / 2, 900, 900);
+      glow.addColorStop(0, 'rgba(255,196,120,0.45)'); glow.addColorStop(1, 'rgba(255,196,120,0)');
+      x.fillStyle = glow; x.fillRect(0, 0, W, H);
+      x.textAlign = 'center';
+      x.fillStyle = '#ffc845'; x.font = '700 92px ' + F; x.fillText('YOU’RE ON THE LIST!', W / 2, 220);
+      // ticket
+      var tx = 160, ty = 330, tw = 760, th = 1300, stub = 230, cut = ty + th - stub;
+      function rr(px, py, pw, ph, r) { x.beginPath(); x.moveTo(px + r, py); x.arcTo(px + pw, py, px + pw, py + ph, r); x.arcTo(px + pw, py + ph, px, py + ph, r); x.arcTo(px, py + ph, px, py, r); x.arcTo(px, py, px + pw, py, r); x.closePath(); }
+      x.save(); x.shadowColor = 'rgba(40,0,8,0.55)'; x.shadowBlur = 60; x.shadowOffsetY = 30;
+      rr(tx, ty, tw, th, 34); x.fillStyle = '#a8122e'; x.fill(); x.restore();
+      x.save(); rr(tx, ty, tw, th, 34); x.clip();
+      var tg = x.createLinearGradient(tx, ty, tx + tw, ty + th); tg.addColorStop(0, '#c4173a'); tg.addColorStop(1, '#8e0f24');
+      x.fillStyle = tg; x.fillRect(tx, ty, tw, th);
+      x.fillStyle = '#ffc845'; x.fillRect(tx, cut, tw, stub);
+      x.restore();
+      x.fillStyle = '#b3122d';
+      x.beginPath(); x.arc(tx, cut, 28, 0, Math.PI * 2); x.fill(); x.beginPath(); x.arc(tx + tw, cut, 28, 0, Math.PI * 2); x.fill();
+      x.setLineDash([16, 12]); x.lineWidth = 4; x.strokeStyle = 'rgba(255,200,69,0.5)';
+      rr(tx + 24, ty + 24, tw - 48, th - stub - 24, 18); x.stroke();
+      x.strokeStyle = 'rgba(74,7,21,0.4)'; x.beginPath(); x.moveTo(tx + 40, cut); x.lineTo(tx + tw - 40, cut); x.stroke(); x.setLineDash([]);
+      var L = tx + 70; x.textAlign = 'left';
+      x.font = '500 26px ' + F; x.fillStyle = '#ffc845'; if ('letterSpacing' in x) x.letterSpacing = '5px';
+      x.fillText('AIESEC IN ALMATY PRESENTS', L, ty + 110);
+      x.textAlign = 'right'; x.fillText('N° ' + g.no, tx + tw - 70, ty + 110); x.textAlign = 'left';
+      if ('letterSpacing' in x) x.letterSpacing = '0px';
+      x.font = '700 170px ' + F; x.fillStyle = '#fff6e8'; x.fillText('AIESEC', L, ty + 290);
+      x.fillStyle = '#ffc845'; x.fillText('BIRTHDAY', L, ty + 445);
+      rr(L, ty + 480, 380, 52, 8); x.fillStyle = '#037ef3'; x.fill();
+      x.font = '600 26px ' + F; x.fillStyle = '#fff'; if ('letterSpacing' in x) x.letterSpacing = '5px'; x.fillText('GUEST PASS · ADMIT ONE', L + 18, ty + 516); if ('letterSpacing' in x) x.letterSpacing = '0px';
+      x.fillStyle = 'rgba(255,200,69,0.45)'; x.fillRect(L, ty + 580, tw - 140, 4);
+      x.font = '500 24px ' + F; x.fillStyle = '#ffc845'; x.fillText('GUEST', L, ty + 635);
+      var fs = 84; x.font = '700 ' + fs + 'px ' + F;
+      var nm = g.name.toUpperCase();
+      while (x.measureText(nm).width > tw - 140 && fs > 40) { fs -= 4; x.font = '700 ' + fs + 'px ' + F; }
+      x.fillStyle = '#fff6e8'; x.fillText(nm, L, ty + 725);
+      [['DATE', CONFIG.date + ' ' + Y], ['TIME', CONFIG.time], ['PLACE', CONFIG.city], ['ROLE', g.role || 'Guest']].forEach(function (r, i) {
+        var cx = L + (i % 2) * 330, cy = ty + 815 + Math.floor(i / 2) * 115;
+        x.font = '500 24px ' + F; x.fillStyle = '#ffc845'; x.fillText(r[0], cx, cy);
+        x.font = '700 38px ' + B; x.fillStyle = '#fff6e8'; x.fillText(r[1], cx, cy + 50);
+      });
+      var bx = L, s = g.code.replace(/\W/g, ''); x.fillStyle = '#4a0715';
+      for (var i = 0; i < s.length * 3; i++) {
+        var cc = s.charCodeAt(i % s.length) + i * 7, w = (1 + cc % 3) * 3, gap = (1 + (cc >> 2) % 3) * 3;
+        if (bx + w > L + 320) break; x.fillRect(bx, cut + 65, w, 100); bx += w + gap;
+      }
+      x.textAlign = 'right'; x.font = '500 24px ' + F; x.fillStyle = '#b3122d'; x.fillText('TICKET', tx + tw - 70, cut + 100);
+      x.font = '700 40px ' + F; x.fillStyle = '#4a0715'; x.fillText(g.code, tx + tw - 70, cut + 150);
+      x.textAlign = 'center'; x.font = '600 44px ' + F; x.fillStyle = '#fff6e8'; if ('letterSpacing' in x) x.letterSpacing = '4px';
+      x.fillText('SEE YOU AT AIESEC BIRTHDAY ★', W / 2, 1780);
+      c.toBlob(function (blob) {
+        if (!blob) return;
+        var file = window.File ? new File([blob], 'aiesec-birthday-ticket.png', { type: 'image/png' }) : null;
+        if (file && navigator.canShare && navigator.canShare({ files: [file] }) && !finePointer) {
+          navigator.share({ files: [file], title: 'AIESEC Birthday · Guest pass' }).catch(function () {});
+        } else {
+          var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'aiesec-birthday-ticket.png';
+          document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        }
+      }, 'image/png');
+    });
+  });
+
+  /* Если гость регистрируется через стандартный попап Tilda — тоже покажем билет */
+  document.addEventListener('tildaform:aftersuccess', function (e) {
+    if (regOpen || mode() !== 'popup') return;
+    var f = e.target && e.target.querySelector ? e.target : null;
+    var nameEl = f && f.querySelector('[name="' + FIELDS[0].tilda + '"]');
+    var roleEl = f && f.querySelector('[name="Role"]');
+    var g = { name: nameEl ? nameEl.value : 'Guest', role: roleEl ? roleEl.value : '', code: makeCode(), no: String(100 + Math.floor(Math.random() * 900)) };
+    store.set('ab36-guest', g); setStarName(g.name);
+    setTimeout(function () {
+      lastFocus = document.activeElement; reg.hidden = false; regOpen = true; lockScroll(true);
+      showTicket(g, true);
+      requestAnimationFrame(function () { reg.classList.add('open'); });
+    }, 600);
+  }, true);
+
+  onScroll();
+})();
+</script>
