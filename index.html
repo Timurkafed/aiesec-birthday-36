@@ -2,13 +2,16 @@
   AIESEC BIRTHDAY · 36 · Almaty — лендинг регистрации для Tilda (блок T123 «HTML-код»)
   ─────────────────────────────────────────────────────────────────────────────────
 
-  РЕГИСТРАЦИЯ (заявки идут в CRM / «Заявки» Tilda)
-  1. На эту же страницу добавьте форму Tilda (BF201N или «Форма в попапе» BF502N с хуком #popup:reg).
-  2. Поля типа «Поле ввода» с «Именами переменных»: Name, Contact, Email, Role, Entity, Ticket.
-     Обязательность в Tilda не включайте — проверку делает страница. Без редиректа после отправки.
-  3. Гость заполняет форму на странице, данные уходят в форму Tilda, гость получает билет и звезду.
-  Если полей с такими именами нет, но есть попап #popup:reg — кнопки откроют стандартную форму Tilda.
-  Без формы Tilda (просмотр файла) — демо-режим.
+  РЕГИСТРАЦИЯ — стандартная форма Tilda в попапе (как в SPECTRUM), заявки идут в CRM Tilda
+  1. На эту же страницу добавьте блок «Форма в попапе» (например BF502N).
+     В настройках блока: «Ссылка для открытия попапа» = #popup:reg
+  2. Поставьте в попап шапку регистрации (images/banner.webp) и нужные поля.
+     Поле с именем гостя назовите переменной Name — имя появится на звезде.
+     Необязательно: скрытое поле с переменной Ticket — в CRM придёт номер билета гостя.
+  3. Все кнопки «Зарегистрироваться» на странице открывают этот попап.
+     После успешной отправки на странице открывается бархатный канат, имя гостя
+     появляется на звезде и показывается гостевой билет.
+  Без попапа на странице (просмотр файла) кнопки ведут к блоку регистрации и показывают подсказку.
 
   ДАТА / МЕСТО / ЛОГОТИП / AIESEC HUMAN / ФОТО ДЛЯ ПОЛАРОИДОВ / КАРТИНКИ — CONFIG внизу файла.
 -->
@@ -282,67 +285,24 @@ html, body { background: #060f33; color-scheme: dark; }
 .ab36 .faq-a > div { overflow: hidden; }
 .ab36 .faq-a p { padding: 0 40px 24px 0; font-size: 15.5px; color: var(--ink-2); }
 
-/* ═════ РЕГИСТРАЦИЯ ═════ */
+/* ═════ РЕГИСТРАЦИЯ (форма — попап Tilda) ═════ */
 .ab36 .register { background: radial-gradient(45% 50% at 75% 40%, rgba(255, 220, 160, 0.1), transparent 70%), radial-gradient(45% 50% at 20% 60%, rgba(37, 49, 212, 0.3), transparent 70%), var(--navy); }
 .ab36 .reg-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px clamp(32px, 5vw, 72px); align-items: center; }
 .ab36 .reg-card { position: relative; overflow: hidden; background: rgba(4, 11, 38, 0.82); box-shadow: 0 0 0 1px var(--line), 0 40px 80px -30px rgba(0, 0, 0, 0.8); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.ab36 .reg-banner { aspect-ratio: 2128 / 739; background: #081646; border-bottom: 1px solid var(--line); }
-.ab36 .reg-banner-fb { display: flex; height: 100%; align-items: center; justify-content: center; gap: 0.2em; font-family: var(--f-s); font-size: clamp(40px, 5vw, 64px); color: #fff; }
-.ab36 .reg-banner-fb b { font-family: var(--f-b); font-weight: 500; font-size: 0.5em; letter-spacing: 0.04em; }
-.ab36 .reg-banner-fb i { font-family: var(--f-n); font-size: 1.1em; color: transparent; -webkit-text-stroke: 1px var(--gold); }
-.ab36 .reg-body { padding: clamp(22px, 3vw, 36px); }
-.ab36 .reg-title { font-weight: 700; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.1; letter-spacing: 0.04em; text-transform: uppercase; }
+.ab36 .reg-card::before { content: ""; position: absolute; inset: 10px; border: 1px solid var(--line); pointer-events: none; }
+.ab36 .reg-body { position: relative; padding: clamp(30px, 4vw, 52px); }
+.ab36 .reg-title { font-weight: 700; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.1; letter-spacing: 0.04em; text-transform: uppercase; }
 .ab36 .reg-title .s { font-family: var(--f-s); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 1.5em; color: var(--gold-hi); }
-.ab36 .reg-sub { margin-top: 8px; font-size: 14.5px; color: var(--ink-2); }
-.ab36 .field { position: relative; margin-top: 12px; }
-.ab36 #ab36-fields > .field:first-child { margin-top: 22px; }
-.ab36 .field input { width: 100%; height: 58px; padding: 24px 44px 8px 18px; border-radius: 0; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(246, 242, 234, 0.18); font-size: 16px; font-weight: 600; color: #fff; -webkit-appearance: none; appearance: none; transition: border-color .2s, box-shadow .2s, background .2s; }
-.ab36 .field input:hover { border-color: rgba(246, 242, 234, 0.32); }
-.ab36 .field input:focus { outline: none; border-color: var(--gold); background: rgba(216, 181, 106, 0.06); box-shadow: 0 0 0 3px rgba(216, 181, 106, 0.18); }
-.ab36 .field label { position: absolute; left: 19px; top: 18px; font-size: 15px; font-weight: 500; color: var(--ink-3); pointer-events: none; transform-origin: left top; transition: transform .25s var(--ease), color .2s; }
-.ab36 .field .opt { margin-left: 6px; font-size: 12px; opacity: 0.8; }
-.ab36 .field input:focus + label, .ab36 .field input:not(:placeholder-shown) + label, .ab36 .field input:-webkit-autofill + label { transform: translateY(-10px) scale(0.76); color: var(--gold); font-weight: 700; }
-.ab36 .field input:-webkit-autofill { -webkit-box-shadow: 0 0 0 100px #0b1436 inset; -webkit-text-fill-color: #fff; caret-color: #fff; }
-.ab36 .field .ok { position: absolute; right: 16px; top: 19px; width: 20px; height: 20px; color: var(--gold-hi); opacity: 0; transform: scale(0.6); transition: opacity .2s, transform .3s var(--ease); }
-.ab36 .field.valid .ok { opacity: 1; transform: none; }
-.ab36 .hint, .ab36 .err { display: block; font-size: 12.5px; line-height: 1.45; margin: 6px 0 0 2px; }
-.ab36 .hint { color: var(--ink-3); }
-.ab36 .err { color: var(--error); font-weight: 600; }
-.ab36 .err:empty { display: none; }
-.ab36 .field.invalid input { border-color: var(--error); }
-.ab36 .field.invalid label, .ab36 .field.invalid input + label { color: var(--error); }
-.ab36 .field.invalid .hint { display: none; }
-.ab36 .choice { border: 0; margin-top: 18px; }
-.ab36 .choice legend { font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 10px; }
-.ab36 .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.ab36 .choice label { position: relative; display: block; cursor: pointer; }
-.ab36 .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.ab36 .choice label span { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(246, 242, 234, 0.18); font-size: 14px; font-weight: 600; transition: border-color .2s, background .2s; }
-.ab36 .choice label span::before { content: ""; width: 9px; height: 9px; flex-shrink: 0; border: 1px solid var(--ink-3); transform: rotate(45deg); transition: background .2s, border-color .2s; }
-.ab36 .choice label:hover span { border-color: rgba(246, 242, 234, 0.34); }
-.ab36 .choice input:checked + span { border-color: var(--gold); background: rgba(216, 181, 106, 0.12); }
-.ab36 .choice input:checked + span::before { background: var(--gold-hi); border-color: var(--gold-hi); box-shadow: 0 0 8px var(--gold); }
-.ab36 .choice input:focus-visible + span { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
-.ab36 .choice.invalid label span { border-color: rgba(255, 143, 134, 0.55); }
-.ab36 .consent { position: relative; display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; cursor: pointer; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
-.ab36 .consent input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.ab36 .consent .box { flex-shrink: 0; width: 22px; height: 22px; border: 1px solid rgba(246, 242, 234, 0.4); display: grid; place-items: center; transition: background .2s, border-color .2s; }
-.ab36 .consent .box svg { width: 14px; height: 14px; color: #11163a; opacity: 0; transform: scale(0.5); transition: opacity .2s, transform .3s var(--ease); }
-.ab36 .consent input:checked + .box { background: var(--gold); border-color: var(--gold); }
-.ab36 .consent input:checked + .box svg { opacity: 1; transform: none; }
-.ab36 .consent input:focus-visible + .box { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
-.ab36 .consent.invalid .box { border-color: var(--error); }
-.ab36 .consent-wrap .err { margin-left: 34px; }
-.ab36 .form-alert { margin-top: 16px; padding: 12px 14px; border: 1px solid rgba(255, 143, 134, 0.45); background: rgba(125, 20, 38, 0.25); font-size: 14px; }
-.ab36 .submit { width: 100%; margin-top: 22px; }
-.ab36 .spin { display: none; width: 18px; height: 18px; border: 2px solid rgba(17, 22, 58, 0.3); border-top-color: #11163a; border-radius: 50%; animation: ab36-spin .8s linear infinite; }
-.ab36 .submit.loading .spin { display: block; }
-.ab36 .submit.loading svg { display: none; }
-@keyframes ab36-spin { to { transform: rotate(360deg); } }
-.ab36 .form-foot { margin-top: 12px; font-size: 12px; text-align: center; color: var(--ink-3); }
-.ab36 .popup-cta { display: none; margin-top: 22px; }
-.ab36.mode-popup .reg-form { display: none; }
-.ab36.mode-popup .popup-cta { display: block; }
+.ab36 .reg-sub { margin-top: 12px; font-size: 15px; line-height: 1.7; color: var(--ink-2); max-width: 30em; }
+.ab36 .reg-steps { list-style: none; margin-top: 26px; border-top: 1px solid var(--line); }
+.ab36 .reg-steps li { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 600; }
+.ab36 .reg-steps b { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; font-family: var(--f-n); font-style: italic; font-weight: 500; font-size: 18px; color: var(--gold-hi); border: 1px solid var(--gold); transform: rotate(45deg); }
+.ab36 .reg-steps b span { transform: rotate(-45deg); }
+.ab36 .reg-cta { width: 100%; margin-top: 28px; }
+.ab36 .form-foot { margin-top: 14px; font-size: 13px; text-align: center; color: var(--ink-3); }
+.ab36 .demo-note { margin-top: 12px; padding: 10px 12px; border: 1px dashed var(--line); font-size: 12.5px; text-align: center; color: var(--gold-hi); }
+.ab36 .demo-note.flash { animation: ab36-flash .9s var(--ease); }
+@keyframes ab36-flash { 0% { background: rgba(216, 181, 106, 0.25); } 100% { background: transparent; } }
 
 /* звезда + бархатный канат (Голливуд) */
 .ab36 .fame-wrap { position: relative; text-align: center; }
@@ -664,22 +624,23 @@ html, body { background: #060f33; color-scheme: dark; }
     </div>
   </section>
 
-  <!-- РЕГИСТРАЦИЯ -->
+  <!-- РЕГИСТРАЦИЯ: кнопка открывает попап-форму Tilda (#popup:reg) -->
   <section class="sec register" id="ab36-reg" aria-labelledby="ab36-reg-title">
     <div class="pattern"></div>
     <div class="wrap reg-grid">
       <div class="reg-card" id="ab36-reg-card">
-        <div class="reg-banner" id="ab36-banner" role="img" aria-label="AIESEC Birthday 36"></div>
         <div id="ab36-view-form" class="reg-body">
+          <p class="kick">Регистрация</p>
           <h2 class="reg-title" id="ab36-reg-title">Список <span class="s">гостей</span></h2>
-          <p class="reg-sub">Начните вводить имя — оно появится на звезде. После отправки получите билет.</p>
-          <form class="reg-form" id="ab36-form" novalidate>
-            <div id="ab36-fields"></div>
-            <div class="form-alert" id="ab36-alert" role="alert" hidden></div>
-            <button class="btn submit" type="submit" id="ab36-submit"><span class="spin" aria-hidden="true"></span><span class="lbl">Зарегистрироваться</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-            <p class="form-foot" id="ab36-mode-note"></p>
-          </form>
-          <div class="popup-cta"><a href="#popup:reg" class="btn">Открыть форму регистрации</a></div>
+          <p class="reg-sub">Заполните короткую форму — это меньше минуты. После отправки ваше имя появится на звезде, а бархатный канат откроется.</p>
+          <ol class="reg-steps">
+            <li><b><span>1</span></b>Нажмите «Зарегистрироваться»</li>
+            <li><b><span>2</span></b>Заполните форму</li>
+            <li><b><span>3</span></b>Получите гостевой билет</li>
+          </ol>
+          <a href="#popup:reg" class="btn js-reg reg-cta" id="ab36-reg-cta">Зарегистрироваться <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p class="form-foot">Регистрация до <b data-ab="deadline">—</b> · вход по списку гостей</p>
+          <p class="demo-note" id="ab36-demo-note" hidden>Предпросмотр: на сайте в Tilda эта кнопка откроет форму регистрации.</p>
         </div>
         <div class="done" id="ab36-view-done" hidden>
           <div class="confetti" id="ab36-confetti" aria-hidden="true"></div>
@@ -694,7 +655,7 @@ html, body { background: #060f33; color-scheme: dark; }
                 <div><span class="t-k">Дата</span><span class="t-v" data-ab="date">—</span></div>
                 <div><span class="t-k">Время</span><span class="t-v" data-ab="time">—</span></div>
                 <div><span class="t-k">Город</span><span class="t-v" data-ab="city">—</span></div>
-                <div><span class="t-k">Кто</span><span class="t-v" id="ab36-t-role">—</span></div>
+                <div><span class="t-k">Место</span><span class="t-v" data-ab="place">—</span></div>
               </div>
             </div>
             <div class="t-stub">
@@ -704,12 +665,12 @@ html, body { background: #060f33; color-scheme: dark; }
           </article>
           <div class="done-actions">
             <button type="button" class="btn" id="ab36-save">Сохранить звезду для сторис</button>
-            <button type="button" class="again" id="ab36-again">Зарегистрировать ещё одного гостя</button>
+            <a href="#popup:reg" class="again js-reg js-again">Зарегистрировать ещё одного гостя</a>
           </div>
         </div>
       </div>
       <div class="fame-wrap rv">
-        <div class="fame" id="ab36-fame" aria-hidden="true"><span class="fame-name ph" id="ab36-fame-name">Ваше имя</span><span class="fame-med">36</span></div>
+        <div class="fame" id="ab36-fame" aria-hidden="true"><span class="fame-name ph" id="ab36-fame-name">Здесь будет ваше имя</span><span class="fame-med">36</span></div>
         <svg class="rope" id="ab36-rope" viewBox="0 0 470 150" aria-hidden="true">
           <g class="half half--l"><path d="M62 46 Q150 120 235 74" fill="none" stroke="url(#ab36-velvet)" stroke-width="13" stroke-linecap="round"/><path d="M62 42 Q150 114 235 70" fill="none" stroke="rgba(255,150,160,.35)" stroke-width="3" stroke-linecap="round"/><circle cx="235" cy="74" r="7" fill="url(#ab36-ball)"/></g>
           <g class="half half--r"><path d="M408 46 Q320 120 235 74" fill="none" stroke="url(#ab36-velvet)" stroke-width="13" stroke-linecap="round"/><path d="M408 42 Q320 114 235 70" fill="none" stroke="rgba(255,150,160,.35)" stroke-width="3" stroke-linecap="round"/></g>
@@ -757,12 +718,13 @@ html, body { background: #060f33; color-scheme: dark; }
     dress:      'Black & Gold',
     dressNote:  'Вечерний: тёмно-синий, чёрный или золото.',
     price:      'Вход бесплатный, но только по списку гостей — количество мест ограничено.',
-    popup:      '#popup:reg',
-    ticketField: 'Ticket',
+    popup:      '#popup:reg',   // хук попап-формы Tilda
+    nameField:  'Name',         // переменная поля с именем в форме Tilda
+    ticketField: 'Ticket',      // необязательное скрытое поле Tilda для номера билета
     logo:  '',   // официальный логотип AIESEC (белый, SVG/PNG) — ссылка. Пусто = надпись
     human: '',   // AIESEC human (PNG с прозрачным фоном) — ссылка. Пусто = не показывать
     imageBase: 'images/',
-    images: { star: 'star.webp', banner: 'banner.webp' },
+    images: { star: 'star.webp' },
     /* Полароиды гирлянды. photo — ссылка на фото (необязательно): без фото рисуется иллюстрация. */
     memories: [
       { year: '1990', caption: 'С этого всё началось', icon: 'spark' },
@@ -775,40 +737,6 @@ html, body { background: #060f33; color-scheme: dark; }
     ]
   };
 
-  var FIELDS = [
-    { id: 'name', tilda: 'Name', type: 'text', label: 'Имя и фамилия', required: true,
-      attrs: { autocomplete: 'name', autocapitalize: 'words', enterkeyhint: 'next', maxlength: '60' },
-      validate: function (v) {
-        if (!v) return 'Укажите имя и фамилию';
-        if (v.split(/\s+/).length < 2) return 'Добавьте фамилию — по ней мы найдём вас в списке';
-        if (/\d/.test(v)) return 'В имени не должно быть цифр';
-        return '';
-      } },
-    { id: 'contact', tilda: 'Contact', type: 'text', label: 'Telegram или телефон', required: true, hint: '@username или +7 7XX XXX XX XX',
-      attrs: { autocomplete: 'tel', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'next', maxlength: '40' },
-      validate: function (v) {
-        if (!v) return 'Нужен контакт, чтобы прислать детали';
-        var tg = v.replace(/^https?:\/\/(t\.me|telegram\.me)\//i, '@');
-        if (/^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(tg)) return '';
-        var digits = v.replace(/\D/g, '');
-        if (/^[+\d][\d\s()\-]*$/.test(v) && digits.length >= 10 && digits.length <= 15) return '';
-        return 'Укажите @username в Telegram или номер телефона';
-      } },
-    { id: 'email', tilda: 'Email', type: 'email', label: 'Email', required: true,
-      attrs: { autocomplete: 'email', inputmode: 'email', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'next', maxlength: '120' },
-      validate: function (v) {
-        if (!v) return 'Укажите email';
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Проверьте email — похоже на опечатку';
-        return '';
-      } },
-    { id: 'role', tilda: 'Role', type: 'choice', label: 'Кто вы?', required: true,
-      options: ['Мембер AIESEC', 'Алюмни', 'Партнёр', 'Гость'],
-      validate: function (v) { return v ? '' : 'Выберите вариант'; } },
-    { id: 'entity', tilda: 'Entity', type: 'text', label: 'LC, департамент или роль', required: false, hint: 'Например: AIESEC in Almaty, OGX',
-      attrs: { autocomplete: 'organization', enterkeyhint: 'done', maxlength: '120' } },
-    { id: 'consent', type: 'consent', required: true, label: 'Согласен(на) на обработку персональных данных',
-      validate: function (v) { return v ? '' : 'Без согласия мы не сможем вас зарегистрировать'; } }
-  ];
   /* ═════════════════════════════════════════════ */
 
   var root = document.getElementById('ab36');
@@ -856,10 +784,6 @@ html, body { background: #060f33; color-scheme: dark; }
   if (/^(https?:)?\/\//.test(su) && su.indexOf(location.origin) !== 0) starImg.crossOrigin = 'anonymous';
   starImg.onload = function () { root.style.setProperty('--img-star', 'url("' + su + '")'); root.classList.add('imgs-on'); setTimeout(fitFame, 30); };
   starImg.src = su;
-  var banner = document.getElementById('ab36-banner'), bi = new Image();
-  bi.onload = function () { banner.style.background = 'url("' + imgUrl('banner') + '") center / cover no-repeat'; };
-  bi.onerror = function () { banner.innerHTML = '<div class="reg-banner-fb"><b>AIESEC</b>Birthday<i>36</i></div>'; };
-  bi.src = imgUrl('banner');
 
   /* ── старт анимаций после загрузки шрифтов ── */
   function play() { root.classList.add('play'); setTimeout(function () { root.classList.add('lit'); }, 1500); }
@@ -1097,7 +1021,7 @@ html, body { background: #060f33; color-scheme: dark; }
       while (fameName.offsetHeight > w * 0.14 && fs > 9 && guard++ < 160) { fs -= 0.5; fameName.style.setProperty('--fs', fs + 'px'); }
     }
   }
-  function setStarName(name) { var n = (name || '').trim(); fameName.textContent = n || 'Ваше имя'; fameName.classList.toggle('ph', !n); fitFame(); }
+  function setStarName(name) { var n = (name || '').trim(); fameName.textContent = n || 'Здесь будет ваше имя'; fameName.classList.toggle('ph', !n); fitFame(); }
   var savedGuest = store.get('ab36-guest');
   setStarName(savedGuest && savedGuest.name);
   window.addEventListener('resize', fitFame);
@@ -1105,156 +1029,39 @@ html, body { background: #060f33; color-scheme: dark; }
   var rope = document.getElementById('ab36-rope'), ropeCap = document.getElementById('ab36-rope-cap');
   function openRope(on) { rope.classList.toggle('open', on); ropeCap.textContent = on ? 'вы в списке — проходите ✦' : 'вход по списку гостей'; }
 
-  /* ══════════ РЕГИСТРАЦИЯ ══════════ */
-  var form = document.getElementById('ab36-form'), fieldsBox = document.getElementById('ab36-fields');
-  var alertBox = document.getElementById('ab36-alert'), submitBtn = document.getElementById('ab36-submit');
-  var viewForm = document.getElementById('ab36-view-form');
-  var touched = {};
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-
-  fieldsBox.innerHTML = FIELDS.map(function (f) {
-    var id = 'ab36-f-' + f.id, err = id + '-err', hint = id + '-hint';
-    if (f.type === 'choice') {
-      return '<fieldset class="choice" id="' + id + '" aria-describedby="' + err + '"><legend>' + esc(f.label) + '</legend><div class="choice-grid">' +
-        f.options.map(function (o) { return '<label><input type="radio" name="' + f.id + '" value="' + esc(o) + '"' + (f.required ? ' required' : '') + '><span>' + esc(o) + '</span></label>'; }).join('') +
-        '</div><span class="err" id="' + err + '" aria-live="polite"></span></fieldset>';
-    }
-    if (f.type === 'consent') {
-      return '<div class="consent-wrap"><label class="consent" id="' + id + '-wrap"><input type="checkbox" id="' + id + '" name="' + f.id + '" aria-describedby="' + err + '"' + (f.required ? ' required' : '') + '>' +
-        '<span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' +
-        '<span>' + esc(f.label) + '</span></label><span class="err" id="' + err + '" aria-live="polite"></span></div>';
-    }
-    var attrs = Object.keys(f.attrs || {}).map(function (k) { return k + '="' + esc(f.attrs[k]) + '"'; }).join(' ');
-    return '<div class="field" data-f="' + f.id + '"><input id="' + id + '" name="' + f.id + '" type="' + f.type + '" placeholder=" " ' + attrs +
-      (f.required ? ' required aria-required="true"' : '') + ' aria-describedby="' + (f.hint ? hint + ' ' : '') + err + '">' +
-      '<label for="' + id + '">' + esc(f.label) + (f.required ? '' : '<span class="opt">необязательно</span>') + '</label>' +
-      '<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' +
-      (f.hint ? '<span class="hint" id="' + hint + '">' + esc(f.hint) + '</span>' : '') +
-      '<span class="err" id="' + err + '" aria-live="polite"></span></div>';
-  }).join('');
-
-  var nameInput = document.getElementById('ab36-f-name');
-  nameInput.addEventListener('input', function () { setStarName(nameInput.value); });
-
-  function valueOf(f) {
-    if (f.type === 'choice') { var c = form.querySelector('input[name="' + f.id + '"]:checked'); return c ? c.value : ''; }
-    if (f.type === 'consent') return form.querySelector('#ab36-f-' + f.id).checked;
-    return form.querySelector('#ab36-f-' + f.id).value.trim().replace(/\s+/g, ' ');
-  }
-  function check(f, show) {
-    var v = valueOf(f), msg = f.validate ? f.validate(v) : '';
-    if (!f.required && !v) msg = '';
-    if (show) {
-      document.getElementById('ab36-f-' + f.id + '-err').textContent = msg;
-      var box = f.type === 'choice' ? document.getElementById('ab36-f-' + f.id) : f.type === 'consent' ? document.getElementById('ab36-f-' + f.id + '-wrap') : form.querySelector('[data-f="' + f.id + '"]');
-      box.classList.toggle('invalid', !!msg);
-      box.classList.toggle('valid', !msg && !!v && f.type !== 'consent' && f.type !== 'choice');
-      if (f.type !== 'choice') document.getElementById('ab36-f-' + f.id).setAttribute('aria-invalid', msg ? 'true' : 'false');
-    }
-    return msg;
-  }
-  FIELDS.forEach(function (f) {
-    $$('[name="' + f.id + '"]', form).forEach(function (el) {
-      el.addEventListener('blur', function () { if (el.value || touched[f.id]) { touched[f.id] = true; check(f, true); } });
-      el.addEventListener('input', function () { if (touched[f.id]) check(f, true); });
-      el.addEventListener('change', function () { if (f.type === 'choice' || f.type === 'consent') { touched[f.id] = true; check(f, true); } });
-    });
-  });
-
-  function findTildaForm() {
-    return Array.prototype.slice.call(document.querySelectorAll('form')).filter(function (f) {
-      return !root.contains(f) && f.querySelector('[name="' + FIELDS[0].tilda + '"]') && f.querySelector('[name="Email"], [name="' + FIELDS[1].tilda + '"]');
-    })[0] || null;
-  }
-  function hasTildaPopup() { return !!document.querySelector('[data-tooltip-hook="' + CONFIG.popup + '"]'); }
-  function mode() { return findTildaForm() ? 'bridge' : hasTildaPopup() ? 'popup' : 'preview'; }
-  function applyMode() {
-    var m = mode();
-    root.classList.toggle('mode-popup', m === 'popup');
-    document.getElementById('ab36-mode-note').textContent = m === 'preview' ? 'Демо-режим: форма Tilda не подключена, заявка не отправится.' : '';
-    var f = findTildaForm();
-    if (f) { var rec = f.closest('.t-rec'); if (rec && !f.closest('.t-popup')) { rec.setAttribute('aria-hidden', 'true'); rec.style.cssText += ';position:absolute!important;left:-10000px!important;top:0!important;width:1px!important;height:1px!important;overflow:hidden!important;'; } }
-  }
-  applyMode(); window.addEventListener('load', applyMode);
-
-  $$('.js-reg').forEach(function (a) {
-    a.setAttribute('href', CONFIG.popup);
-    a.addEventListener('click', function (e) {
-      if (mode() === 'popup') return;
-      e.preventDefault();
-      scrollToEl(regSec, 10);
-      if (fine && viewDone.hidden) setTimeout(function () { nameInput.focus({ preventScroll: true }); }, reduce ? 0 : 700);
-    });
-  });
-
-  function setLoading(on) {
-    submitBtn.disabled = on; submitBtn.classList.toggle('loading', on); submitBtn.setAttribute('aria-busy', on ? 'true' : 'false');
-    $('.lbl', submitBtn).textContent = on ? 'Отправляем…' : 'Зарегистрироваться';
-    $$('input', form).forEach(function (i) { i.readOnly = on; });
-  }
+  /* ══════════ РЕГИСТРАЦИЯ: попап-форма Tilda ══════════ */
+  var viewForm = document.getElementById('ab36-view-form'), demoNote = document.getElementById('ab36-demo-note');
   function makeCode() {
     var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '';
     var rnd = window.crypto && crypto.getRandomValues ? crypto.getRandomValues(new Uint8Array(6)) : [0, 0, 0, 0, 0, 0].map(function () { return Math.random() * 256; });
     for (var i = 0; i < 6; i++) s += A[rnd[i] % A.length];
     return 'AB36-' + s.slice(0, 3) + '-' + s.slice(3);
   }
-  function sendViaTilda(tform, data) {
-    return new Promise(function (resolve, reject) {
-      FIELDS.forEach(function (f) {
-        if (!f.tilda) return;
-        var el = tform.querySelector('[name="' + f.tilda + '"]'); if (!el) return;
-        el.value = data[f.id] || '';
-        el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));
-      });
-      var tk = tform.querySelector('[name="' + CONFIG.ticketField + '"]'); if (tk) tk.value = data.code;
-      var done = false, timer, mo;
-      function finish(ok, msg) { if (done) return; done = true; clearTimeout(timer); if (mo) mo.disconnect(); document.removeEventListener('tildaform:aftersuccess', onOk, true); ok ? resolve() : reject(new Error(msg || '')); }
-      function onOk(e) { if (e.target === tform || tform.contains(e.target) || (e.target.contains && e.target.contains(tform))) finish(true); }
-      document.addEventListener('tildaform:aftersuccess', onOk, true);
-      mo = new MutationObserver(function () {
-        var ok = tform.querySelector('.js-successbox');
-        if (tform.classList.contains('js-send-form-success') || (ok && ok.style.display && ok.style.display !== 'none')) return finish(true);
-        var er = tform.querySelector('.js-errorbox-all');
-        if (er && er.style.display && er.style.display !== 'none' && er.textContent.trim()) finish(false, er.textContent.trim());
-      });
-      mo.observe(tform, { attributes: true, subtree: true, attributeFilter: ['style', 'class'] });
-      timer = setTimeout(function () { finish(false, 'timeout'); }, 15000);
-      var btn = tform.querySelector('[type="submit"], .t-submit');
-      if (btn) btn.click(); else if (tform.requestSubmit) tform.requestSubmit(); else tform.submit();
-    });
-  }
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    alertBox.hidden = true;
-    var firstBad = null, data = {};
-    FIELDS.forEach(function (f) { touched[f.id] = true; data[f.id] = valueOf(f); if (check(f, true) && !firstBad) firstBad = f; });
-    if (firstBad) {
-      var el = firstBad.type === 'choice' ? form.querySelector('input[name="' + firstBad.id + '"]') : document.getElementById('ab36-f-' + firstBad.id);
-      el.focus({ preventScroll: true });
-      var box = el.closest('.field, .choice, .consent-wrap');
-      if (box && box.scrollIntoView) box.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
-      return;
-    }
-    data.code = makeCode(); data.no = String(100 + Math.floor(Math.random() * 900));
-    var m = mode(), tform = findTildaForm();
-    setLoading(true);
-    var job = m === 'bridge' && tform ? sendViaTilda(tform, data) : new Promise(function (r) { setTimeout(r, 1000); });
-    job.then(function () {
-      setLoading(false);
-      var guest = { name: data.name, role: data.role, code: data.code, no: data.no };
-      store.set('ab36-guest', guest); setStarName(guest.name); showTicket(guest, true);
-    }, function (err) {
-      setLoading(false); alertBox.hidden = false;
-      alertBox.textContent = (err && err.message && err.message !== 'timeout') ? 'Не получилось отправить: ' + err.message : 'Не получилось отправить заявку. Проверьте интернет и попробуйте ещё раз или напишите организаторам.';
+  var pending = { code: makeCode(), no: String(100 + Math.floor(Math.random() * 900)) };
+  function hasTildaPopup() { return !!document.querySelector('[data-tooltip-hook="' + CONFIG.popup + '"]'); }
+  function field(form, name) { return form ? form.querySelector('[name="' + name + '"]') : null; }
+
+  // все кнопки регистрации открывают попап Tilda; без него (предпросмотр) ведут к блоку и показывают подсказку
+  $$('.js-reg').forEach(function (a) {
+    a.setAttribute('href', CONFIG.popup);
+    a.addEventListener('click', function (e) {
+      if (a.classList.contains('js-again')) { store.set('ab36-guest', null); setStarName(''); openRope(false); viewDone.hidden = true; viewForm.hidden = false; pending = { code: makeCode(), no: String(100 + Math.floor(Math.random() * 900)) }; }
+      if (hasTildaPopup()) return; // Tilda откроет попап сама
+      e.preventDefault();
+      if (!inView(regSec)) scrollToEl(regSec, 10);
+      demoNote.hidden = false; demoNote.classList.remove('flash'); void demoNote.offsetWidth; demoNote.classList.add('flash');
     });
   });
-  document.getElementById('ab36-again').addEventListener('click', function () {
-    form.reset(); touched = {};
-    $$('.invalid, .valid', form).forEach(function (el) { el.classList.remove('invalid', 'valid'); });
-    $$('.err', form).forEach(function (el) { el.textContent = ''; });
-    store.set('ab36-guest', null); setStarName(''); openRope(false);
-    viewDone.hidden = true; viewForm.hidden = false; nameInput.focus();
-  });
+
+  // имя появляется на звезде прямо во время ввода в форме Tilda; номер билета подставляется в скрытое поле
+  document.addEventListener('input', function (e) {
+    var t = e.target; if (!t || !t.name || root.contains(t)) return;
+    if (t.name === CONFIG.nameField) setStarName(t.value);
+  }, true);
+  document.addEventListener('focusin', function (e) {
+    var f = e.target && e.target.form, tk = field(f, CONFIG.ticketField);
+    if (tk && !tk.value) tk.value = pending.code;
+  }, true);
 
   function bars(code) {
     var x = 0, out = '', s = code.replace(/\W/g, '');
@@ -1273,7 +1080,6 @@ html, body { background: #060f33; color-scheme: dark; }
   }
   function showTicket(g, fresh) {
     document.getElementById('ab36-t-name').textContent = g.name;
-    document.getElementById('ab36-t-role').textContent = g.role || 'Гость';
     document.getElementById('ab36-t-code').textContent = g.code;
     document.getElementById('ab36-t-no').textContent = '№ ' + g.no;
     document.getElementById('ab36-t-bars').innerHTML = bars(g.code);
@@ -1325,14 +1131,13 @@ html, body { background: #060f33; color-scheme: dark; }
     });
   });
 
-  /* регистрация через стандартный попап Tilda — тоже показываем билет */
+  /* успешная отправка формы Tilda: канат открывается, имя на звезде, билет */
   document.addEventListener('tildaform:aftersuccess', function (e) {
-    if (mode() !== 'popup') return;
-    var f = e.target && e.target.querySelector ? e.target : null;
-    var nameEl = f && f.querySelector('[name="' + FIELDS[0].tilda + '"]'), roleEl = f && f.querySelector('[name="Role"]');
-    var g = { name: nameEl ? nameEl.value : 'Гость', role: roleEl ? roleEl.value : '', code: makeCode(), no: String(100 + Math.floor(Math.random() * 900)) };
-    store.set('ab36-guest', g); setStarName(g.name); root.classList.remove('mode-popup'); showTicket(g, true);
-    setTimeout(function () { scrollToEl(regSec, 10); }, 600);
+    var t = e.target, f = t && t.tagName === 'FORM' ? t : (t && t.querySelector ? t.querySelector('form') : null);
+    var nameEl = field(f, CONFIG.nameField), tk = field(f, CONFIG.ticketField);
+    var g = { name: nameEl && nameEl.value.trim() ? nameEl.value.trim() : 'Гость', code: tk && tk.value ? tk.value : pending.code, no: pending.no };
+    store.set('ab36-guest', g); setStarName(g.name); showTicket(g, true);
+    pending = { code: makeCode(), no: String(100 + Math.floor(Math.random() * 900)) };
   }, true);
 })();
 </script>
