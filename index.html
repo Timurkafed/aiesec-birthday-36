@@ -10,7 +10,7 @@
   Если полей с такими именами нет, но есть попап #popup:reg — кнопки откроют стандартную форму Tilda.
   Без формы Tilda (просмотр файла) — демо-режим.
 
-  ЛОГОТИП / AIESEC HUMAN / ДАТА / МЕСТО / ПОЛЯ / КАРТИНКИ — объект CONFIG и массив FIELDS внизу файла.
+  ДАТА / МЕСТО / ЛОГОТИП / AIESEC HUMAN / ФОТО ДЛЯ ПОЛАРОИДОВ / КАРТИНКИ — CONFIG внизу файла.
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -19,41 +19,45 @@
 <meta property="og:title" content="AIESEC Birthday · 36 лет">
 <meta property="og:description" content="Один вечер для всех поколений AIESEC в Алматы. Регистрация открыта.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0a0707">
+<meta name="theme-color" content="#060f33">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@600;700;800;900&family=Unbounded:wght@500;600;700;800&family=Dela+Gothic+One&family=Inter+Tight:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&family=Golos+Text:wght@400;500;600;700&family=Fira+Sans+Extra+Condensed:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;1,400;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 
 <style>
-html, body { background: #0a0707; color-scheme: dark; }
+html, body { background: #060f33; color-scheme: dark; }
+/* Ночь премьеры: глубокий синий AIESEC, золото Art Deco, казахский орнамент, щепотка Голливуда */
 .ab36 {
-  /* Стена премьеры: чёрная сцена, красный бархат, синий свет AIESEC */
-  --bg: #0a0707;
-  --bg-2: #120d0e;
-  --bg-3: #1b1416;
-  --ink: #f6f1ea;
-  --ink-2: rgba(246, 241, 234, 0.74);
-  --ink-3: rgba(246, 241, 234, 0.5);
-  --line: rgba(246, 241, 234, 0.13);
+  --night: #040b26;
+  --navy: #071540;
+  --navy-2: #0c1f5c;
+  --royal: #2531d4;
   --blue: #037ef3;
-  --blue-2: #3b9cff;
-  --orange: #f48924;
-  --teal: #0cb9c1;
-  --red: #b3121d;
-  --brass: #d6ae5c;
-  --paper: #f1e6d2;
-  --error: #ff8a80;
+  --sky: #8ec7ff;
+  --violet: #5f4b8b;
+  --gold: #d8b56a;
+  --gold-hi: #f6e3a8;
+  --gold-lo: #a8843f;
+  --ink: #f6f2ea;
+  --ink-2: rgba(246, 242, 234, 0.78);
+  --ink-3: rgba(246, 242, 234, 0.55);
+  --line: rgba(216, 181, 106, 0.3);
+  --burgundy: #7d1426;
+  --paper: #fbf7ee;
+  --error: #ff8f86;
+  --gold-g: linear-gradient(180deg, #faeab8 0%, #dcbb70 42%, #a8843f 72%, #efd594 100%);
 
-  --img-hero-d: none; --img-hero-m: none; --img-velvet: none; --img-seats: none; --img-mic: none; --img-star: none;
-
+  --img-star: none;
   --gut: clamp(20px, 5vw, 72px);
-  --max: 1320px;
-  --navh: 68px;
-  --f-d: 'Fira Sans Extra Condensed', 'Oswald', 'Arial Narrow', sans-serif;
+  --max: 1280px;
+  --navh: 66px;
   --f-b: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-s: 'Great Vibes', 'Segoe Script', cursive;
+  --f-n: 'Playfair Display', Georgia, serif;
+  --f-h: 'Caveat', 'Comic Sans MS', cursive;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  position: relative; background: var(--bg); color: var(--ink);
+  position: relative; background: var(--night); color: var(--ink);
   font-family: var(--f-b); font-size: 16px; line-height: 1.6;
   overflow-x: clip; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
@@ -63,265 +67,245 @@ html, body { background: #0a0707; color-scheme: dark; }
 .ab36 img, .ab36 svg, .ab36 canvas { display: block; }
 .ab36 button, .ab36 input { font: inherit; color: inherit; }
 .ab36 button { background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.ab36 :focus-visible { outline: 2px solid var(--blue-2); outline-offset: 3px; }
+.ab36 :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
 .ab36 .sr { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; }
+.ab36 .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 .ab36 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); position: relative; z-index: 2; }
-.ab36 .label { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
-.ab36 .label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 12px var(--blue); }
-.ab36 .h2 { font-family: var(--f-d); font-weight: var(--dw, 600); text-transform: uppercase; font-size: calc(clamp(48px, 7vw, 112px) * var(--ds, 1)); line-height: 0.92; letter-spacing: calc(-0.005em * var(--lsf, 1) + var(--dlo, 0em)); text-wrap: balance; }
-.ab36 .h2 em { font-style: normal; color: var(--blue-2); }
-.ab36 .lead { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.7; color: var(--ink-2); max-width: 34em; }
+.ab36 .sec { position: relative; padding: clamp(96px, 11vw, 160px) 0; overflow: hidden; }
+.ab36 .pattern { position: absolute; inset: 0; pointer-events: none; opacity: 0.07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23d8b56a' stroke-width='1.2'%3E%3Cpath d='M36 6 66 36 36 66 6 36Z'/%3E%3Cpath d='M36 20 52 36 36 52 20 36Z'/%3E%3Cpath d='M36 30h-6v6h6v6h6v-6h-6z'/%3E%3Cpath d='M0 0h8v8M72 0h-8v8M0 72h8v-8M72 72h-8v-8'/%3E%3C/svg%3E"); background-size: 72px 72px; }
 
-/* AIESEC wordmark (замените на официальный логотип через CONFIG.logo) */
-.ab36 .wm { font-family: var(--f-b); font-weight: 800; letter-spacing: 0.01em; line-height: 1; }
-.ab36 .wm img { height: 1em; width: auto; }
+/* кикер: казахский ромб + золото */
+.ab36 .kick { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 18px; font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+.ab36 .kick::before { content: ""; width: 10px; height: 10px; border: 1.5px solid currentColor; transform: rotate(45deg); box-shadow: inset 0 0 0 2px var(--night), inset 0 0 0 4px currentColor; }
+.ab36 .h2 { font-family: var(--f-b); font-weight: 700; text-transform: uppercase; font-size: clamp(40px, 6vw, 88px); line-height: 0.98; letter-spacing: 0.01em; text-wrap: balance; }
+.ab36 .h2 .s { display: inline-block; font-family: var(--f-s); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 1.32em; line-height: 0.6; color: var(--gold-hi); margin-left: 0.04em; vertical-align: -0.08em; }
+.ab36 .lead { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.75; color: var(--ink-2); max-width: 34em; }
+.ab36 .note { font-family: var(--f-h); font-size: 24px; line-height: 1.1; color: var(--gold-hi); }
 
-/* buttons */
+/* кнопки Art Deco: срезанные углы, золото */
 .ab36 .btn {
-  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-  height: 58px; padding: 0 30px; border-radius: 999px; white-space: nowrap;
-  background: var(--blue); color: #fff !important; font-size: 15px; font-weight: 700; letter-spacing: 0.02em;
-  box-shadow: 0 10px 30px -8px rgba(3, 126, 243, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  transition: background .25s, box-shadow .3s, transform .35s var(--ease);
-  will-change: transform;
+  --cut: 12px;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; isolation: isolate;
+  height: 58px; padding: 0 32px; white-space: nowrap; overflow: hidden;
+  font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #11163a !important;
+  background: var(--gold-g);
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
+  transition: transform .35s var(--ease), filter .3s;
 }
+.ab36 .btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.85), transparent); transform: skewX(-20deg); z-index: -1; transition: left .9s var(--ease); }
+.ab36 .btn:hover { filter: brightness(1.06); }
+.ab36 .btn:hover::after { left: 130%; }
 .ab36 .btn svg { width: 18px; height: 18px; transition: transform .35s var(--ease); }
-.ab36 .btn:hover { background: var(--blue-2); box-shadow: 0 14px 40px -6px rgba(3, 126, 243, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
 .ab36 .btn:hover svg { transform: translateX(4px); }
 .ab36 .btn[disabled] { opacity: 0.6; cursor: not-allowed; }
-.ab36 .btn--ghost { background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.ab36 .btn--ghost:hover { background: rgba(255, 255, 255, 0.12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4); }
+.ab36 .btn--line { color: var(--gold-hi) !important; background: var(--gold); }
+.ab36 .btn--line::before { content: ""; position: absolute; inset: 1.5px; z-index: -2; background: var(--night); clip-path: inherit; }
+.ab36 .btn--line:hover { color: #11163a !important; }
+.ab36 .btn--line:hover::before { opacity: 0; }
 
 /* progress + nav */
-.ab36 .progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; z-index: 960; transform-origin: left; transform: scaleX(var(--sp, 0)); background: linear-gradient(90deg, var(--blue), var(--blue-2)); box-shadow: 0 0 10px var(--blue); pointer-events: none; }
+.ab36 .progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; z-index: 960; transform-origin: left; transform: scaleX(var(--sp, 0)); background: var(--gold-g); pointer-events: none; }
 .ab36 .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; height: var(--navh); display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 var(--gut); border-bottom: 1px solid transparent; transition: background .35s, border-color .35s; }
-.ab36 .nav.solid { background: rgba(10, 7, 7, 0.82); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom-color: var(--line); }
-.ab36 .logo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
-.ab36 .logo .wm { font-size: 22px; }
-.ab36 .logo b { display: grid; place-items: center; height: 24px; padding: 0 8px; border-radius: 999px; background: var(--blue); font-family: var(--f-d); font-size: 15px; font-weight: var(--dw, 600); letter-spacing: calc(0.04em * var(--lsf, 1) + var(--dlo, 0em)); }
+.ab36 .nav.solid { background: rgba(4, 11, 38, 0.84); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom-color: var(--line); }
+.ab36 .logo { display: inline-flex; gap: 8px; min-height: 44px; align-items: center; }
+.ab36 .wm { font-family: var(--f-b); font-weight: 600; letter-spacing: 0.04em; line-height: 1; }
+.ab36 .wm img { height: 1em; width: auto; }
+.ab36 .logo .wm { font-size: 20px; }
+.ab36 .logo i { font-family: var(--f-s); font-style: normal; font-size: 26px; line-height: 1; color: var(--gold-hi); }
 .ab36 .nav-links { display: flex; gap: clamp(18px, 2.4vw, 36px); list-style: none; }
-.ab36 .nav-links a { font-size: 13.5px; font-weight: 600; color: var(--ink-2); padding: 12px 0; transition: color .2s; }
-.ab36 .nav-links a:hover { color: #fff; }
-.ab36 .nav .btn { height: 44px; padding: 0 20px; font-size: 14px; box-shadow: none; }
+.ab36 .nav-links a { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); padding: 12px 0; transition: color .2s; }
+.ab36 .nav-links a:hover { color: var(--gold-hi); }
+.ab36 .nav .btn { height: 42px; padding: 0 20px; font-size: 12px; --cut: 9px; }
 
-/* ═════ HERO: живая сцена ═════ */
-.ab36 .hero { position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; isolation: isolate; display: grid; place-items: center; text-align: center; }
-.ab36 .hero-photo { position: absolute; inset: -3%; z-index: -3; background: radial-gradient(40% 50% at 50% 30%, rgba(255, 190, 130, 0.2), transparent 70%), linear-gradient(180deg, #2a0306, #120203); transform: translate3d(var(--px, 0px), var(--py, 0px), 0); transition: transform .8s var(--ease); }
-.ab36.imgs-hero .hero-photo { background: var(--img-hero-d) center top / cover no-repeat, #0d0605; }
-@media (max-aspect-ratio: 4/5) {
-  .ab36.imgs-hero .hero-photo { inset: 0; background: linear-gradient(180deg, transparent calc(var(--navh) + 100vw * 1.5 - 200px), #0d0605 calc(var(--navh) + 100vw * 1.5 - 20px)), var(--img-hero-m) center var(--navh) / 100% auto no-repeat, #0d0605; }
-}
-.ab36 .hero-dark { position: absolute; inset: 0; z-index: -2; pointer-events: none; background: radial-gradient(circle var(--r, 460px) at var(--mx, 50%) var(--my, 32%), rgba(6, 3, 3, 0) 0%, rgba(6, 3, 3, 0.18) 38%, rgba(6, 3, 3, 0.82) 100%); }
-.ab36 .hero-dark::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 7, 7, 0.55), transparent 20%, transparent 72%, var(--bg)); }
-.ab36 .dust { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
-.ab36 .hero-inner { position: relative; z-index: 2; width: 100%; max-width: 900px; padding: calc(var(--navh) + 20px) var(--gut) 40px; }
-.ab36 .presents { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
-.ab36 .presents .wm { font-size: 18px; letter-spacing: 0.02em; color: #fff; text-transform: none; }
-.ab36 .num36 {
-  display: block; margin: 4px auto 0; font-family: var(--f-d); font-weight: var(--dw, 700); line-height: 0.8; letter-spacing: calc(-0.03em * var(--lsf, 1) + var(--dlo, 0em));
-  font-size: calc(clamp(170px, min(34vw, 36vh), 360px) * var(--ns, var(--ds, 1)));
-  background: radial-gradient(circle at var(--lx, 50%) var(--ly, 0%), #ffffff 0%, #fbeedd 18%, #c9b29a 46%, #5a4a3f 78%, #2d2420 100%);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #f6f1ea;
-  filter: drop-shadow(0 0 30px rgba(255, 200, 140, 0.18)) drop-shadow(0 20px 30px rgba(0, 0, 0, 0.6));
-}
-.ab36 .title { display: block; margin-top: 8px; font-family: var(--f-d); font-weight: var(--dw, 600); text-transform: uppercase; font-size: calc(clamp(30px, 4.6vw, 64px) * var(--ds, 1)); line-height: 1; letter-spacing: calc(0.12em * var(--lsf, 1) + var(--dlo, 0em)); padding-left: 0.12em; }
-.ab36 .title i { font-style: normal; color: var(--blue-2); }
-.ab36 .hero-meta { margin-top: 20px; display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
-.ab36 .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
-.ab36 .hero-meta span + span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--blue); margin-right: 14px; }
-.ab36 .hero-actions { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
-.ab36 .board { display: inline-flex; gap: 10px; margin-top: 34px; }
+/* ═════ HERO — шапка премьеры ═════ */
+.ab36 .hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; isolation: isolate; display: grid; place-items: center; text-align: center; padding: calc(var(--navh) + 40px) 0 clamp(90px, 12vh, 140px); background: radial-gradient(70% 60% at 50% 35%, #0f2368 0%, #081646 45%, var(--night) 100%); }
+.ab36 .sky { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; }
+.ab36 .lamp { position: absolute; bottom: 0; z-index: -1; width: clamp(150px, 26vw, 400px); pointer-events: none; }
+.ab36 .lamp--l { left: 0; }
+.ab36 .lamp--r { right: 0; transform: scaleX(-1); }
+.ab36 .lamp svg { width: 100%; height: auto; overflow: visible; }
+.ab36 .lamp .line { stroke-dasharray: 900; stroke-dashoffset: 900; }
+.ab36.play .lamp .line { animation: ab36-draw 2.4s var(--ease) forwards; animation-delay: var(--d, 0s); }
+@keyframes ab36-draw { to { stroke-dashoffset: 0; } }
+.ab36 .cone { position: absolute; left: 11.1%; bottom: 9.5%; width: 90vh; height: 150vh; margin-left: -45vh; transform-origin: 50% 100%; transform: rotate(var(--a, 30deg)); pointer-events: none; background: radial-gradient(ellipse 30% 70% at 50% 100%, rgba(255, 228, 165, 0.42), rgba(255, 228, 165, 0.12) 45%, transparent 75%); clip-path: polygon(50% 100%, 36% 0, 64% 0); filter: blur(6px); mix-blend-mode: screen; opacity: 0; transition: opacity 1.2s; }
+.ab36.play .cone { opacity: 1; transition-delay: 1s; }
+.ab36 .hero-inner { position: relative; z-index: 2; width: 100%; max-width: 1100px; padding: 0 var(--gut); }
+.ab36 .presents { font-size: 12px; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase; color: var(--ink-2); }
+.ab36 .title { position: relative; display: inline-block; margin: clamp(14px, 3vh, 30px) auto 0; text-align: left; line-height: 1; }
+.ab36 .t-aiesec { position: relative; z-index: 2; display: block; margin-left: 16%; font-family: var(--f-b); font-weight: 500; font-size: clamp(44px, 6.8vw, 108px); letter-spacing: 0.04em; line-height: 1; color: #fff; text-shadow: 0 4px 30px rgba(0, 0, 0, 0.35); }
+.ab36 .t-aiesec img { height: 0.74em; width: auto; }
+.ab36 .t-birthday { position: relative; z-index: 2; display: block; margin-top: -0.12em; font-family: var(--f-s); font-weight: 400; font-size: clamp(110px, 15vw, 250px); line-height: 0.95; color: #fff; background: linear-gradient(180deg, #ffffff 30%, #cfd8ea 70%, #ffffff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.35)); padding: 0 0.12em 0.1em 0; }
+.ab36 .t-36 { position: absolute; z-index: 1; right: -27%; top: 2%; height: 108%; width: auto; overflow: visible; }
+.ab36 .t-36 text { stroke-dasharray: 1600; stroke-dashoffset: 1600; }
+.ab36.play .t-36 text { animation: ab36-draw 3.2s cubic-bezier(.4, 0, .2, 1) .5s forwards; }
+.ab36 .t-36 .spark { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.ab36.play .t-36 .spark { animation: ab36-spark 3s ease-in-out 3.2s infinite; }
+@keyframes ab36-spark { 0%, 100% { opacity: 0.2; transform: scale(.6) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+.ab36 .hero-meta { margin-top: clamp(26px, 4.5vh, 44px); display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 18px; font-size: 14px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); }
+.ab36 .hero-meta i { width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
+.ab36 .hero-actions { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+.ab36 .board { display: inline-flex; align-items: flex-end; gap: 10px; margin-top: 34px; }
 .ab36 .cell { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.ab36 .cell b { position: relative; display: block; width: 64px; height: 58px; overflow: hidden; border-radius: 8px; background: linear-gradient(#1d1617 50%, #151011 50%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 10px 20px rgba(0, 0, 0, 0.45); font-family: var(--f-d); font-weight: var(--dw, 600); font-size: 34px; line-height: 58px; color: #fff; font-variant-numeric: tabular-nums; }
-.ab36 .cell b::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, 0.7); z-index: 2; }
+.ab36 .cell b { position: relative; display: block; width: 66px; height: 62px; overflow: hidden; border: 1px solid var(--line); background: rgba(4, 11, 38, 0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-family: var(--f-n); font-style: italic; font-weight: 500; font-size: 34px; line-height: 60px; color: var(--gold-hi); font-variant-numeric: lining-nums tabular-nums; }
+.ab36 .cell b::before, .ab36 .cell b::after { content: ""; position: absolute; width: 8px; height: 8px; border: 1px solid var(--gold); }
+.ab36 .cell b::before { top: 3px; left: 3px; border-right: 0; border-bottom: 0; }
+.ab36 .cell b::after { bottom: 3px; right: 3px; border-left: 0; border-top: 0; }
 .ab36 .cell b span { position: absolute; inset: 0; }
 .ab36 .cell b span.in { animation: ab36-roll-in .45s var(--ease) both; }
 .ab36 .cell b span.out { animation: ab36-roll-out .45s var(--ease) both; }
 @keyframes ab36-roll-in { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes ab36-roll-out { to { transform: translateY(100%); opacity: 0; } }
-.ab36 .cell small { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
-.ab36 .scroll-hint { position: absolute; left: 50%; bottom: 22px; z-index: 2; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); pointer-events: none; }
-.ab36 .scroll-hint i { width: 1px; height: 34px; background: linear-gradient(var(--ink-2), transparent); animation: ab36-hint 2s var(--ease) infinite; transform-origin: top; }
-@keyframes ab36-hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+.ab36 .cell small { font-size: 9.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-3); }
 
-/* intro: закрытый занавес с логотипом */
-.ab36 .intro { position: fixed; inset: 0; z-index: 1000; display: none; pointer-events: none; }
-.ab36.intro-on .intro { display: block; pointer-events: auto; cursor: pointer; }
-.ab36 .intro span { position: absolute; top: 0; bottom: 0; width: 50.5%; background: linear-gradient(180deg, rgba(0,0,0,.55), transparent 30%, transparent 70%, rgba(0,0,0,.7)), var(--img-velvet) center / auto 100% repeat-x, linear-gradient(90deg, #5e070d, #9c111b, #5e070d); transition: transform 1.7s cubic-bezier(0.7, 0, 0.2, 1); }
-.ab36 .intro span:nth-child(1) { left: 0; box-shadow: 20px 0 40px rgba(0,0,0,.5); }
-.ab36 .intro span:nth-child(2) { right: 0; box-shadow: -20px 0 40px rgba(0,0,0,.5); }
-.ab36 .intro-mark { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; text-align: center; opacity: 0; animation: ab36-fadein .9s var(--ease) .2s forwards; transition: opacity .5s; }
-.ab36 .intro-mark .wm { font-size: clamp(44px, 8vw, 84px); color: #fff; text-shadow: 0 8px 30px rgba(0,0,0,.5); }
-.ab36 .intro-mark p { margin-top: 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,.8); }
-@keyframes ab36-fadein { to { opacity: 1; } }
-.ab36.intro-open .intro span:nth-child(1) { transform: translateX(-101%); }
-.ab36.intro-open .intro span:nth-child(2) { transform: translateX(101%); }
-.ab36.intro-open .intro-mark { opacity: 0 !important; animation: none; }
-
-/* hero entrance */
-.ab36.js .hero [data-in] { opacity: 0; transform: translateY(18px); }
-.ab36.play .hero [data-in] { animation: ab36-up 1s var(--ease) both; animation-delay: var(--d, 0s); }
+.ab36.js .hero [data-in] { opacity: 0; transform: translateY(16px); }
+.ab36.play .hero [data-in] { animation: ab36-up 1.1s var(--ease) both; animation-delay: var(--d, 0s); }
 @keyframes ab36-up { to { opacity: 1; transform: none; } }
-
-/* reveal */
 .ab36.js .rv { opacity: 0; transform: translateY(24px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }
 .ab36.js .rv.in { opacity: 1; transform: none; }
 
-/* marquee */
-.ab36 .marquee { position: relative; z-index: 3; overflow: hidden; white-space: nowrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg); }
-.ab36 .marquee-track { display: inline-flex; padding: 18px 0; will-change: transform; }
-.ab36 .marquee-track span { display: inline-flex; align-items: center; gap: 34px; padding-right: 34px; font-family: var(--f-d); font-weight: var(--dw, 500); font-size: calc(clamp(18px, 2vw, 26px) * var(--ds, 1)); letter-spacing: calc(0.06em * var(--lsf, 1) + var(--dlo, 0em)); text-transform: uppercase; color: var(--ink-2); }
-.ab36 .marquee-track span::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
-.ab36 .marquee-track b { color: #fff; font-weight: 600; }
+/* ═════ МОЗАИКА: пиксельный казахский орнамент ═════ */
+.ab36 .mosaic { position: relative; height: clamp(150px, 18vw, 230px); background: var(--night); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; touch-action: pan-y; }
+.ab36 .mosaic canvas { width: 100%; height: 100%; }
+.ab36 .mosaic-tag { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 14px 26px; background: var(--night); box-shadow: 0 0 0 1px var(--gold), 0 0 0 6px var(--night), 0 0 0 7px var(--line); text-align: center; white-space: nowrap; pointer-events: none; }
+.ab36 .mosaic-tag b { display: block; font-family: var(--f-n); font-style: italic; font-weight: 500; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.1; color: var(--gold-hi); }
+.ab36 .mosaic-tag span { display: block; margin-top: 4px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ink-2); }
 
-/* ═════ 36 ЛЕТ: прокрутка по годам ═════ */
-.ab36 .years { position: relative; background: radial-gradient(50% 60% at 50% 50%, rgba(3, 126, 243, 0.12), transparent 70%), var(--bg); }
-.ab36 .years-pin { padding: clamp(96px, 12vw, 160px) 0; }
-.ab36.pin-on .years { height: 300vh; }
-.ab36.pin-on .years-pin { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; display: flex; align-items: center; overflow: hidden; }
-.ab36 .years-grid { width: 100%; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px clamp(32px, 5vw, 80px); align-items: center; }
-.ab36 .years-left .label { margin-bottom: 18px; }
-.ab36 .year { font-family: var(--f-d); font-weight: var(--dw, 700); font-size: calc(clamp(120px, 21vw, 330px) * var(--ds, 1)); line-height: 0.8; letter-spacing: calc(-0.03em * var(--lsf, 1) + var(--dlo, 0em)); font-variant-numeric: tabular-nums; color: #fff; transition: color .4s; }
-.ab36 .year.done { color: var(--blue-2); text-shadow: 0 0 60px rgba(3, 126, 243, 0.45); }
-.ab36 .ticks { position: relative; display: flex; justify-content: space-between; height: 34px; margin-top: 28px; }
-.ab36 .ticks i { width: 2px; height: 14px; background: rgba(255, 255, 255, 0.18); border-radius: 2px; transition: background .2s, height .2s; }
-.ab36 .ticks i:nth-child(5n+1) { height: 24px; }
-.ab36 .ticks i.on { background: var(--blue-2); }
-.ab36 .ticks-cap { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--ink-3); letter-spacing: 0.08em; }
-.ab36 .lines { position: relative; min-height: 260px; }
-.ab36 .line { font-family: var(--f-d); font-weight: var(--dw, 500); font-size: calc(clamp(28px, 2.8vw, 44px) * var(--ds, 1)); line-height: 1.12; color: #fff; }
-.ab36 .line + .line { margin-top: 26px; }
-.ab36 .line small { display: block; margin-bottom: 10px; font-family: var(--f-b); font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue-2); }
-.ab36.pin-on .line { position: absolute; left: 0; right: 0; top: 50%; margin: 0; opacity: 0; transform: translateY(calc(-50% + 30px)); transition: opacity .6s var(--ease), transform .6s var(--ease); }
-.ab36.pin-on .line.on { opacity: 1; transform: translateY(-50%); }
+/* ═════ 36 ЛЕТ: гирлянда полароидов ═════ */
+.ab36 .memories { position: relative; padding: clamp(96px, 11vw, 150px) 0 clamp(80px, 9vw, 120px); overflow: hidden; background: radial-gradient(60% 50% at 80% 10%, rgba(142, 199, 255, 0.25), transparent 70%), linear-gradient(180deg, #2a38e0, var(--royal) 50%, #1b25b8); }
+.ab36 .doodles { position: absolute; inset: 0; pointer-events: none; color: rgba(255, 255, 255, 0.85); }
+.ab36 .doodles svg { position: absolute; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ab36 .doodles .hb { position: absolute; font-family: var(--f-h); font-weight: 700; color: #fff; transform: rotate(-8deg); line-height: 0.9; }
+.ab36 .mem-head { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+.ab36 .mem-head .kick { color: #fff; }
+.ab36 .mem-head .kick::before { box-shadow: inset 0 0 0 2px var(--royal), inset 0 0 0 4px currentColor; }
+.ab36 .mem-head .h2 .s { color: #fff; }
+.ab36 .mem-head .lead { color: rgba(255, 255, 255, 0.86); margin-top: 16px; }
+.ab36 .mem-head .note { color: #fff; transform: rotate(-4deg); padding-bottom: 12px; }
+.ab36 .garland { position: relative; margin-top: clamp(28px, 4vw, 48px); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; cursor: grab; -webkit-overflow-scrolling: touch; }
+.ab36 .garland::-webkit-scrollbar { display: none; }
+.ab36 .garland.drag { cursor: grabbing; }
+.ab36 .g-track { display: flex; width: max-content; padding: 0 var(--gut) 40px; }
+.ab36 .g-item { position: relative; width: clamp(230px, 22vw, 290px); flex-shrink: 0; padding-top: 58px; }
+.ab36 .g-wire { position: absolute; top: 0; left: 0; width: 100%; height: 64px; overflow: visible; pointer-events: none; }
+.ab36 .bulb { fill: #ffe7a8; filter: drop-shadow(0 0 4px #ffd36b) drop-shadow(0 0 10px rgba(255, 196, 80, 0.8)); }
+.ab36.lit .bulb { animation: ab36-tw 2.4s ease-in-out infinite; animation-delay: var(--bd, 0s); }
+@keyframes ab36-tw { 50% { opacity: 0.45; } }
+.ab36 .pol { position: relative; margin: 0 auto; width: 84%; padding: 10px 10px 0; background: var(--paper); box-shadow: 0 18px 30px rgba(6, 10, 60, 0.45); transform-origin: 50% -12px; transform: rotate(var(--r, 0deg)); will-change: transform; }
+.ab36 .pol::before { content: ""; position: absolute; left: 50%; top: -18px; width: 12px; height: 26px; margin-left: -6px; border-radius: 3px; background: var(--gold-g); box-shadow: 0 2px 4px rgba(0,0,0,.3); }
+.ab36 .pol-ph { position: relative; aspect-ratio: 1; overflow: hidden; background: radial-gradient(80% 70% at 30% 20%, #4d7cff, #1c2ad0 60%, #0d168c); }
+.ab36 .pol-ph img { width: 100%; height: 100%; object-fit: cover; }
+.ab36 .pol-ph svg { position: absolute; inset: 14%; width: 72%; height: 72%; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ab36 .pol-ph .yr { position: absolute; left: 10px; bottom: 6px; font-family: var(--f-n); font-style: italic; font-weight: 500; font-size: 30px; color: var(--gold-hi); text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
+.ab36 .pol-cap { padding: 10px 4px 14px; font-family: var(--f-h); font-weight: 700; font-size: 25px; line-height: 1.05; text-align: center; color: #18206a; }
+.ab36 .mem-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+.ab36 .mem-foot p { font-family: var(--f-h); font-size: 22px; color: #fff; }
 
-/* ═════ ГОСТИ: раскрывающиеся панели ═════ */
-.ab36 .guests { padding: clamp(96px, 11vw, 160px) 0; background: var(--bg-2); }
-.ab36 .guests-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(36px, 4vw, 56px); }
-.ab36 .guests-head .label { margin-bottom: 18px; }
-.ab36 .cast { display: flex; gap: 14px; height: clamp(440px, 52vw, 600px); }
-.ab36 .role {
-  position: relative; flex: 1; min-width: 0; overflow: hidden; border-radius: 22px; cursor: pointer; text-align: left;
-  display: flex; flex-direction: column; justify-content: flex-end; padding: 32px;
-  background: radial-gradient(90% 70% at 50% 0%, rgba(3, 126, 243, 0.3), transparent 70%), linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.65)), var(--img-velvet) center / cover, #1b1013;
-  background: radial-gradient(90% 70% at 50% 0%, color-mix(in srgb, var(--c) 45%, transparent), transparent 70%), linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.65)), var(--img-velvet) center / cover, #1b1013;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-  transition: flex .7s var(--ease), box-shadow .4s;
-}
-.ab36 .role::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, color-mix(in srgb, var(--c) 70%, #000) 140%); opacity: 0; transition: opacity .5s; }
-.ab36 .role > * { position: relative; }
-.ab36 .role .credit { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #fff; opacity: 0.8; }
-.ab36 .role h3 { margin-top: 10px; font-family: var(--f-d); font-weight: var(--dw, 700); text-transform: uppercase; font-size: calc(clamp(36px, 4vw, 64px) * var(--rs, var(--ds, 1))); line-height: 0.92; white-space: nowrap; }
-.ab36 .role p { max-width: 26em; margin-top: 14px; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.85); opacity: 0; transform: translateY(12px); max-height: 0; transition: opacity .5s var(--ease), transform .5s var(--ease), max-height .5s var(--ease); }
-.ab36 .role .dot { position: absolute; top: 28px; left: 32px; width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 16px var(--c); }
-.ab36 .role.active { flex: 2.3; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent); }
-.ab36 .role.active::before { opacity: 1; }
-.ab36 .role.active p { opacity: 1; transform: none; max-height: 10em; }
+/* ═════ ГОСТИ: арки Art Deco ═════ */
+.ab36 .guests { background: linear-gradient(180deg, var(--night), var(--navy) 60%, var(--night)); }
+.ab36 .guests-head { text-align: center; max-width: 760px; margin: 0 auto clamp(40px, 5vw, 64px); }
+.ab36 .guests-head .lead { margin: 16px auto 0; }
+.ab36 .arches { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 32px); }
+.ab36 .arch { --c: var(--blue); position: relative; aspect-ratio: 1 / 1.42; padding: 1.5px; border-radius: 50% 50% 10px 10px / 35% 35% 10px 10px; background: linear-gradient(180deg, var(--gold-hi), var(--gold-lo) 60%, var(--gold)); transition: transform .6s var(--ease), filter .4s; }
+.ab36 .arch-in { position: relative; height: 100%; overflow: hidden; border-radius: inherit; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; padding: 30px 26px 34px; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 20%), color-mix(in srgb, var(--c) 55%, transparent), transparent 70%), linear-gradient(180deg, #0a1a52, #050c2c); }
+.ab36 .arch-in::before { content: ""; position: absolute; inset: 9px; border: 1px solid var(--line); border-radius: 50% 50% 6px 6px / 35% 35% 6px 6px; pointer-events: none; }
+.ab36 .arch-in .pattern { opacity: 0.08; transition: opacity .5s; }
+.ab36 .arch:hover { transform: translateY(-8px); }
+.ab36 .arch:hover .arch-in .pattern { opacity: 0.16; }
+.ab36 .arch-orn { position: absolute; top: 20%; left: 50%; width: 46%; transform: translateX(-50%); color: var(--gold); transition: transform 1s var(--ease); }
+.ab36 .arch:hover .arch-orn { transform: translateX(-50%) rotate(45deg) scale(1.05); }
+.ab36 .arch-orn svg { width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.ab36 .arch .s { font-family: var(--f-s); font-size: 34px; line-height: 1; color: var(--gold-hi); }
+.ab36 .arch h3 { margin-top: 6px; font-weight: 700; font-size: clamp(24px, 2.4vw, 34px); letter-spacing: 0.08em; text-transform: uppercase; }
+.ab36 .arch p { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--ink-2); max-width: 22em; }
 
-/* ═════ ПРОГРАММА: киноплёнка ═════ */
-.ab36 .reel { position: relative; background: var(--bg); }
-.ab36 .reel-pin { padding: clamp(96px, 11vw, 150px) 0; overflow: hidden; }
-.ab36.reel-on .reel-pin { position: sticky; top: 0; height: 100vh; height: 100svh; padding: calc(var(--navh) + 10px) 0 28px; display: flex; flex-direction: column; justify-content: center; }
-.ab36 .reel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(24px, 3vw, 40px); }
-.ab36 .reel-head .label { margin-bottom: 16px; }
-.ab36 .reel-head .h2 { font-size: calc(clamp(44px, 5.6vw, 88px) * var(--ds, 1)); }
-.ab36 .reel-meter { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.ab36 .reel-meter i { position: relative; width: 140px; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
-.ab36 .reel-meter i::after { content: ""; position: absolute; inset: 0; background: var(--blue-2); transform-origin: left; transform: scaleX(var(--rp, 0)); }
-.ab36 .film { position: relative; padding: 26px 0; background: #050404; box-shadow: 0 0 0 1px rgba(255,255,255,.05); }
-.ab36 .film::before, .ab36 .film::after { content: ""; position: absolute; left: 0; right: 0; height: 12px; background: radial-gradient(7px 4.5px at 50% 50%, rgba(246, 241, 234, 0.85) 96%, transparent 100%) 0 0 / 26px 12px repeat-x; opacity: 0.85; }
-.ab36 .film::before { top: 7px; } .ab36 .film::after { bottom: 7px; }
-.ab36 .strip { display: flex; gap: 16px; padding: 0 var(--gut); will-change: transform; }
-.ab36:not(.reel-on) .strip { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.ab36:not(.reel-on) .strip::-webkit-scrollbar { display: none; }
-.ab36 .frame { position: relative; flex: 0 0 auto; width: min(44vw, 560px); aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; scroll-snap-align: center; background: #120d0e; }
-.ab36 .frame-img { position: absolute; inset: 0; background: var(--bg-img, none) center / cover no-repeat; transform: scale(1.06); transition: transform 1.2s var(--ease); }
-.ab36 .frame:hover .frame-img { transform: scale(1.12); }
-.ab36 .frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.1) 30%, rgba(0,0,0,.85)); }
-.ab36 .frame-txt { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 26px 28px; }
-.ab36 .frame-txt .t { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--blue); font-family: var(--f-d); font-weight: var(--dw, 600); font-size: 18px; letter-spacing: calc(0.04em * var(--lsf, 1) + var(--dlo, 0em)); }
-.ab36 .frame-txt h3 { margin-top: 12px; font-family: var(--f-d); font-weight: var(--dw, 700); text-transform: uppercase; font-size: calc(clamp(30px, 3vw, 44px) * var(--ds, 1)); line-height: 0.95; }
-.ab36 .frame-txt p { margin-top: 8px; font-size: 14.5px; color: rgba(255,255,255,.82); max-width: 28em; }
-.ab36 .frame--star .frame-img { background: radial-gradient(45% 55% at 50% 45%, rgba(255, 210, 140, 0.22), transparent 70%), var(--img-star) 50% 32% / 62% auto no-repeat, #0e0a0a; transform: none; }
-.ab36 .frame--party .frame-img { filter: hue-rotate(205deg) saturate(1.4) brightness(0.9); }
-.ab36 .reel-note { margin-top: 18px; font-size: 13px; color: var(--ink-3); }
+/* ═════ ПРОГРАММА: золотая линия ═════ */
+.ab36 .program { background: radial-gradient(50% 40% at 50% 0%, rgba(95, 75, 139, 0.45), transparent 70%), var(--night); }
+.ab36 .program-head { text-align: center; margin-bottom: clamp(48px, 6vw, 80px); }
+.ab36 .program-head .lead { margin: 14px auto 0; font-size: 15px; color: var(--ink-3); }
+.ab36 .tline { position: relative; max-width: 980px; margin: 0 auto; list-style: none; }
+.ab36 .tline::before, .ab36 .tl-fill { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; margin-left: -0.5px; background: var(--line); }
+.ab36 .tl-fill { background: var(--gold-g); transform-origin: top; transform: scaleY(var(--tp, 0)); box-shadow: 0 0 12px rgba(246, 227, 168, 0.6); }
+.ab36 .tl { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0 72px; padding: 22px 0; }
+.ab36 .tl-dot { position: absolute; left: 50%; top: 38px; width: 16px; height: 16px; margin-left: -8px; background: var(--night); border: 1px solid var(--gold); transform: rotate(45deg); transition: background .4s, box-shadow .4s; }
+.ab36 .tl.lit .tl-dot { background: var(--gold-hi); box-shadow: 0 0 16px var(--gold); }
+.ab36 .tl-time { text-align: right; font-family: var(--f-n); font-style: italic; font-weight: 500; font-size: clamp(38px, 4vw, 58px); line-height: 1; color: var(--gold-hi); font-variant-numeric: lining-nums; opacity: 0.35; transition: opacity .5s; }
+.ab36 .tl.lit .tl-time { opacity: 1; }
+.ab36 .tl h3 { font-weight: 700; font-size: clamp(19px, 1.7vw, 24px); letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.25; }
+.ab36 .tl p { margin-top: 6px; font-size: 15px; color: var(--ink-2); max-width: 26em; }
+.ab36 .tl:nth-child(even) .tl-time { order: 2; text-align: left; }
+.ab36 .tl:nth-child(even) .tl-body { order: 1; text-align: right; }
+.ab36 .tl:nth-child(even) .tl-body p { margin-left: auto; }
 
-/* ═════ ДЕТАЛИ: билет ═════ */
-.ab36 .details { position: relative; overflow: hidden; padding: clamp(96px, 11vw, 160px) 0; background: radial-gradient(60% 60% at 50% 40%, rgba(3, 126, 243, 0.14), transparent 70%), linear-gradient(180deg, rgba(10,7,7,.82), rgba(10,7,7,.6) 40%, rgba(10,7,7,.92)), var(--img-velvet) center / cover, #2a0306; text-align: center; }
-.ab36 .details .label { margin-bottom: 18px; }
-.ab36 .tilt { perspective: 1400px; margin: clamp(40px, 5vw, 64px) auto 0; max-width: 1040px; }
-.ab36 .bigticket { --stubw: 190px; position: relative; display: flex; text-align: left; border-radius: 18px; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s var(--ease); filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.6)); }
-.ab36 .bt-shape { position: relative; display: flex; width: 100%; border-radius: 18px; overflow: hidden;
-  -webkit-mask: radial-gradient(circle 20px at calc(100% - var(--stubw)) 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 20px at calc(100% - var(--stubw)) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
-          mask: radial-gradient(circle 20px at calc(100% - var(--stubw)) 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 20px at calc(100% - var(--stubw)) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat; }
-.ab36 .bt-shape::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.35) 45%, rgba(140, 200, 255, 0.25) 50%, transparent 62%); background-size: 260% 100%; background-position: var(--sx, 130%) 0; mix-blend-mode: soft-light; transition: background-position .4s; }
-.ab36 .bt-main { flex: 1; padding: clamp(28px, 3.4vw, 48px); background: radial-gradient(90% 100% at 20% 10%, #fbf4e6, var(--paper) 60%, #e5d6bb); color: #1a0a0c; }
-.ab36 .bt-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 18px; border-bottom: 1.5px dashed rgba(26, 10, 12, 0.25); }
-.ab36 .bt-head .wm { font-size: 22px; color: var(--blue); }
-.ab36 .bt-head span { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(26, 10, 12, 0.55); }
-.ab36 .bt-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 26px; margin-top: 24px; }
-.ab36 .bt-grid dt { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); }
-.ab36 .bt-grid .v { display: block; margin-top: 8px; font-family: var(--f-d); font-weight: var(--dw, 700); font-size: calc(clamp(26px, 2.6vw, 38px) * var(--ds, 1)); line-height: 1; text-transform: uppercase; }
-.ab36 .bt-grid .n { display: block; margin-top: 8px; font-size: 13px; line-height: 1.5; color: rgba(26, 10, 12, 0.65); }
-.ab36 .bt-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
-.ab36 .bt-foot p { font-size: 13px; color: rgba(26, 10, 12, 0.65); }
-.ab36 .cal { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 999px; background: #1a0a0c; color: #fff !important; font-size: 13px; font-weight: 700; transition: background .2s; }
-.ab36 .cal:hover { background: var(--blue); }
-.ab36 .cal svg { width: 16px; height: 16px; }
-.ab36 .bt-stub { width: var(--stubw); flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: radial-gradient(100% 80% at 50% 0%, #3b9cff, var(--blue) 60%, #0260c0); color: #fff; border-left: 2px dashed rgba(255, 255, 255, 0.45); }
-.ab36 .bt-stub b { font-family: var(--f-d); font-weight: var(--dw, 700); font-size: calc(84px * var(--ds, 1)); line-height: 0.85; }
-.ab36 .bt-stub span { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.85; }
+/* ═════ ДЕТАЛИ: приглашение Гэтсби ═════ */
+.ab36 .details { background: radial-gradient(60% 60% at 50% 50%, rgba(37, 49, 212, 0.35), transparent 70%), linear-gradient(180deg, var(--night), #0a1146 50%, var(--night)); }
+.ab36 .tilt { perspective: 1400px; max-width: 920px; margin: 0 auto; }
+.ab36 .invite { position: relative; padding: clamp(36px, 5vw, 64px) clamp(22px, 5vw, 70px); text-align: center; background: radial-gradient(90% 70% at 50% 0%, rgba(142, 199, 255, 0.14), transparent 60%), linear-gradient(160deg, #0d1d63, #071440 50%, #2b1f55); box-shadow: 0 50px 80px -30px rgba(0, 0, 0, 0.8); transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s var(--ease); }
+.ab36 .invite::before { content: ""; position: absolute; inset: 12px; border: 1.5px solid var(--gold); pointer-events: none; }
+.ab36 .invite::after { content: ""; position: absolute; inset: 20px; border: 1px solid var(--line); pointer-events: none; }
+.ab36 .shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 32%, rgba(255, 240, 200, 0.16) 46%, rgba(255, 255, 255, 0.05) 52%, transparent 62%); background-size: 260% 100%; background-position: var(--sx, 120%) 0; }
+.ab36 .corner { position: absolute; width: clamp(54px, 7vw, 90px); color: var(--gold); }
+.ab36 .corner svg { width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.ab36 .corner--tl { top: 12px; left: 12px; }
+.ab36 .corner--tr { top: 12px; right: 12px; transform: scaleX(-1); }
+.ab36 .corner--bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
+.ab36 .corner--br { bottom: 12px; right: 12px; transform: scale(-1); }
+.ab36 .inv-top { font-size: 11.5px; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase; color: var(--ink-2); }
+.ab36 .inv-s { margin-top: 6px; font-family: var(--f-s); font-weight: 400; font-size: clamp(46px, 6vw, 76px); line-height: 1; color: var(--gold-hi); }
+.ab36 .inv-title { margin-top: 6px; font-weight: 700; font-size: clamp(18px, 2.4vw, 30px); letter-spacing: 0.24em; text-transform: uppercase; }
+.ab36 .inv-rule { display: flex; align-items: center; gap: 14px; max-width: 420px; margin: 22px auto; color: var(--gold); }
+.ab36 .inv-rule::before, .ab36 .inv-rule::after { content: ""; flex: 1; height: 1px; background: currentColor; }
+.ab36 .inv-rule i { width: 8px; height: 8px; border: 1px solid currentColor; transform: rotate(45deg); }
+.ab36 .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.ab36 .facts > div + div { border-left: 1px solid var(--line); }
+.ab36 .facts dt { font-size: 10.5px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
+.ab36 .facts .v { display: block; margin-top: 8px; font-family: var(--f-n); font-style: italic; font-weight: 500; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.1; }
+.ab36 .facts .n { display: block; margin-top: 6px; padding: 0 6px; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
+.ab36 .inv-foot { margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.ab36 .inv-foot p { font-size: 13px; color: var(--ink-3); }
 
 /* ═════ FAQ ═════ */
-.ab36 .faq { padding: clamp(96px, 11vw, 160px) 0; background: var(--bg); }
+.ab36 .faq { background: var(--night); }
 .ab36 .faq-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px clamp(40px, 6vw, 96px); align-items: start; }
-.ab36 .faq-grid .label { margin-bottom: 18px; }
-.ab36 .faq-list { display: flex; flex-direction: column; gap: 10px; }
-.ab36 .faq-item { border-radius: 16px; background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .3s, background .3s; }
-.ab36 .faq-item.open { background: var(--bg-3); box-shadow: inset 0 0 0 1px rgba(3, 126, 243, 0.5); }
-.ab36 .faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 68px; padding: 18px 22px; text-align: left; font-size: 16px; font-weight: 600; }
-.ab36 .faq-x { position: relative; flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.06); transition: transform .45s var(--ease), background .3s; }
-.ab36 .faq-x::before, .ab36 .faq-x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; border-radius: 2px; background: currentColor; transform: translate(-50%, -50%); }
-.ab36 .faq-x::after { transform: translate(-50%, -50%) rotate(90deg); }
-.ab36 .faq-item.open .faq-x { transform: rotate(135deg); background: var(--blue); }
+.ab36 .faq-grid .note { margin-top: 20px; transform: rotate(-3deg); display: inline-block; }
+.ab36 .faq-list { border-top: 1px solid var(--line); }
+.ab36 .faq-item { border-bottom: 1px solid var(--line); }
+.ab36 .faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 72px; padding: 20px 0; text-align: left; font-size: 17px; font-weight: 600; transition: color .2s; }
+.ab36 .faq-q:hover { color: var(--gold-hi); }
+.ab36 .faq-x { position: relative; flex-shrink: 0; width: 26px; height: 26px; border: 1px solid var(--gold); transform: rotate(45deg); transition: transform .45s var(--ease), background .3s; }
+.ab36 .faq-x::before, .ab36 .faq-x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; background: var(--gold-hi); transform: translate(-50%, -50%) rotate(-45deg); transition: transform .4s var(--ease); }
+.ab36 .faq-x::after { transform: translate(-50%, -50%) rotate(45deg); }
+.ab36 .faq-item.open .faq-x { background: var(--gold); transform: rotate(135deg); }
+.ab36 .faq-item.open .faq-x::before, .ab36 .faq-item.open .faq-x::after { background: var(--night); }
 .ab36 .faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
 .ab36 .faq-item.open .faq-a { grid-template-rows: 1fr; }
 .ab36 .faq-a > div { overflow: hidden; }
-.ab36 .faq-a p { padding: 0 22px 22px; font-size: 15px; color: var(--ink-2); }
+.ab36 .faq-a p { padding: 0 40px 24px 0; font-size: 15.5px; color: var(--ink-2); }
 
-/* ═════ РЕГИСТРАЦИЯ: живая звезда ═════ */
-.ab36 .register { position: relative; overflow: hidden; padding: clamp(96px, 11vw, 160px) 0; background: radial-gradient(40% 50% at 70% 45%, rgba(255, 200, 140, 0.12), transparent 70%), radial-gradient(40% 50% at 20% 60%, rgba(3, 126, 243, 0.14), transparent 70%), var(--bg-2); }
-.ab36 .reg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(40px, 5vw, 80px); align-items: center; }
-.ab36 .reg-card { position: relative; padding: clamp(26px, 3.4vw, 44px); border-radius: 24px; background: rgba(20, 15, 16, 0.82); box-shadow: inset 0 0 0 1px var(--line), 0 40px 80px -30px rgba(0, 0, 0, 0.8); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-.ab36 .reg-card .label { margin-bottom: 14px; }
-.ab36 .reg-title { font-family: var(--f-d); font-weight: var(--dw, 700); text-transform: uppercase; font-size: calc(clamp(40px, 4.4vw, 64px) * var(--ds, 1)); line-height: 0.92; }
-.ab36 .reg-title em { font-style: normal; color: var(--blue-2); }
-.ab36 .reg-sub { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
-.ab36 .fame-wrap { position: relative; text-align: center; }
-.ab36 .fame-wrap::before { content: ""; position: absolute; left: 50%; top: -12%; width: 70%; height: 120%; transform: translateX(-50%); background: conic-gradient(from 160deg at 50% 0%, transparent 0deg, rgba(255, 226, 170, 0.12) 14deg, rgba(255, 226, 170, 0.22) 20deg, rgba(255, 226, 170, 0.12) 26deg, transparent 40deg); -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent); pointer-events: none; }
-.ab36 .fame { position: relative; width: min(100%, 520px); aspect-ratio: 1; margin: 0 auto; background: var(--img-star) center / contain no-repeat; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.7)); }
-.ab36:not(.imgs-on) .fame::before { content: ""; position: absolute; inset: 2%; background: linear-gradient(135deg, #f3d48a, #b07e2a); clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
-.ab36:not(.imgs-on) .fame::after { content: ""; position: absolute; inset: 5.5%; background: #c47a6c; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
-.ab36 .fame-name { position: absolute; z-index: 2; left: 50%; top: 44.6%; transform: translate(-50%, -50%); width: max-content; text-align: center; font-family: var(--f-d); font-weight: var(--dw, 600); text-transform: uppercase; line-height: 1.02; letter-spacing: calc(0.03em * var(--lsf, 1) + var(--dlo, 0em)); white-space: nowrap; font-size: var(--fs, 40px); color: #f2d48e; text-shadow: 0 1px 0 #7a5214, 0 2px 0 #5c3c0c, 0 3px 6px rgba(40, 15, 5, 0.55); transition: opacity .2s; }
-.ab36 .fame-name.ph { opacity: 0.55; }
-.ab36 .fame-med { position: absolute; z-index: 2; left: 50%; top: 63.8%; transform: translate(-50%, -50%); font-family: var(--f-d); font-weight: var(--dw, 700); font-size: clamp(18px, 3vw, 30px); color: rgba(96, 62, 12, 0.85); text-shadow: 0 1px 0 rgba(255, 236, 180, 0.7); }
-.ab36 .fame-cap { margin-top: 10px; font-size: 13px; color: var(--ink-3); }
-.ab36 .human { position: absolute; z-index: 3; right: -4%; bottom: -2%; width: 34%; height: auto; filter: drop-shadow(0 20px 24px rgba(0,0,0,.6)); pointer-events: none; }
-
-/* form */
+/* ═════ РЕГИСТРАЦИЯ ═════ */
+.ab36 .register { background: radial-gradient(45% 50% at 75% 40%, rgba(255, 220, 160, 0.1), transparent 70%), radial-gradient(45% 50% at 20% 60%, rgba(37, 49, 212, 0.3), transparent 70%), var(--navy); }
+.ab36 .reg-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px clamp(32px, 5vw, 72px); align-items: center; }
+.ab36 .reg-card { position: relative; overflow: hidden; background: rgba(4, 11, 38, 0.82); box-shadow: 0 0 0 1px var(--line), 0 40px 80px -30px rgba(0, 0, 0, 0.8); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.ab36 .reg-banner { aspect-ratio: 2128 / 739; background: #081646; border-bottom: 1px solid var(--line); }
+.ab36 .reg-banner-fb { display: flex; height: 100%; align-items: center; justify-content: center; gap: 0.2em; font-family: var(--f-s); font-size: clamp(40px, 5vw, 64px); color: #fff; }
+.ab36 .reg-banner-fb b { font-family: var(--f-b); font-weight: 500; font-size: 0.5em; letter-spacing: 0.04em; }
+.ab36 .reg-banner-fb i { font-family: var(--f-n); font-size: 1.1em; color: transparent; -webkit-text-stroke: 1px var(--gold); }
+.ab36 .reg-body { padding: clamp(22px, 3vw, 36px); }
+.ab36 .reg-title { font-weight: 700; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.1; letter-spacing: 0.04em; text-transform: uppercase; }
+.ab36 .reg-title .s { font-family: var(--f-s); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 1.5em; color: var(--gold-hi); }
+.ab36 .reg-sub { margin-top: 8px; font-size: 14.5px; color: var(--ink-2); }
 .ab36 .field { position: relative; margin-top: 12px; }
-.ab36 #ab36-fields > .field:first-child { margin-top: 24px; }
-.ab36 .field input { width: 100%; height: 58px; padding: 24px 44px 8px 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14); font-size: 16px; font-weight: 600; color: #fff; -webkit-appearance: none; appearance: none; transition: border-color .2s, box-shadow .2s, background .2s; }
-.ab36 .field input:hover { border-color: rgba(255, 255, 255, 0.28); }
-.ab36 .field input:focus { outline: none; border-color: var(--blue); background: rgba(3, 126, 243, 0.06); box-shadow: 0 0 0 4px rgba(3, 126, 243, 0.18); }
+.ab36 #ab36-fields > .field:first-child { margin-top: 22px; }
+.ab36 .field input { width: 100%; height: 58px; padding: 24px 44px 8px 18px; border-radius: 0; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(246, 242, 234, 0.18); font-size: 16px; font-weight: 600; color: #fff; -webkit-appearance: none; appearance: none; transition: border-color .2s, box-shadow .2s, background .2s; }
+.ab36 .field input:hover { border-color: rgba(246, 242, 234, 0.32); }
+.ab36 .field input:focus { outline: none; border-color: var(--gold); background: rgba(216, 181, 106, 0.06); box-shadow: 0 0 0 3px rgba(216, 181, 106, 0.18); }
 .ab36 .field label { position: absolute; left: 19px; top: 18px; font-size: 15px; font-weight: 500; color: var(--ink-3); pointer-events: none; transform-origin: left top; transition: transform .25s var(--ease), color .2s; }
 .ab36 .field .opt { margin-left: 6px; font-size: 12px; opacity: 0.8; }
-.ab36 .field input:focus + label, .ab36 .field input:not(:placeholder-shown) + label, .ab36 .field input:-webkit-autofill + label { transform: translateY(-10px) scale(0.76); color: var(--blue-2); font-weight: 700; }
-.ab36 .field input:-webkit-autofill { -webkit-box-shadow: 0 0 0 100px #16191f inset; -webkit-text-fill-color: #fff; caret-color: #fff; }
-.ab36 .field .ok { position: absolute; right: 16px; top: 19px; width: 20px; height: 20px; color: #6fe0a5; opacity: 0; transform: scale(0.6); transition: opacity .2s, transform .3s var(--ease); }
+.ab36 .field input:focus + label, .ab36 .field input:not(:placeholder-shown) + label, .ab36 .field input:-webkit-autofill + label { transform: translateY(-10px) scale(0.76); color: var(--gold); font-weight: 700; }
+.ab36 .field input:-webkit-autofill { -webkit-box-shadow: 0 0 0 100px #0b1436 inset; -webkit-text-fill-color: #fff; caret-color: #fff; }
+.ab36 .field .ok { position: absolute; right: 16px; top: 19px; width: 20px; height: 20px; color: var(--gold-hi); opacity: 0; transform: scale(0.6); transition: opacity .2s, transform .3s var(--ease); }
 .ab36 .field.valid .ok { opacity: 1; transform: none; }
-.ab36 .hint, .ab36 .err { display: block; font-size: 12.5px; line-height: 1.45; margin: 6px 0 0 4px; }
+.ab36 .hint, .ab36 .err { display: block; font-size: 12.5px; line-height: 1.45; margin: 6px 0 0 2px; }
 .ab36 .hint { color: var(--ink-3); }
 .ab36 .err { color: var(--error); font-weight: 600; }
 .ab36 .err:empty { display: none; }
@@ -333,301 +317,362 @@ html, body { background: #0a0707; color-scheme: dark; }
 .ab36 .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .ab36 .choice label { position: relative; display: block; cursor: pointer; }
 .ab36 .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.ab36 .choice label span { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14); font-size: 14px; font-weight: 600; transition: border-color .2s, background .2s; }
-.ab36 .choice label span::before { content: ""; width: 10px; height: 10px; flex-shrink: 0; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); transition: background .2s, box-shadow .2s; }
-.ab36 .choice label:hover span { border-color: rgba(255, 255, 255, 0.3); }
-.ab36 .choice input:checked + span { border-color: var(--blue); background: rgba(3, 126, 243, 0.16); }
-.ab36 .choice input:checked + span::before { background: var(--blue-2); box-shadow: 0 0 10px var(--blue); }
-.ab36 .choice input:focus-visible + span { outline: 2px solid var(--blue-2); outline-offset: 2px; }
-.ab36 .choice.invalid label span { border-color: rgba(255, 138, 128, 0.55); }
+.ab36 .choice label span { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(246, 242, 234, 0.18); font-size: 14px; font-weight: 600; transition: border-color .2s, background .2s; }
+.ab36 .choice label span::before { content: ""; width: 9px; height: 9px; flex-shrink: 0; border: 1px solid var(--ink-3); transform: rotate(45deg); transition: background .2s, border-color .2s; }
+.ab36 .choice label:hover span { border-color: rgba(246, 242, 234, 0.34); }
+.ab36 .choice input:checked + span { border-color: var(--gold); background: rgba(216, 181, 106, 0.12); }
+.ab36 .choice input:checked + span::before { background: var(--gold-hi); border-color: var(--gold-hi); box-shadow: 0 0 8px var(--gold); }
+.ab36 .choice input:focus-visible + span { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+.ab36 .choice.invalid label span { border-color: rgba(255, 143, 134, 0.55); }
 .ab36 .consent { position: relative; display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; cursor: pointer; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
 .ab36 .consent input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.ab36 .consent .box { flex-shrink: 0; width: 22px; height: 22px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.35); display: grid; place-items: center; transition: background .2s, border-color .2s; }
-.ab36 .consent .box svg { width: 14px; height: 14px; color: #fff; opacity: 0; transform: scale(0.5); transition: opacity .2s, transform .3s var(--ease); }
-.ab36 .consent input:checked + .box { background: var(--blue); border-color: var(--blue); }
+.ab36 .consent .box { flex-shrink: 0; width: 22px; height: 22px; border: 1px solid rgba(246, 242, 234, 0.4); display: grid; place-items: center; transition: background .2s, border-color .2s; }
+.ab36 .consent .box svg { width: 14px; height: 14px; color: #11163a; opacity: 0; transform: scale(0.5); transition: opacity .2s, transform .3s var(--ease); }
+.ab36 .consent input:checked + .box { background: var(--gold); border-color: var(--gold); }
 .ab36 .consent input:checked + .box svg { opacity: 1; transform: none; }
-.ab36 .consent input:focus-visible + .box { outline: 2px solid var(--blue-2); outline-offset: 2px; }
+.ab36 .consent input:focus-visible + .box { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
 .ab36 .consent.invalid .box { border-color: var(--error); }
 .ab36 .consent-wrap .err { margin-left: 34px; }
-.ab36 .form-alert { margin-top: 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255, 138, 128, 0.4); background: rgba(179, 18, 29, 0.16); font-size: 14px; }
+.ab36 .form-alert { margin-top: 16px; padding: 12px 14px; border: 1px solid rgba(255, 143, 134, 0.45); background: rgba(125, 20, 38, 0.25); font-size: 14px; }
 .ab36 .submit { width: 100%; margin-top: 22px; }
-.ab36 .spin { display: none; width: 18px; height: 18px; border: 2px solid rgba(255, 255, 255, 0.3); border-top-color: #fff; border-radius: 50%; animation: ab36-spin .8s linear infinite; }
+.ab36 .spin { display: none; width: 18px; height: 18px; border: 2px solid rgba(17, 22, 58, 0.3); border-top-color: #11163a; border-radius: 50%; animation: ab36-spin .8s linear infinite; }
 .ab36 .submit.loading .spin { display: block; }
 .ab36 .submit.loading svg { display: none; }
 @keyframes ab36-spin { to { transform: rotate(360deg); } }
 .ab36 .form-foot { margin-top: 12px; font-size: 12px; text-align: center; color: var(--ink-3); }
-.ab36 .popup-cta { display: none; margin-top: 24px; }
+.ab36 .popup-cta { display: none; margin-top: 22px; }
 .ab36.mode-popup .reg-form { display: none; }
 .ab36.mode-popup .popup-cta { display: block; }
 
-/* success */
-.ab36 .done { text-align: center; }
-.ab36 .done-title { font-family: var(--f-d); font-weight: var(--dw, 700); text-transform: uppercase; font-size: calc(clamp(38px, 4.4vw, 56px) * var(--ds, 1)); line-height: 0.95; outline: none; }
-.ab36 .done-title em { font-style: normal; color: var(--blue-2); }
+/* звезда + бархатный канат (Голливуд) */
+.ab36 .fame-wrap { position: relative; text-align: center; }
+.ab36 .fame-wrap::before { content: ""; position: absolute; left: 50%; top: -14%; width: 76%; height: 110%; transform: translateX(-50%); background: conic-gradient(from 160deg at 50% 0%, transparent 0deg, rgba(255, 226, 170, 0.1) 12deg, rgba(255, 226, 170, 0.22) 20deg, rgba(255, 226, 170, 0.1) 28deg, transparent 40deg); -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent); pointer-events: none; }
+.ab36 .fame { position: relative; width: min(100%, 470px); aspect-ratio: 1; margin: 0 auto; background: var(--img-star) center / contain no-repeat; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.7)); }
+.ab36:not(.imgs-on) .fame::before { content: ""; position: absolute; inset: 2%; background: linear-gradient(135deg, #f3d48a, #b07e2a); clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.ab36:not(.imgs-on) .fame::after { content: ""; position: absolute; inset: 5.5%; background: #c47a6c; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.ab36 .fame-name { position: absolute; z-index: 2; left: 50%; top: 44.6%; transform: translate(-50%, -50%); width: max-content; text-align: center; font-family: var(--f-b); font-weight: 700; text-transform: uppercase; line-height: 1.05; letter-spacing: 0.04em; white-space: nowrap; font-size: var(--fs, 30px); color: #f2d48e; text-shadow: 0 1px 0 #7a5214, 0 2px 0 #5c3c0c, 0 3px 6px rgba(40, 15, 5, 0.55); transition: opacity .2s; }
+.ab36 .fame-name.ph { opacity: 0.55; }
+.ab36 .fame-med { position: absolute; z-index: 2; left: 50%; top: 63.8%; transform: translate(-50%, -50%); font-family: var(--f-n); font-style: italic; font-weight: 500; font-size: clamp(18px, 3vw, 30px); color: rgba(96, 62, 12, 0.85); text-shadow: 0 1px 0 rgba(255, 236, 180, 0.7); }
+.ab36 .rope { width: min(100%, 470px); margin: -6px auto 0; overflow: visible; }
+.ab36 .rope .half { transform-box: view-box; transition: transform 1.3s cubic-bezier(.3, 1.5, .45, 1); }
+.ab36 .rope .half--l { transform-origin: 62px 46px; }
+.ab36 .rope .half--r { transform-origin: 408px 46px; }
+.ab36 .rope.open .half--l { transform: rotate(72deg); }
+.ab36 .rope.open .half--r { transform: rotate(-72deg); }
+.ab36 .rope-cap { margin-top: 2px; font-family: var(--f-h); font-size: 24px; color: var(--gold-hi); }
+.ab36 .human { position: absolute; z-index: 3; right: -2%; bottom: 8%; width: 28%; height: auto; filter: drop-shadow(0 16px 20px rgba(0,0,0,.5)); pointer-events: none; }
+
+/* после регистрации */
+.ab36 .done { text-align: center; padding: clamp(26px, 3.4vw, 40px); position: relative; }
+.ab36 .done-title { font-weight: 700; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.1; letter-spacing: 0.06em; text-transform: uppercase; outline: none; }
+.ab36 .done-title .s { display: block; font-family: var(--f-s); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 1.9em; line-height: 1.1; color: var(--gold-hi); }
 .ab36 .done-sub { margin: 10px auto 24px; font-size: 14.5px; color: var(--ink-2); max-width: 26em; }
 .ab36 .done-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 24px; }
 .ab36 .done-actions .btn { width: 100%; max-width: 360px; }
 .ab36 .again { font-size: 14px; font-weight: 600; color: var(--ink-2); padding: 10px; border-bottom: 1px solid var(--ink-3); }
 .ab36 .again:hover { color: #fff; }
-.ab36 .confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; border-radius: 24px; }
-.ab36 .confetti i { position: absolute; top: -16px; width: 8px; height: 12px; border-radius: 2px; animation: ab36-fall var(--t, 2.6s) cubic-bezier(.2,.6,.4,1) forwards; animation-delay: var(--dl, 0s); }
-@keyframes ab36-fall { to { transform: translate3d(var(--dx, 0), 700px, 0) rotate(var(--rot, 720deg)); opacity: 0.85; } }
-
-/* ticket (после регистрации) */
-.ab36 .ticket { --stub: 88px; position: relative; width: min(100%, 340px); margin: 0 auto; text-align: left; border-radius: 16px; overflow: hidden; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.55));
+.ab36 .confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+.ab36 .confetti i { position: absolute; top: -16px; width: 8px; height: 12px; animation: ab36-fall var(--t, 2.6s) cubic-bezier(.2,.6,.4,1) forwards; animation-delay: var(--dl, 0s); }
+@keyframes ab36-fall { to { transform: translate3d(var(--dx, 0), 760px, 0) rotate(var(--rot, 720deg)); opacity: 0.85; } }
+.ab36 .ticket { --stub: 86px; position: relative; width: min(100%, 340px); margin: 0 auto; text-align: left; overflow: hidden; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.55));
   -webkit-mask: radial-gradient(circle 12px at 0 calc(100% - var(--stub)), #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 12px at 100% calc(100% - var(--stub)), #0000 97%, #000) right / 51% 100% no-repeat;
           mask: radial-gradient(circle 12px at 0 calc(100% - var(--stub)), #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 12px at 100% calc(100% - var(--stub)), #0000 97%, #000) right / 51% 100% no-repeat; }
 .ab36 .ticket.pop { animation: ab36-pop .9s var(--ease) both .1s; }
 @keyframes ab36-pop { from { opacity: 0; transform: translateY(26px) rotate(-3deg) scale(.96); } to { opacity: 1; transform: none; } }
-.ab36 .t-main { padding: 22px 22px 18px; background: radial-gradient(90% 100% at 20% 10%, #fbf4e6, var(--paper) 60%, #e5d6bb); color: #1a0a0c; }
-.ab36 .t-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(26, 10, 12, 0.55); }
-.ab36 .t-top .wm { font-size: 16px; color: var(--blue); letter-spacing: 0.01em; text-transform: none; }
-.ab36 .t-title { margin-top: 12px; font-family: var(--f-d); font-weight: var(--dw, 700); font-size: calc(40px * var(--ds, 1)); line-height: 0.92; text-transform: uppercase; }
-.ab36 .t-title span { color: var(--blue); }
-.ab36 .t-name { margin-top: 14px; padding-top: 12px; border-top: 1.5px dashed rgba(26, 10, 12, 0.22); }
-.ab36 .t-k { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(26, 10, 12, 0.5); }
-.ab36 .t-v { display: block; margin-top: 2px; font-size: 14px; font-weight: 700; }
-.ab36 .t-name .t-v { font-family: var(--f-d); font-size: 28px; line-height: 1.02; text-transform: uppercase; overflow-wrap: anywhere; }
+.ab36 .t-main { position: relative; padding: 22px 22px 18px; background: linear-gradient(160deg, #0f2270, #081646 60%, #2b1f55); }
+.ab36 .t-main::before { content: ""; position: absolute; inset: 8px 8px 0; border: 1px solid var(--gold); border-bottom: 0; pointer-events: none; }
+.ab36 .t-top { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+.ab36 .t-top .wm { font-size: 14px; letter-spacing: 0.04em; color: #fff; text-transform: none; }
+.ab36 .t-title { margin-top: 10px; line-height: 0.9; }
+.ab36 .t-title b { display: block; font-weight: 500; font-size: 22px; letter-spacing: 0.06em; }
+.ab36 .t-title i { display: block; font-family: var(--f-s); font-style: normal; font-size: 50px; color: var(--gold-hi); }
+.ab36 .t-name { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.ab36 .t-k { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.ab36 .t-v { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; }
+.ab36 .t-name .t-v { font-size: 22px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.1; text-transform: uppercase; overflow-wrap: anywhere; }
 .ab36 .t-grid { display: grid; grid-template-columns: 1fr 0.9fr; gap: 10px; margin-top: 12px; }
-.ab36 .t-stub { height: var(--stub); display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 0 22px; background: var(--blue); color: #fff; border-top: 2px dashed rgba(255, 255, 255, 0.5); }
-.ab36 .t-stub svg { height: 38px; width: 116px; }
-.ab36 .t-code { text-align: right; font-family: var(--f-d); font-weight: var(--dw, 600); font-size: 18px; letter-spacing: calc(0.04em * var(--lsf, 1) + var(--dlo, 0em)); }
-.ab36 .t-code small { display: block; font-family: var(--f-b); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; opacity: 0.8; text-transform: uppercase; }
+.ab36 .t-stub { height: var(--stub); display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 0 22px; background: var(--gold-g); color: #11163a; border-top: 2px dashed rgba(17, 22, 58, 0.4); }
+.ab36 .t-stub svg { height: 38px; width: 112px; }
+.ab36 .t-code { text-align: right; font-weight: 800; font-size: 15px; letter-spacing: 0.06em; }
+.ab36 .t-code small { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.16em; opacity: 0.75; text-transform: uppercase; }
 
-/* contacts + footer */
-.ab36 .contacts { padding: clamp(80px, 9vw, 130px) 0 0; background: var(--bg); }
+/* контакты + подвал */
+.ab36 .contacts { padding: clamp(80px, 9vw, 130px) 0 0; background: var(--night); }
 .ab36 .contacts-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 32px clamp(40px, 6vw, 96px); align-items: start; }
-.ab36 .contacts-grid .label { margin-bottom: 18px; }
-.ab36 .contacts-grid .h2 { font-size: calc(clamp(40px, 4.6vw, 68px) * var(--ds, 1)); }
 .ab36 .clist { list-style: none; display: grid; gap: 10px; }
-.ab36 .clist a { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 76px; padding: 16px 22px; border-radius: 16px; background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .3s, transform .4s var(--ease); }
-.ab36 .clist a:hover { box-shadow: inset 0 0 0 1px var(--blue); transform: translateY(-2px); }
-.ab36 .clist small { display: block; font-size: 12px; font-weight: 600; color: var(--ink-3); }
-.ab36 .clist b { display: block; margin-top: 2px; font-size: 17px; font-weight: 700; }
-.ab36 .clist svg { width: 20px; height: 20px; color: var(--blue-2); transition: transform .35s var(--ease); }
+.ab36 .clist a { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 76px; padding: 16px 22px; border: 1px solid var(--line); background: rgba(12, 31, 92, 0.35); transition: border-color .3s, background .3s, transform .4s var(--ease); }
+.ab36 .clist a:hover { border-color: var(--gold); background: rgba(12, 31, 92, 0.6); transform: translateY(-2px); }
+.ab36 .clist small { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+.ab36 .clist b { display: block; margin-top: 4px; font-size: 17px; font-weight: 700; }
+.ab36 .clist svg { width: 20px; height: 20px; color: var(--gold-hi); transition: transform .35s var(--ease); }
 .ab36 .clist a:hover svg { transform: translate(3px, -3px); }
-.ab36 .foot { margin-top: clamp(72px, 9vw, 120px); padding: 0 var(--gut) 28px; overflow: hidden; }
-.ab36 .foot-mark { display: block; font-family: var(--f-b); font-weight: 800; font-size: clamp(80px, 21vw, 330px); line-height: 0.8; letter-spacing: -0.03em; text-align: center; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16); user-select: none; }
-.ab36 .foot-mark img { width: 100%; height: auto; opacity: 0.16; }
-.ab36 .foot-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+.ab36 .foot { margin-top: clamp(72px, 9vw, 120px); padding: 0 var(--gut) 28px; overflow: hidden; text-align: center; }
+.ab36 .foot-mark { position: relative; display: inline-block; line-height: 0.8; user-select: none; }
+.ab36 .foot-mark b { display: block; font-weight: 600; font-size: clamp(70px, 17vw, 260px); letter-spacing: 0.04em; color: transparent; -webkit-text-stroke: 1px rgba(216, 181, 106, 0.4); }
+.ab36 .foot-mark i { position: absolute; right: -2%; bottom: -18%; font-family: var(--f-s); font-style: normal; font-size: clamp(50px, 9vw, 140px); color: var(--gold-hi); transform: rotate(-6deg); }
+.ab36 .foot-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: clamp(40px, 6vw, 70px); padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
 
-/* sticky CTA (mobile) */
 .ab36 .m-cta { position: fixed; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 905; display: none; transform: translateY(150%); transition: transform .45s var(--ease); }
 .ab36 .m-cta.show { transform: none; }
-.ab36 .m-cta .btn { width: 100%; }
+.ab36 .m-cta .btn { width: 100%; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
 
-/* responsive */
+/* адаптив */
 @media (max-width: 1024px) {
   .ab36 .nav-links { display: none; }
-  .ab36 .years-grid, .ab36 .faq-grid, .ab36 .reg-grid, .ab36 .contacts-grid { grid-template-columns: 1fr; }
-  .ab36 .bt-grid { grid-template-columns: repeat(2, 1fr); }
-  .ab36 .frame { width: min(72vw, 560px); }
+  .ab36 .faq-grid, .ab36 .reg-grid, .ab36 .contacts-grid { grid-template-columns: 1fr; }
   .ab36 .fame-wrap { order: -1; }
-  .ab36 .fame { width: min(80%, 420px); }
+  .ab36 .fame, .ab36 .rope { width: min(82%, 420px); }
+  .ab36 .facts { grid-template-columns: repeat(2, 1fr); }
+  .ab36 .facts > div:nth-child(3) { border-left: 0; }
 }
-@media (max-width: 760px) {
-  .ab36 .cast { flex-direction: column; height: auto; }
-  .ab36 .role { flex: none !important; min-height: 230px; padding: 26px; }
-  .ab36 .role p { opacity: 1; transform: none; max-height: none; }
-  .ab36 .role::before { opacity: 1; }
-  .ab36 .role .dot { top: 22px; left: 26px; }
+@media (max-width: 800px) {
+  .ab36 .arches { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; gap: 26px; }
+  .ab36 .mem-head { grid-template-columns: 1fr; }
+  .ab36 .tline::before, .ab36 .tl-fill { left: 8px; }
+  .ab36 .tl { grid-template-columns: 1fr; gap: 4px; padding: 18px 0 18px 40px; }
+  .ab36 .tl-dot { left: 8px; top: 30px; }
+  .ab36 .tl-time, .ab36 .tl:nth-child(even) .tl-time { order: 0; text-align: left; font-size: 36px; }
+  .ab36 .tl:nth-child(even) .tl-body { order: 1; text-align: left; }
+  .ab36 .tl:nth-child(even) .tl-body p { margin-left: 0; }
 }
 @media (max-width: 640px) {
   .ab36 { --navh: 60px; }
   .ab36 .nav .btn { display: none; }
-  .ab36 .num36 { font-size: calc(clamp(140px, 46vw, 210px) * var(--ns, var(--ds, 1))); margin-top: 16px; }
-  .ab36 .presents { font-size: 11px; gap: 8px; }
-  .ab36 .hero-meta { gap: 6px 16px; font-size: 14px; }
-  .ab36 .hero-meta span + span::before { margin-right: 10px; }
-  .ab36 .title { font-size: calc(clamp(26px, 8.4vw, 38px) * var(--ds, 1)); letter-spacing: calc(0.08em * var(--lsf, 1) + var(--dlo, 0em)); padding-left: 0.08em; }
+  .ab36 .presents { font-size: 10.5px; letter-spacing: 0.22em; }
+  .ab36 .title { margin-top: 24px; }
+  .ab36 .title { display: block; width: 100%; }
+  .ab36 .t-aiesec { font-size: clamp(32px, 10vw, 48px); margin-left: 8%; }
+  .ab36 .t-birthday { font-size: clamp(72px, 21vw, 110px); padding-right: 0; }
+  .ab36 .t-36 { right: -4%; top: 10%; height: 108%; }
+  .ab36 .lamp { width: 34vw; opacity: 0.55; }
+  .ab36 .doodles .hb { display: none; }
+  .ab36 .done-actions .btn { font-size: 12px; letter-spacing: 0.06em; padding: 0 14px; }
+  .ab36 .t-stub { padding: 0 16px; gap: 10px; }
+  .ab36 .t-stub svg { width: 76px; }
+  .ab36 .t-code { font-size: 13px; letter-spacing: 0.02em; white-space: nowrap; }
+  .ab36 .hero-meta { font-size: 12px; letter-spacing: 0.14em; gap: 6px 12px; }
   .ab36 .hero-actions { flex-direction: column; }
   .ab36 .hero-actions .btn { width: 100%; }
-  .ab36 .cell b { width: 52px; height: 50px; font-size: 28px; line-height: 50px; }
-  .ab36 .scroll-hint { display: none; }
-  .ab36 .lines { min-height: 300px; }
-  .ab36 .frame { width: 84vw; aspect-ratio: 3 / 3.4; }
-  .ab36 .bigticket { --stubw: 0px; }
-  .ab36 .bt-shape { flex-direction: column; -webkit-mask: none; mask: none; }
-  .ab36 .bt-stub { width: auto; flex-direction: row; gap: 14px; padding: 18px; border-left: 0; border-top: 2px dashed rgba(255,255,255,.45); }
-  .ab36 .bt-stub b { font-size: calc(54px * var(--ds, 1)); }
-  .ab36 .bt-grid { grid-template-columns: 1fr 1fr; }
+  .ab36 .cell b { width: 56px; height: 54px; font-size: 28px; line-height: 52px; }
+  .ab36 .facts { grid-template-columns: 1fr 1fr; gap: 18px 10px; }
   .ab36 .choice-grid { grid-template-columns: 1fr; }
   .ab36 .m-cta { display: block; }
   .ab36 .foot { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .ab36 .mosaic-tag { padding: 10px 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ab36 .intro, .ab36 .dust, .ab36 .scroll-hint { display: none !important; }
+  .ab36 .sky, .ab36 .cone { display: none; }
   .ab36.js .rv, .ab36.js .hero [data-in] { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
-  .ab36 .bigticket { transform: none !important; }
+  .ab36 .lamp .line, .ab36 .t-36 text { stroke-dashoffset: 0 !important; animation: none !important; }
+  .ab36 .invite { transform: none !important; }
+  .ab36.lit .bulb { animation: none; }
 }
-
-/* ── наборы шрифтов (переключатель Aa в предпросмотре; выбор — CONFIG.fontSet) ── */
-.ab36.ff-current { --f-d: 'Fira Sans Extra Condensed', 'Arial Narrow', sans-serif; --f-b: 'Montserrat', system-ui, sans-serif; }
-.ab36.ff-kino    { --f-d: 'Alumni Sans', 'Arial Narrow', sans-serif; --f-b: 'Onest', system-ui, sans-serif; --dw: 800; --ds: 1.22; --lsf: 1; --dlo: 0.005em; }
-.ab36.ff-energy  { --f-d: 'Unbounded', system-ui, sans-serif; --f-b: 'Onest', system-ui, sans-serif; --dw: 700; --ds: 0.6; --ns: 0.8; --rs: 0.5; --lsf: 0.15; --dlo: -0.01em; }
-.ab36.ff-poster  { --f-d: 'Dela Gothic One', system-ui, sans-serif; --f-b: 'Golos Text', system-ui, sans-serif; --dw: 400; --ds: 0.64; --ns: 0.82; --rs: 0.5; --lsf: 0.2; --dlo: -0.005em; }
-.ab36.ff-clean   { --f-d: 'Inter Tight', system-ui, sans-serif; --f-b: 'Inter Tight', system-ui, sans-serif; --dw: 800; --ds: 0.78; --ns: 0.9; --rs: 0.7; --lsf: 0.25; --dlo: -0.035em; }
-.ab36.ff-energy .role h3, .ab36.ff-poster .role h3 { white-space: normal; }
-
-/* переключатель шрифтов */
-.ab36 .fontpick { position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 950; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: rgba(20, 15, 16, 0.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 12px 30px rgba(0,0,0,.5); font-family: system-ui, sans-serif; }
-.ab36 .fontpick span { padding: 0 8px 0 10px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
-.ab36 .fontpick button { height: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--ink-2); transition: background .2s, color .2s; }
-.ab36 .fontpick button:hover { color: #fff; background: rgba(255,255,255,.08); }
-.ab36 .fontpick button[aria-pressed="true"] { background: var(--blue); color: #fff; }
-@media (max-width: 640px) { .ab36 .fontpick { left: 8px; right: 8px; top: calc(var(--navh) + 6px); bottom: auto; justify-content: space-between; gap: 2px; padding: 4px; } .ab36 .fontpick span { display: none; } .ab36 .fontpick button { flex: 1; height: 32px; padding: 0 4px; font-size: 12px; } }
 </style>
 
 <div class="ab36" id="ab36">
+  <svg class="defs" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="ab36-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faeab8"/><stop offset=".45" stop-color="#dcbb70"/><stop offset=".75" stop-color="#a8843f"/><stop offset="1" stop-color="#efd594"/></linearGradient>
+    <linearGradient id="ab36-goldh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#faeab8"/><stop offset=".5" stop-color="#c9a45a"/><stop offset="1" stop-color="#f2dca0"/></linearGradient>
+    <radialGradient id="ab36-ball" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff6d6"/><stop offset=".45" stop-color="#e3c27a"/><stop offset="1" stop-color="#8c6a2c"/></radialGradient>
+    <linearGradient id="ab36-velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0263f"/><stop offset=".45" stop-color="#7d1426"/><stop offset="1" stop-color="#3c0812"/></linearGradient>
+    <symbol id="ab36-orn" viewBox="0 0 100 100"><path d="M50 4 96 50 50 96 4 50Z"/><path d="M50 18 82 50 50 82 18 50Z"/><path d="M50 34 66 50 50 66 34 50Z"/><path d="M50 4v14M50 82v14M4 50h14M82 50h14"/><path d="M44 44h12v12H44z"/><path d="M27 27l9 9M73 27l-9 9M27 73l9-9M73 73l-9-9"/><path d="M20 20h7v7M80 20h-7v7M20 80h7v-7M80 80h-7v-7"/></symbol>
+    <symbol id="ab36-deco" viewBox="0 0 90 90"><path d="M2 88V2h86"/><path d="M10 88V10h78"/><path d="M18 60V18h42"/><path d="M2 2l30 30"/><path d="M26 18v14h14"/><circle cx="32" cy="32" r="3"/><path d="M10 40h8M40 10v8"/></symbol>
+  </defs></svg>
+
   <div class="progress" aria-hidden="true"></div>
-  <div class="intro" aria-hidden="true"><span></span><span></span><div class="intro-mark"><div class="wm" data-logo>AIESEC</div><p>in Almaty представляет</p></div></div>
 
   <nav class="nav" id="ab36-nav" aria-label="Навигация">
-    <a href="#ab36-top" class="logo" data-scroll aria-label="AIESEC Birthday, в начало"><span class="wm" data-logo>AIESEC</span><b>36</b></a>
+    <a href="#ab36-top" class="logo" data-scroll aria-label="AIESEC Birthday, в начало"><span class="wm" data-logo>AIESEC</span><i>36</i></a>
     <ul class="nav-links">
       <li><a href="#ab36-about" data-scroll>36 лет</a></li>
       <li><a href="#ab36-guests" data-scroll>Гости</a></li>
       <li><a href="#ab36-program" data-scroll>Программа</a></li>
-      <li><a href="#ab36-info" data-scroll>Детали</a></li>
+      <li><a href="#ab36-info" data-scroll>Приглашение</a></li>
       <li><a href="#ab36-faq" data-scroll>Вопросы</a></li>
     </ul>
-    <a href="#popup:reg" class="btn js-reg magnetic">Регистрация</a>
+    <a href="#popup:reg" class="btn js-reg">Регистрация</a>
   </nav>
 
   <!-- HERO -->
   <header class="hero" id="ab36-top">
-    <div class="hero-photo" aria-hidden="true"></div>
-    <div class="hero-dark" aria-hidden="true"></div>
-    <canvas class="dust" id="ab36-dust" aria-hidden="true"></canvas>
+    <canvas class="sky" id="ab36-sky" aria-hidden="true"></canvas>
+    <div class="lamp lamp--l" aria-hidden="true">
+      <div class="cone" id="ab36-cone-l"></div>
+      <svg viewBox="0 0 360 420" fill="none" stroke="url(#ab36-goldh)" stroke-width="3" stroke-linecap="round">
+        <path class="line" style="--d:.1s" d="M40 380V24"/>
+        <path class="line" style="--d:.2s" d="M40 380H350"/>
+        <path class="line" style="--d:.3s" d="M40 380 118 120M40 380 186 168M40 380 248 228M40 380 302 300"/>
+        <path class="line" style="--d:.5s" d="M96 168 196 150 246 252 146 282Z"/>
+        <path class="line" style="--d:.65s" d="M140 204 246 186 296 292 190 322Z"/>
+        <path class="line" style="--d:.8s" d="M180 246 286 236 326 334 222 352Z"/>
+        <circle cx="40" cy="380" r="24" fill="url(#ab36-ball)" stroke="none"/>
+      </svg>
+    </div>
+    <div class="lamp lamp--r" aria-hidden="true">
+      <div class="cone" id="ab36-cone-r"></div>
+      <svg viewBox="0 0 360 420" fill="none" stroke="url(#ab36-goldh)" stroke-width="3" stroke-linecap="round">
+        <path class="line" style="--d:.1s" d="M40 380V24"/>
+        <path class="line" style="--d:.2s" d="M40 380H350"/>
+        <path class="line" style="--d:.3s" d="M40 380 118 120M40 380 186 168M40 380 248 228M40 380 302 300"/>
+        <path class="line" style="--d:.5s" d="M96 168 196 150 246 252 146 282Z"/>
+        <path class="line" style="--d:.65s" d="M140 204 246 186 296 292 190 322Z"/>
+        <path class="line" style="--d:.8s" d="M180 246 286 236 326 334 222 352Z"/>
+        <circle cx="40" cy="380" r="24" fill="url(#ab36-ball)" stroke="none"/>
+      </svg>
+    </div>
+
     <div class="hero-inner">
-      <p class="presents" data-in style="--d:.05s"><span class="wm" data-logo>AIESEC</span> in Almaty представляет</p>
-      <h1><span class="num36" id="ab36-num" data-in style="--d:.2s" aria-hidden="true">36</span><span class="title" data-in style="--d:.4s">AIESEC <i>Birthday</i></span><span class="sr">, 36 лет AIESEC в Алматы</span></h1>
-      <p class="hero-meta" data-in style="--d:.55s"><span data-ab="date">—</span><span data-ab="time">—</span><span data-ab="city">—</span></p>
-      <div class="hero-actions" data-in style="--d:.7s">
-        <a href="#popup:reg" class="btn js-reg magnetic" id="ab36-hero-cta">Зарегистрироваться <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#ab36-program" class="btn btn--ghost" data-scroll>Программа вечера</a>
+      <p class="presents" data-in style="--d:.1s">AIESEC in Almaty представляет</p>
+      <h1 class="title">
+        <span class="t-aiesec" data-in style="--d:.3s"><span class="wm" data-logo>AIESEC</span></span>
+        <span class="t-birthday" data-in style="--d:.5s">Birthday</span>
+        <svg class="t-36" viewBox="0 0 520 440" aria-hidden="true">
+          <text x="260" y="350" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-weight="400" font-size="400" fill="none" stroke="url(#ab36-gold)" stroke-width="2.2">36</text>
+          <path class="spark" d="M402 70l5 17 17 5-17 5-5 17-5-17-17-5 17-5z" fill="#fff"/>
+          <path class="spark" style="animation-delay:4.4s" d="M150 330l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" fill="#fff"/>
+        </svg>
+        <span class="sr">, 36 лет AIESEC в Алматы</span>
+      </h1>
+      <p class="hero-meta" data-in style="--d:.9s"><span data-ab="date">—</span><i></i><span data-ab="time">—</span><i></i><span data-ab="city">—</span></p>
+      <div class="hero-actions" data-in style="--d:1.05s">
+        <a href="#popup:reg" class="btn js-reg" id="ab36-hero-cta">Зарегистрироваться <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#ab36-info" class="btn btn--line" data-scroll>Приглашение</a>
       </div>
-      <div class="board" data-in style="--d:.85s" role="timer" aria-label="До начала вечера">
+      <div class="board" data-in style="--d:1.2s" role="timer" aria-label="До начала вечера">
         <div class="cell"><b id="ab36-d"><span>00</span></b><small>дней</small></div>
         <div class="cell"><b id="ab36-h"><span>00</span></b><small>часов</small></div>
         <div class="cell"><b id="ab36-m"><span>00</span></b><small>минут</small></div>
         <div class="cell"><b id="ab36-s"><span>00</span></b><small>секунд</small></div>
       </div>
     </div>
-    <div class="scroll-hint" aria-hidden="true">Листайте<i></i></div>
   </header>
 
-  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="ab36-mq">
-    <span><b>AIESEC Birthday</b></span><span>36 лет в Алматы</span><span>Peace and fulfillment of humankind’s potential</span><span>Мемберы · алюмни · партнёры</span><span data-ab="dateFull">—</span>
-    <span><b>AIESEC Birthday</b></span><span>36 лет в Алматы</span><span>Peace and fulfillment of humankind’s potential</span><span>Мемберы · алюмни · партнёры</span><span data-ab="dateFull">—</span>
-  </div></div>
+  <!-- МОЗАИКА -->
+  <div class="mosaic" id="ab36-mosaic" aria-hidden="true">
+    <canvas id="ab36-mosaic-c"></canvas>
+    <div class="mosaic-tag"><b>1990 — 2026</b><span>AIESEC in Almaty</span></div>
+  </div>
 
-  <!-- 36 ЛЕТ -->
-  <section class="years" id="ab36-about" aria-labelledby="ab36-years-h">
-    <div class="years-pin">
-      <div class="wrap years-grid">
-        <div class="years-left">
-          <p class="label">36 лет AIESEC в Алматы</p>
-          <h2 class="sr" id="ab36-years-h">36 лет AIESEC в Алматы</h2>
-          <div class="year" id="ab36-year">1990</div>
-          <div class="ticks" id="ab36-ticks" aria-hidden="true"></div>
-          <div class="ticks-cap" aria-hidden="true"><span>1990</span><span>2026</span></div>
+  <!-- 36 ЛЕТ: гирлянда -->
+  <section class="memories" id="ab36-about" aria-labelledby="ab36-mem-h">
+    <div class="doodles" aria-hidden="true">
+      <svg style="left:4%;top:7%;width:46px" viewBox="0 0 50 50"><path d="M25 3l6 15 16 2-12 11 4 16-14-8-14 8 4-16L3 20l16-2z"/></svg>
+      <svg style="right:7%;top:10%;width:70px;transform:rotate(14deg)" viewBox="0 0 70 80"><path d="M35 6c-14 0-24 11-24 25 0 16 14 26 24 30 10-4 24-14 24-30C59 17 49 6 35 6z"/><path d="M35 61c-2 6-1 10 3 14"/></svg>
+      <svg style="left:45%;top:5%;width:34px;transform:rotate(-12deg)" viewBox="0 0 50 50"><path d="M25 3l6 15 16 2-12 11 4 16-14-8-14 8 4-16L3 20l16-2z"/></svg>
+      <svg style="right:3%;bottom:10%;width:64px" viewBox="0 0 70 70"><path d="M10 40h50v24H10zM14 40V30h42v10M22 30V18M35 30V14M48 30V18"/><path d="M22 14c-2-3 0-6 0-6s2 3 0 6M35 10c-2-3 0-6 0-6s2 3 0 6M48 14c-2-3 0-6 0-6s2 3 0 6"/></svg>
+      <svg style="left:2%;bottom:14%;width:38px;transform:rotate(18deg)" viewBox="0 0 50 50"><path d="M25 3l6 15 16 2-12 11 4 16-14-8-14 8 4-16L3 20l16-2z"/></svg>
+      <span class="hb" style="right:16%;top:16%;font-size:clamp(34px,4vw,54px)">Happy<br>Birthday!</span>
+    </div>
+    <div class="wrap">
+      <div class="mem-head">
+        <div>
+          <p class="kick rv">36 лет AIESEC в Алматы</p>
+          <h2 class="h2 rv" id="ab36-mem-h">36 лет <span class="s">историй</span></h2>
+          <p class="lead rv">С 1990 года здесь растут лидеры: конференции, стажировки по всему миру, команды и друзья на всю жизнь. В этот вечер мы соберём все поколения в одном зале.</p>
         </div>
-        <div class="lines">
-          <p class="line" data-at="0"><small>Начало</small>36 лет назад в Алматы начался AIESEC.</p>
-          <p class="line" data-at="0.34"><small>Поколения</small>С тех пор здесь выросли сотни лидеров: мемберы, команды, проекты и стажировки по всему миру.</p>
-          <p class="line" data-at="0.68"><small><span data-ab="dateFull">—</span></small>Мы соберём их всех в одном зале. Мемберов, алюмни, партнёров и друзей.</p>
-        </div>
+        <p class="note rv">← потяни гирлянду</p>
       </div>
+    </div>
+    <div class="garland" id="ab36-garland" tabindex="0" aria-label="Гирлянда воспоминаний, листается вбок">
+      <div class="g-track" id="ab36-gtrack"></div>
+    </div>
+    <div class="wrap mem-foot">
+      <p class="rv">А следующая глава — с тобой ✦</p>
+      <a href="#popup:reg" class="btn js-reg rv">Я приду <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </section>
 
   <!-- ГОСТИ -->
-  <section class="guests" id="ab36-guests" aria-labelledby="ab36-guests-h">
+  <section class="sec guests" id="ab36-guests" aria-labelledby="ab36-guests-h">
+    <div class="pattern"></div>
     <div class="wrap">
       <div class="guests-head">
-        <div><p class="label rv">Гости вечера</p><h2 class="h2 rv" id="ab36-guests-h">Кого мы <em>ждём</em></h2></div>
-        <a href="#popup:reg" class="btn btn--ghost js-reg rv">Я приду <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="kick rv">Гости вечера</p>
+        <h2 class="h2 rv" id="ab36-guests-h">Кого мы <span class="s">ждём</span></h2>
+        <p class="lead rv">Один зал для всех, кто был, есть и будет частью AIESEC.</p>
       </div>
-      <div class="cast" id="ab36-cast">
-        <article class="role active rv" style="--c:#037ef3" tabindex="0"><span class="dot"></span><span class="credit">В главных ролях</span><h3>Мемберы</h3><p>Все, кто сейчас в AIESEC: от новичков, только что прошедших рекрутмент, до EB. Это ваш праздник.</p></article>
-        <article class="role rv" style="--c:#f48924; --d:.08s" tabindex="0"><span class="dot"></span><span class="credit">Особые гости</span><h3>Алюмни</h3><p>Те, кто строил AIESEC до нас. Встретьте своих, расскажите истории и посмотрите, каким стал комитет.</p></article>
-        <article class="role rv" style="--c:#0cb9c1; --d:.16s" tabindex="0"><span class="dot"></span><span class="credit">При участии</span><h3>Партнёры</h3><p>Компании, университеты и друзья, которые были рядом все эти годы. Без вас этих 36 лет бы не было.</p></article>
+      <div class="arches">
+        <article class="arch rv" style="--c:#037ef3"><div class="arch-in"><div class="pattern"></div><div class="arch-orn"><svg viewBox="0 0 100 100"><use href="#ab36-orn"/></svg></div><span class="s">в главных ролях</span><h3>Мемберы</h3><p>Все, кто сейчас в AIESEC: от новичков, только что прошедших рекрутмент, до EB.</p></div></article>
+        <article class="arch rv" style="--c:#7a62c4; --d:.1s"><div class="arch-in"><div class="pattern"></div><div class="arch-orn"><svg viewBox="0 0 100 100"><use href="#ab36-orn"/></svg></div><span class="s">особые гости</span><h3>Алюмни</h3><p>Те, кто строил AIESEC до нас. Встретьте своих и посмотрите, каким стал комитет.</p></div></article>
+        <article class="arch rv" style="--c:#c9a45a; --d:.2s"><div class="arch-in"><div class="pattern"></div><div class="arch-orn"><svg viewBox="0 0 100 100"><use href="#ab36-orn"/></svg></div><span class="s">при участии</span><h3>Партнёры</h3><p>Компании, университеты и друзья, которые были рядом все эти годы.</p></div></article>
       </div>
     </div>
   </section>
 
-  <!-- ПРОГРАММА: киноплёнка -->
-  <section class="reel" id="ab36-program" aria-labelledby="ab36-prog-h">
-    <div class="reel-pin">
-      <div class="wrap reel-head">
-        <div><p class="label">Программа</p><h2 class="h2" id="ab36-prog-h">Как пройдёт <em>вечер</em></h2></div>
-        <div class="reel-meter" aria-hidden="true"><span id="ab36-reel-n">01</span><i id="ab36-reel-bar"></i><span>06</span></div>
-      </div>
-      <div class="film">
-        <div class="strip" id="ab36-strip">
-          <article class="frame"><div class="frame-img" style="--bg-img: var(--img-seats)"></div><div class="frame-txt"><span class="t">18:30</span><h3>Сбор гостей</h3><p>Welcome-зона, фотозона и первые встречи старых друзей.</p></div></article>
-          <article class="frame"><div class="frame-img" style="--bg-img: var(--img-hero-d)"></div><div class="frame-txt"><span class="t">19:00</span><h3>Открытие</h3><p>Занавес поднимается: приветствие команды AIESEC in Almaty.</p></div></article>
-          <article class="frame"><div class="frame-img" style="--bg-img: var(--img-mic)"></div><div class="frame-txt"><span class="t">19:30</span><h3>36 лет за 36 минут</h3><p>Алюмни разных поколений рассказывают, как всё было.</p></div></article>
-          <article class="frame frame--star"><div class="frame-img"></div><div class="frame-txt"><span class="t">20:15</span><h3>Награждение</h3><p>Отмечаем мемберов, команды и партнёров, которые сделали этот год.</p></div></article>
-          <article class="frame"><div class="frame-img" style="--bg-img: var(--img-velvet)"></div><div class="frame-txt"><span class="t">21:00</span><h3>Торт и свечи</h3><p>Загадываем желание на следующие 36 лет.</p></div></article>
-          <article class="frame frame--party"><div class="frame-img" style="--bg-img: var(--img-seats)"></div><div class="frame-txt"><span class="t">21:30</span><h3>Афтепати</h3><p>Музыка, танцы и нетворкинг до конца вечера.</p></div></article>
-        </div>
-      </div>
-      <p class="wrap reel-note">Тайминг ориентировочный. Финальную программу пришлём всем зарегистрированным.</p>
-    </div>
-  </section>
-
-  <!-- ДЕТАЛИ: билет -->
-  <section class="details" id="ab36-info" aria-labelledby="ab36-info-h">
+  <!-- ПРОГРАММА -->
+  <section class="sec program" id="ab36-program" aria-labelledby="ab36-prog-h">
     <div class="wrap">
-      <p class="label rv">Детали</p>
-      <h2 class="h2 rv" id="ab36-info-h">Ваш <em>билет</em> на вечер</h2>
+      <div class="program-head">
+        <p class="kick rv">Программа</p>
+        <h2 class="h2 rv" id="ab36-prog-h">Как пройдёт <span class="s">вечер</span></h2>
+        <p class="lead rv">Тайминг ориентировочный, финальную программу пришлём ближе к дате.</p>
+      </div>
+      <ol class="tline" id="ab36-tline">
+        <li class="tl-fill" aria-hidden="true" style="list-style:none"></li>
+        <li class="tl"><span class="tl-dot"></span><span class="tl-time">18:30</span><div class="tl-body"><h3>Сбор гостей</h3><p>Welcome-зона, фотозона и первые встречи старых друзей.</p></div></li>
+        <li class="tl"><span class="tl-dot"></span><span class="tl-time">19:00</span><div class="tl-body"><h3>Открытие</h3><p>Свет гаснет, прожекторы — приветствие команды AIESEC in Almaty.</p></div></li>
+        <li class="tl"><span class="tl-dot"></span><span class="tl-time">19:30</span><div class="tl-body"><h3>36 лет за 36 минут</h3><p>Алюмни разных поколений рассказывают, как всё было.</p></div></li>
+        <li class="tl"><span class="tl-dot"></span><span class="tl-time">20:15</span><div class="tl-body"><h3>Награждение</h3><p>Отмечаем мемберов, команды и партнёров, которые сделали этот год.</p></div></li>
+        <li class="tl"><span class="tl-dot"></span><span class="tl-time">21:00</span><div class="tl-body"><h3>Торт и свечи</h3><p>Загадываем желание на следующие 36 лет.</p></div></li>
+        <li class="tl"><span class="tl-dot"></span><span class="tl-time">21:30</span><div class="tl-body"><h3>Афтепати</h3><p>Музыка, танцы и нетворкинг до конца вечера.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ПРИГЛАШЕНИЕ -->
+  <section class="sec details" id="ab36-info" aria-labelledby="ab36-info-h">
+    <div class="wrap">
       <div class="tilt rv" id="ab36-tilt">
-        <div class="bigticket" id="ab36-bigticket">
-          <div class="bt-shape">
-            <div class="bt-main">
-              <div class="bt-head"><span class="wm" data-logo>AIESEC</span><span>Birthday · гостевой билет</span></div>
-              <dl class="bt-grid">
-                <div><dt>Дата</dt><dd><span class="v" data-ab="date">—</span><span class="n" data-ab="weekday">—</span></dd></div>
-                <div><dt>Время</dt><dd><span class="v" data-ab="time">—</span><span class="n">Начало программы в <span data-ab="startTime">—</span></span></dd></div>
-                <div><dt>Место</dt><dd><span class="v" data-ab="place">—</span><span class="n" data-ab="placeNote">—</span></dd></div>
-                <div><dt>Дресс-код</dt><dd><span class="v" data-ab="dress">—</span><span class="n" data-ab="dressNote">—</span></dd></div>
-              </dl>
-              <div class="bt-foot">
-                <p>Регистрация до <b data-ab="deadline">—</b>. Вход по списку гостей.</p>
-                <a class="cal" id="ab36-cal" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18M12 14v4M10 16h4"/></svg>В Google Календарь</a>
-              </div>
-            </div>
-            <div class="bt-stub" aria-hidden="true"><b>36</b><span>лет AIESEC</span></div>
+        <article class="invite" id="ab36-invite">
+          <div class="shine"></div>
+          <span class="corner corner--tl"><svg viewBox="0 0 90 90"><use href="#ab36-deco"/></svg></span>
+          <span class="corner corner--tr"><svg viewBox="0 0 90 90"><use href="#ab36-deco"/></svg></span>
+          <span class="corner corner--bl"><svg viewBox="0 0 90 90"><use href="#ab36-deco"/></svg></span>
+          <span class="corner corner--br"><svg viewBox="0 0 90 90"><use href="#ab36-deco"/></svg></span>
+          <p class="inv-top"><span class="wm" data-logo>AIESEC</span> in Almaty</p>
+          <h2 class="inv-s" id="ab36-info-h">приглашает вас</h2>
+          <p class="inv-title">на AIESEC Birthday · 36</p>
+          <div class="inv-rule"><i></i></div>
+          <dl class="facts">
+            <div><dt>Дата</dt><dd><span class="v" data-ab="date">—</span><span class="n" data-ab="weekday">—</span></dd></div>
+            <div><dt>Время</dt><dd><span class="v" data-ab="time">—</span><span class="n">Начало в <span data-ab="startTime">—</span></span></dd></div>
+            <div><dt>Место</dt><dd><span class="v" data-ab="place">—</span><span class="n" data-ab="placeNote">—</span></dd></div>
+            <div><dt>Дресс-код</dt><dd><span class="v" data-ab="dress">—</span><span class="n" data-ab="dressNote">—</span></dd></div>
+          </dl>
+          <div class="inv-rule"><i></i></div>
+          <div class="inv-foot">
+            <a class="btn btn--line" id="ab36-cal" href="#" target="_blank" rel="noopener">В Google Календарь</a>
+            <p>Регистрация до <b data-ab="deadline">—</b> · вход по списку гостей</p>
           </div>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- ВОПРОСЫ -->
-  <section class="faq" id="ab36-faq" aria-labelledby="ab36-faq-h">
+  <section class="sec faq" id="ab36-faq" aria-labelledby="ab36-faq-h">
+    <div class="pattern"></div>
     <div class="wrap faq-grid">
-      <div><p class="label rv">Вопросы</p><h2 class="h2 rv" id="ab36-faq-h">Частые <em>вопросы</em></h2></div>
+      <div><p class="kick rv">Вопросы</p><h2 class="h2 rv" id="ab36-faq-h">Частые <span class="s">вопросы</span></h2><p class="note rv">не нашли ответ? пишите нам ↓</p></div>
       <div class="faq-list">
         <div class="faq-item rv"><button class="faq-q" type="button" aria-expanded="false"><span>Кто может прийти?</span><span class="faq-x" aria-hidden="true"></span></button><div class="faq-a"><div><p>Действующие мемберы AIESEC, алюмни любых лет, партнёры и друзья организации.</p></div></div></div>
         <div class="faq-item rv"><button class="faq-q" type="button" aria-expanded="false"><span>Участие платное?</span><span class="faq-x" aria-hidden="true"></span></button><div class="faq-a"><div><p data-ab="price">—</p></div></div></div>
         <div class="faq-item rv"><button class="faq-q" type="button" aria-expanded="false"><span>Можно прийти с +1?</span><span class="faq-x" aria-hidden="true"></span></button><div class="faq-a"><div><p>Да, но каждому гостю нужна своя регистрация — так мы внесём всех в список и рассчитаем места.</p></div></div></div>
-        <div class="faq-item rv"><button class="faq-q" type="button" aria-expanded="false"><span>Как понять, что регистрация прошла?</span><span class="faq-x" aria-hidden="true"></span></button><div class="faq-a"><div><p>Сразу после отправки появится ваш гостевой билет с номером и звезда с вашим именем. Ближе к дате пришлём детали.</p></div></div></div>
+        <div class="faq-item rv"><button class="faq-q" type="button" aria-expanded="false"><span>Как понять, что регистрация прошла?</span><span class="faq-x" aria-hidden="true"></span></button><div class="faq-a"><div><p>Сразу после отправки появится гостевой билет с номером, а бархатный канат у звезды откроется. Ближе к дате пришлём детали.</p></div></div></div>
         <div class="faq-item rv"><button class="faq-q" type="button" aria-expanded="false"><span>Я алюмни и хочу выступить или помочь</span><span class="faq-x" aria-hidden="true"></span></button><div class="faq-a"><div><p>Будем рады! Напишите организаторам — контакты внизу страницы.</p></div></div></div>
       </div>
     </div>
   </section>
 
   <!-- РЕГИСТРАЦИЯ -->
-  <section class="register" id="ab36-reg" aria-labelledby="ab36-reg-title">
+  <section class="sec register" id="ab36-reg" aria-labelledby="ab36-reg-title">
+    <div class="pattern"></div>
     <div class="wrap reg-grid">
       <div class="reg-card" id="ab36-reg-card">
-        <div id="ab36-view-form">
-          <p class="label">Регистрация</p>
-          <h2 class="reg-title" id="ab36-reg-title">Ваше имя — <em>на звезде</em> вечера</h2>
-          <p class="reg-sub">Начните вводить имя — звезда справа заполнится сама. После отправки получите билет.</p>
+        <div class="reg-banner" id="ab36-banner" role="img" aria-label="AIESEC Birthday 36"></div>
+        <div id="ab36-view-form" class="reg-body">
+          <h2 class="reg-title" id="ab36-reg-title">Список <span class="s">гостей</span></h2>
+          <p class="reg-sub">Начните вводить имя — оно появится на звезде. После отправки получите билет.</p>
           <form class="reg-form" id="ab36-form" novalidate>
             <div id="ab36-fields"></div>
             <div class="form-alert" id="ab36-alert" role="alert" hidden></div>
@@ -638,12 +683,12 @@ html, body { background: #0a0707; color-scheme: dark; }
         </div>
         <div class="done" id="ab36-view-done" hidden>
           <div class="confetti" id="ab36-confetti" aria-hidden="true"></div>
-          <h2 class="done-title" tabindex="-1" id="ab36-done-title">Вы в <em>списке гостей</em></h2>
+          <h2 class="done-title" tabindex="-1" id="ab36-done-title"><span class="s">Добро пожаловать</span>вы в списке гостей</h2>
           <p class="done-sub">Сохраните билет — по номеру мы отметим вас на входе.</p>
           <article class="ticket" id="ab36-ticket" aria-label="Гостевой билет">
             <div class="t-main">
-              <div class="t-top"><span class="wm" data-logo>AIESEC</span><span id="ab36-t-no">№ 000</span></div>
-              <p class="t-title">AIESEC <span>Birthday</span></p>
+              <div class="t-top"><span>Гостевой билет</span><span id="ab36-t-no">№ 000</span></div>
+              <p class="t-title"><b>AIESEC</b><i>Birthday</i></p>
               <div class="t-name"><span class="t-k">Гость</span><span class="t-v" id="ab36-t-name">—</span></div>
               <div class="t-grid">
                 <div><span class="t-k">Дата</span><span class="t-v" data-ab="date">—</span></div>
@@ -653,7 +698,7 @@ html, body { background: #0a0707; color-scheme: dark; }
               </div>
             </div>
             <div class="t-stub">
-              <svg id="ab36-t-bars" viewBox="0 0 116 38" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <svg id="ab36-t-bars" viewBox="0 0 112 38" preserveAspectRatio="none" aria-hidden="true"></svg>
               <div class="t-code"><small>Номер билета</small><span id="ab36-t-code">AB36</span></div>
             </div>
           </article>
@@ -665,8 +710,14 @@ html, body { background: #0a0707; color-scheme: dark; }
       </div>
       <div class="fame-wrap rv">
         <div class="fame" id="ab36-fame" aria-hidden="true"><span class="fame-name ph" id="ab36-fame-name">Ваше имя</span><span class="fame-med">36</span></div>
+        <svg class="rope" id="ab36-rope" viewBox="0 0 470 150" aria-hidden="true">
+          <g class="half half--l"><path d="M62 46 Q150 120 235 74" fill="none" stroke="url(#ab36-velvet)" stroke-width="13" stroke-linecap="round"/><path d="M62 42 Q150 114 235 70" fill="none" stroke="rgba(255,150,160,.35)" stroke-width="3" stroke-linecap="round"/><circle cx="235" cy="74" r="7" fill="url(#ab36-ball)"/></g>
+          <g class="half half--r"><path d="M408 46 Q320 120 235 74" fill="none" stroke="url(#ab36-velvet)" stroke-width="13" stroke-linecap="round"/><path d="M408 42 Q320 114 235 70" fill="none" stroke="rgba(255,150,160,.35)" stroke-width="3" stroke-linecap="round"/></g>
+          <g fill="url(#ab36-gold)"><rect x="55" y="40" width="14" height="96" rx="4"/><circle cx="62" cy="32" r="13" fill="url(#ab36-ball)"/><ellipse cx="62" cy="140" rx="34" ry="8"/>
+            <rect x="401" y="40" width="14" height="96" rx="4"/><circle cx="408" cy="32" r="13" fill="url(#ab36-ball)"/><ellipse cx="408" cy="140" rx="34" ry="8"/></g>
+        </svg>
+        <p class="rope-cap" id="ab36-rope-cap">вход по списку гостей</p>
         <img class="human" id="ab36-human" alt="" hidden>
-        <p class="fame-cap">Звезда с вашим именем — для сторис после регистрации</p>
       </div>
     </div>
   </section>
@@ -674,7 +725,7 @@ html, body { background: #0a0707; color-scheme: dark; }
   <!-- КОНТАКТЫ -->
   <section class="contacts" id="ab36-contacts" aria-labelledby="ab36-contacts-h">
     <div class="wrap contacts-grid">
-      <div><p class="label rv">Контакты</p><h2 class="h2 rv" id="ab36-contacts-h">Остались <em>вопросы?</em></h2></div>
+      <div><p class="kick rv">Контакты</p><h2 class="h2 rv" id="ab36-contacts-h">Остались <span class="s">вопросы?</span></h2></div>
       <ul class="clist">
         <li><a class="rv" href="https://instagram.com/aieseckz" target="_blank" rel="noopener"><span><small>Instagram</small><b>@aieseckz</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
         <li><a class="rv" href="https://t.me/USERNAME" target="_blank" rel="noopener"><span><small>Telegram организатора</small><b>@username</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
@@ -682,19 +733,10 @@ html, body { background: #0a0707; color-scheme: dark; }
       </ul>
     </div>
     <footer class="foot">
-      <span class="foot-mark" data-logo aria-hidden="true">AIESEC</span>
+      <span class="foot-mark" aria-hidden="true"><b data-logo>AIESEC</b><i>Birthday</i></span>
       <div class="foot-row"><span>AIESEC in Almaty · 36 лет</span><span>© 2026 AIESEC in Kazakhstan</span></div>
     </footer>
   </section>
-
-  <div class="fontpick" id="ab36-fontpick" role="group" aria-label="Шрифт" hidden>
-    <span>Aa</span>
-    <button type="button" data-ff="kino">Кино</button>
-    <button type="button" data-ff="energy">Энергия</button>
-    <button type="button" data-ff="poster">Плакат</button>
-    <button type="button" data-ff="clean">Премиум</button>
-    <button type="button" data-ff="current">Текущий</button>
-  </div>
 
   <div class="m-cta" id="ab36-mcta"><a href="#popup:reg" class="btn js-reg" tabindex="-1">Зарегистрироваться</a></div>
 </div>
@@ -712,21 +754,25 @@ html, body { background: #0a0707; color-scheme: dark; }
     deadline:   '10 декабря',
     place:      'Алматы',
     placeNote:  'Точный адрес пришлём всем, кто в списке гостей.',
-    dress:      'Вечерний',
-    dressNote:  'Чёрный, красный или синий AIESEC.',
+    dress:      'Black & Gold',
+    dressNote:  'Вечерний: тёмно-синий, чёрный или золото.',
     price:      'Вход бесплатный, но только по списку гостей — количество мест ограничено.',
     popup:      '#popup:reg',
-    /* Шрифты: 'kino' | 'energy' | 'poster' | 'clean' | 'current'. fontPicker: показывать переключатель (для выбора). */
-    fontSet:    'kino',
-    fontPicker: true,
     ticketField: 'Ticket',
-    /* Официальный логотип AIESEC (белый, SVG или PNG) — ссылка на файл. Пусто = текстовый знак. */
-    logo:  '',
-    /* AIESEC human (PNG с прозрачным фоном) — появится рядом со звездой. Пусто = не показывать. */
-    human: '',
-    /* Картинки: папка или CDN с файлами из images/. Можно вписать полную ссылку на каждую. */
+    logo:  '',   // официальный логотип AIESEC (белый, SVG/PNG) — ссылка. Пусто = надпись
+    human: '',   // AIESEC human (PNG с прозрачным фоном) — ссылка. Пусто = не показывать
     imageBase: 'images/',
-    images: { heroDesktop: 'hero-desktop.webp', heroMobile: 'hero-mobile.webp', velvet: 'velvet.webp', seats: 'seats.webp', mic: 'mic.webp', star: 'star.webp' }
+    images: { star: 'star.webp', banner: 'banner.webp' },
+    /* Полароиды гирлянды. photo — ссылка на фото (необязательно): без фото рисуется иллюстрация. */
+    memories: [
+      { year: '1990', caption: 'С этого всё началось', icon: 'spark' },
+      { year: '', caption: 'Конференции до утра', icon: 'mic' },
+      { year: '', caption: 'Стажировки по всему миру', icon: 'globe' },
+      { year: '', caption: 'Команды и проекты', icon: 'people' },
+      { year: '', caption: 'Друзья на всю жизнь', icon: 'heart' },
+      { year: '', caption: 'Алюмни, которыми гордимся', icon: 'star' },
+      { year: '2026', caption: '36 лет! С днём рождения', icon: 'cake' }
+    ]
   };
 
   var FIELDS = [
@@ -775,25 +821,13 @@ html, body { background: #0a0707; color-scheme: dark; }
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var store = {
     get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
-    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
-    sget: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
-    sset: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
+  function onVisible(el, cb) {
+    if (!('IntersectionObserver' in window)) { cb(true); return; }
+    new IntersectionObserver(function (es) { cb(es[0].isIntersecting); }).observe(el);
+  }
   root.classList.add('js');
-
-  /* ── шрифты ── */
-  var FF = ['kino', 'energy', 'poster', 'clean', 'current'];
-  function setFont(name) {
-    FF.forEach(function (f) { root.classList.toggle('ff-' + f, f === name); });
-    $$('#ab36-fontpick button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-ff') === name ? 'true' : 'false'); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 50); });
-  }
-  var ffSaved = null; try { ffSaved = localStorage.getItem('ab36-ff'); } catch (e) {}
-  setFont(CONFIG.fontPicker && FF.indexOf(ffSaved) > -1 ? ffSaved : CONFIG.fontSet);
-  if (CONFIG.fontPicker) {
-    var fp = document.getElementById('ab36-fontpick'); fp.hidden = false;
-    $$('button', fp).forEach(function (b) { b.addEventListener('click', function () { var n = b.getAttribute('data-ff'); setFont(n); try { localStorage.setItem('ab36-ff', n); } catch (e) {} }); });
-  }
 
   /* ── даты ── */
   var MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
@@ -802,16 +836,13 @@ html, body { background: #0a0707; color-scheme: dark; }
   var Y = +p[1], Mo = +p[2], D = +p[3];
   var wd = DAYS[new Date(Date.UTC(Y, Mo - 1, D)).getUTCDay()];
   CONFIG.date = D + ' ' + MONTHS[Mo - 1];
-  CONFIG.dateFull = D + ' ' + MONTHS[Mo - 1] + ', ' + wd;
   CONFIG.time = p[4] + ':' + p[5];
   CONFIG.weekday = wd.charAt(0).toUpperCase() + wd.slice(1) + ', ' + Y;
   $$('[data-ab]').forEach(function (el) { var v = CONFIG[el.getAttribute('data-ab')]; if (v) el.textContent = v; });
 
-  /* ── логотип и AIESEC human ── */
+  /* ── логотип, human, календарь ── */
   if (CONFIG.logo) $$('[data-logo]').forEach(function (el) { el.innerHTML = '<img src="' + CONFIG.logo + '" alt="AIESEC">'; });
   if (CONFIG.human) { var hu = document.getElementById('ab36-human'); hu.src = CONFIG.human; hu.hidden = false; }
-
-  /* ── Google Календарь ── */
   (function () {
     var start = new Date(CONFIG.eventStart), end = new Date(start.getTime() + CONFIG.durationHours * 36e5);
     var f = function (d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
@@ -821,52 +852,28 @@ html, body { background: #0a0707; color-scheme: dark; }
 
   /* ── картинки ── */
   function imgUrl(k) { var f = CONFIG.images[k]; return /^(https?:)?\/\//.test(f) || f.indexOf('data:') === 0 ? f : CONFIG.imageBase + f; }
-  function loadImg(k, cb) { var im = new Image(); im.decoding = 'async'; im.onload = function () { cb(true); }; im.onerror = function () { cb(false); }; im.src = imgUrl(k); }
-  function setVar(name, k) { root.style.setProperty(name, 'url("' + imgUrl(k) + '")'); }
-  var portrait = mq('(max-aspect-ratio: 4/5)');
-  var heroReady = false, heroWaiters = [];
-  function onHero(fn) { heroReady ? fn() : heroWaiters.push(fn); }
-  function heroDone() { if (heroReady) return; heroReady = true; heroWaiters.forEach(function (f) { f(); }); }
-  ['heroDesktop', 'heroMobile', 'velvet', 'seats', 'mic'].forEach(function (k) { setVar('--img-' + { heroDesktop: 'hero-d', heroMobile: 'hero-m', velvet: 'velvet', seats: 'seats', mic: 'mic' }[k], k); });
-  loadImg(portrait ? 'heroMobile' : 'heroDesktop', function (ok) { if (ok) root.classList.add('imgs-hero'); heroDone(); });
-  setTimeout(heroDone, 1800);
-  var starImg = null;
-  function loadRest() {
-    loadImg('star', function (ok) { if (!ok) return; setVar('--img-star', 'star'); root.classList.add('imgs-on'); setTimeout(fitFame, 30); });
-    starImg = new Image(); var su = imgUrl('star');
-    if (/^(https?:)?\/\//.test(su) && su.indexOf(location.origin) !== 0) starImg.crossOrigin = 'anonymous';
-    starImg.src = su;
-  }
-  if (document.readyState === 'complete') setTimeout(loadRest, 50); else window.addEventListener('load', function () { setTimeout(loadRest, 50); });
+  var starImg = new Image(), su = imgUrl('star');
+  if (/^(https?:)?\/\//.test(su) && su.indexOf(location.origin) !== 0) starImg.crossOrigin = 'anonymous';
+  starImg.onload = function () { root.style.setProperty('--img-star', 'url("' + su + '")'); root.classList.add('imgs-on'); setTimeout(fitFame, 30); };
+  starImg.src = su;
+  var banner = document.getElementById('ab36-banner'), bi = new Image();
+  bi.onload = function () { banner.style.background = 'url("' + imgUrl('banner') + '") center / cover no-repeat'; };
+  bi.onerror = function () { banner.innerHTML = '<div class="reg-banner-fb"><b>AIESEC</b>Birthday<i>36</i></div>'; };
+  bi.src = imgUrl('banner');
 
-  /* ── вступление: закрытый занавес с логотипом ── */
-  function play() { root.classList.add('play'); }
-  if (!reduce && !store.sget('ab36-seen')) {
-    store.sset('ab36-seen', '1');
-    root.classList.add('intro-on');
-    var opened = false;
-    var openIntro = function () {
-      if (opened) return; opened = true;
-      root.classList.add('intro-open');
-      setTimeout(play, 500);
-      setTimeout(function () { root.classList.remove('intro-on', 'intro-open'); }, 1900);
-    };
-    onHero(function () { setTimeout(openIntro, 1100); });
-    $('.intro').addEventListener('click', openIntro);
-  } else {
-    requestAnimationFrame(function () { requestAnimationFrame(play); });
-  }
+  /* ── старт анимаций после загрузки шрифтов ── */
+  function play() { root.classList.add('play'); setTimeout(function () { root.classList.add('lit'); }, 1500); }
+  var fontsReady = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('italic 400 100px "Playfair Display"'), document.fonts.load('100px "Great Vibes"')]) : Promise.resolve();
+  var started = false; function go() { if (started) return; started = true; requestAnimationFrame(play); }
+  fontsReady.then(go, go); setTimeout(go, 1500);
 
-  /* ── плавные якоря ── */
+  /* ── якоря ── */
   function scrollToEl(t, off) { window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - (off || 0), behavior: reduce ? 'auto' : 'smooth' }); }
   $$('[data-scroll]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      var t = document.querySelector(a.getAttribute('href')); if (!t) return;
-      e.preventDefault(); scrollToEl(t, 40);
-    });
+    a.addEventListener('click', function (e) { var t = document.querySelector(a.getAttribute('href')); if (!t) return; e.preventDefault(); scrollToEl(t, 30); });
   });
 
-  /* ── таймер с перекатом цифр ── */
+  /* ── таймер ── */
   var target = new Date(CONFIG.eventStart).getTime();
   var cells = ['ab36-d', 'ab36-h', 'ab36-m', 'ab36-s'].map(function (id) { return document.getElementById(id); });
   var last = [];
@@ -874,154 +881,194 @@ html, body { background: #0a0707; color-scheme: dark; }
   function setCell(i, val) {
     if (last[i] === val) return;
     var b = cells[i], old = b.querySelector('span:not(.out)');
-    if (last[i] === undefined || reduce) { b.innerHTML = '<span>' + val + '</span>'; }
+    if (last[i] === undefined || reduce) b.innerHTML = '<span>' + val + '</span>';
     else {
       if (old) { old.className = 'out'; setTimeout(function () { if (old.parentNode) old.parentNode.removeChild(old); }, 460); }
       var s = document.createElement('span'); s.className = 'in'; s.textContent = val; b.appendChild(s);
     }
     last[i] = val;
   }
-  function tick() {
-    var d = Math.max(0, target - Date.now());
-    setCell(0, pad(d / 864e5)); setCell(1, pad(d % 864e5 / 36e5)); setCell(2, pad(d % 36e5 / 6e4)); setCell(3, pad(d % 6e4 / 1e3));
-  }
+  function tick() { var d = Math.max(0, target - Date.now()); setCell(0, pad(d / 864e5)); setCell(1, pad(d % 864e5 / 36e5)); setCell(2, pad(d % 36e5 / 6e4)); setCell(3, pad(d % 6e4 / 1e3)); }
   tick(); setInterval(tick, 1000);
 
-  /* ── живая сцена: прожектор, пыль, свет на «36» ── */
-  var hero = $('.hero'), dark = $('.hero-dark'), num = document.getElementById('ab36-num'), photo = $('.hero-photo');
-  var spot = { x: 0.5, y: 0.32, tx: 0.5, ty: 0.32 }, pointerActive = false, t0 = performance.now(), heroVisible = true;
-  function setTarget(cx, cy) {
-    var r = hero.getBoundingClientRect();
-    spot.tx = clamp((cx - r.left) / r.width, 0, 1); spot.ty = clamp((cy - r.top) / r.height, 0, 1);
-    pointerActive = true; t0 = performance.now();
+  /* ── HERO: звёздное небо + прожекторы за курсором ── */
+  var hero = $('.hero'), sky = document.getElementById('ab36-sky'), sctx = sky.getContext ? sky.getContext('2d') : null;
+  var coneL = document.getElementById('ab36-cone-l'), coneR = document.getElementById('ab36-cone-r');
+  var stars = [], sw = 0, sh = 0, sdpr = 1, ptr = { x: 0.5, y: 0.3, tx: 0.5, ty: 0.3, active: false }, heroVis = true, shoot = null;
+  function sizeSky() {
+    sdpr = Math.min(window.devicePixelRatio || 1, 2); sw = hero.offsetWidth; sh = hero.offsetHeight;
+    sky.width = sw * sdpr; sky.height = sh * sdpr; if (sctx) sctx.setTransform(sdpr, 0, 0, sdpr, 0, 0);
+    stars = []; var n = sw < 700 ? 110 : 220;
+    for (var i = 0; i < n; i++) stars.push({ x: Math.random() * sw, y: Math.random() * sh, r: Math.random() < 0.92 ? 0.4 + Math.random() * 1.1 : 1.6 + Math.random() * 1.6, z: 0.2 + Math.random(), ph: Math.random() * 6.28, sp: 0.6 + Math.random() * 1.6 });
   }
-  hero.addEventListener('pointermove', function (e) { setTarget(e.clientX, e.clientY); });
-  hero.addEventListener('pointerdown', function (e) { setTarget(e.clientX, e.clientY); });
-  hero.addEventListener('pointerleave', function () { pointerActive = false; });
-  var canvas = document.getElementById('ab36-dust'), ctx = canvas.getContext ? canvas.getContext('2d') : null, motes = [], dpr = 1, cw = 0, ch = 0;
-  function sizeCanvas() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2); cw = hero.offsetWidth; ch = hero.offsetHeight;
-    canvas.width = cw * dpr; canvas.height = ch * dpr;
-    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = cw < 700 ? 46 : 90; motes = [];
-    for (var i = 0; i < n; i++) motes.push({ x: Math.random() * cw, y: Math.random() * ch, r: 0.6 + Math.random() * 1.8, vx: (Math.random() - 0.5) * 0.12, vy: -0.05 - Math.random() * 0.18, ph: Math.random() * 6.28 });
+  hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); ptr.tx = (e.clientX - r.left) / r.width; ptr.ty = (e.clientY - r.top) / r.height; ptr.active = true; });
+  hero.addEventListener('pointerleave', function () { ptr.active = false; });
+  function aimCone(cone, lampEl, mirror, tx, ty) {
+    var r = lampEl.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+    var bx = mirror ? r.right - r.width * 0.111 : r.left + r.width * 0.111, by = r.bottom - r.height * 0.095;
+    var dx = tx * hr.width + hr.left - bx, dy = ty * hr.height + hr.top - by;
+    var a = Math.atan2(dx, -dy) * 180 / Math.PI; if (mirror) a = -a;
+    cone.style.setProperty('--a', clamp(a, -10, 80).toFixed(1) + 'deg');
   }
-  function frame(now) {
-    if (!heroVisible) { requestAnimationFrame(frame); return; }
-    if (!pointerActive || !fine) { // свет сам «ищет» по сцене, пока нет курсора
-      var t = (now - t0) / 1000;
-      if (!pointerActive) { spot.tx = 0.5 + Math.sin(t * 0.45) * 0.22; spot.ty = 0.34 + Math.sin(t * 0.31) * 0.1; }
+  function skyFrame(now) {
+    requestAnimationFrame(skyFrame);
+    if (!heroVis) return;
+    var t = now / 1000;
+    if (!ptr.active) { ptr.tx = 0.5 + Math.sin(t * 0.35) * 0.18; ptr.ty = 0.32 + Math.sin(t * 0.27) * 0.08; }
+    ptr.x += (ptr.tx - ptr.x) * 0.06; ptr.y += (ptr.ty - ptr.y) * 0.06;
+    aimCone(coneL, coneL.parentNode, false, ptr.x, ptr.y);
+    aimCone(coneR, coneR.parentNode, true, ptr.x, ptr.y);
+    if (!sctx) return;
+    sctx.clearRect(0, 0, sw, sh);
+    var ox = (ptr.x - 0.5) * 30, oy = (ptr.y - 0.5) * 20;
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i], a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph));
+      var x = s.x - ox * s.z, y = s.y - oy * s.z;
+      sctx.globalAlpha = a;
+      if (s.r > 1.6) {
+        sctx.strokeStyle = '#fff'; sctx.lineWidth = 1; sctx.beginPath();
+        sctx.moveTo(x - s.r * 2.4, y); sctx.lineTo(x + s.r * 2.4, y); sctx.moveTo(x, y - s.r * 2.4); sctx.lineTo(x, y + s.r * 2.4); sctx.stroke();
+        sctx.fillStyle = '#fff'; sctx.beginPath(); sctx.arc(x, y, s.r * 0.55, 0, 6.283); sctx.fill();
+      } else { sctx.fillStyle = '#dfe8ff'; sctx.beginPath(); sctx.arc(x, y, s.r, 0, 6.283); sctx.fill(); }
     }
-    spot.x += (spot.tx - spot.x) * 0.08; spot.y += (spot.ty - spot.y) * 0.08;
-    var R = Math.max(cw, ch) * (cw < 700 ? 0.62 : 0.42);
-    dark.style.setProperty('--mx', (spot.x * 100).toFixed(2) + '%'); dark.style.setProperty('--my', (spot.y * 100).toFixed(2) + '%'); dark.style.setProperty('--r', R.toFixed(0) + 'px');
-    if (fine) { photo.style.setProperty('--px', ((0.5 - spot.x) * 18).toFixed(1) + 'px'); photo.style.setProperty('--py', ((0.4 - spot.y) * 12).toFixed(1) + 'px'); }
-    var nr = num.getBoundingClientRect(), hr = hero.getBoundingClientRect();
-    num.style.setProperty('--lx', (((spot.x * hr.width + hr.left) - nr.left) / nr.width * 100).toFixed(1) + '%');
-    num.style.setProperty('--ly', (((spot.y * hr.height + hr.top) - nr.top) / nr.height * 100).toFixed(1) + '%');
-    if (ctx && !reduce) {
-      ctx.clearRect(0, 0, cw, ch);
-      var sx = spot.x * cw, sy = spot.y * ch, rr = R * 0.75;
-      for (var i = 0; i < motes.length; i++) {
-        var m = motes[i]; m.x += m.vx + Math.sin(now / 1800 + m.ph) * 0.08; m.y += m.vy;
-        if (m.y < -5) { m.y = ch + 5; m.x = Math.random() * cw; } if (m.x < -5) m.x = cw + 5; if (m.x > cw + 5) m.x = -5;
-        var dx = m.x - sx, dy = m.y - sy, d = Math.sqrt(dx * dx + dy * dy), a = Math.max(0, 1 - d / rr);
-        if (a <= 0.02) continue;
-        ctx.globalAlpha = a * (0.55 + 0.45 * Math.sin(now / 900 + m.ph));
-        ctx.fillStyle = '#ffe9c6'; ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.283); ctx.fill();
+    if (!shoot && Math.random() < 0.004) shoot = { x: Math.random() * sw * 0.7, y: Math.random() * sh * 0.3, l: 0 };
+    if (shoot) {
+      shoot.l += 14; var sx = shoot.x + shoot.l, sy = shoot.y + shoot.l * 0.45, g = sctx.createLinearGradient(sx - 90, sy - 40, sx, sy);
+      g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,240,200,.9)');
+      sctx.globalAlpha = 1; sctx.strokeStyle = g; sctx.lineWidth = 1.5; sctx.beginPath(); sctx.moveTo(sx - 90, sy - 40); sctx.lineTo(sx, sy); sctx.stroke();
+      if (shoot.l > 360) shoot = null;
+    }
+    sctx.globalAlpha = 1;
+  }
+  if (!reduce) { sizeSky(); window.addEventListener('resize', sizeSky); onVisible(hero, function (v) { heroVis = v; }); requestAnimationFrame(skyFrame); }
+
+  /* ── МОЗАИКА: пиксельный орнамент собирается и отталкивается от курсора ── */
+  (function () {
+    var box = document.getElementById('ab36-mosaic'), cv = document.getElementById('ab36-mosaic-c'), cx = cv.getContext ? cv.getContext('2d') : null;
+    if (!cx) return;
+    var COLORS = [null, '#0c1f5c', '#2531d4', '#037ef3', '#bfe0ff', '#d8b56a'];
+    function tile(x, y) {
+      var ax = Math.abs(x), ay = Math.abs(y), d = ax + ay, m = Math.max(ax, ay), n = Math.min(ax, ay);
+      if (d <= 2) return 4; if (d === 4) return 3; if ((x === 0 || y === 0) && d >= 5 && d <= 6) return 5;
+      if (d === 7) return 2; if (d === 10) return 3; if (d < 10) return 1;
+      if (m === 10 && n <= 2) return 2; if (ax === ay && d >= 14 && d <= 16) return 5; if (d === 17) return 1;
+      return 0;
+    }
+    var px = [], cell = 10, W = 0, H = 0, dpr = 1, vis = false, prog = 0, mouse = { x: -999, y: -999 };
+    function build() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2); W = box.offsetWidth; H = box.offsetHeight;
+      cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cell = W < 700 ? 7 : 9; px = [];
+      var cols = Math.ceil(W / cell) + 1, rows = Math.ceil(H / cell) + 1, offC = Math.floor((cols % 21) / 2), offR = Math.floor((rows % 21) / 2);
+      for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+        var tx = ((c - offC) % 21 + 21) % 21 - 10, ty = ((r - offR) % 21 + 21) % 21 - 10, v = tile(tx, ty);
+        if (!v) continue;
+        if (v === 1 && Math.random() < 0.12) v = 2;
+        px.push({ hx: c * cell, hy: r * cell, c: COLORS[v], sx: (Math.random() - 0.5) * W * 0.6, sy: (Math.random() - 0.5) * 240, ox: 0, oy: 0, dl: Math.random() * 0.35 });
       }
-      ctx.globalAlpha = 1;
     }
-    requestAnimationFrame(frame);
-  }
-  sizeCanvas(); window.addEventListener('resize', sizeCanvas);
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { heroVisible = es[0].isIntersecting; }).observe(hero);
-  requestAnimationFrame(frame);
+    box.addEventListener('pointermove', function (e) { var r = box.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+    box.addEventListener('pointerleave', function () { mouse.x = mouse.y = -999; });
+    function frame() {
+      requestAnimationFrame(frame);
+      if (!vis) return;
+      var r = box.getBoundingClientRect(), tgt = reduce ? 1 : clamp((window.innerHeight - r.top) / (window.innerHeight * 0.75), 0, 1);
+      prog += (tgt - prog) * 0.08;
+      cx.clearRect(0, 0, W, H);
+      for (var i = 0; i < px.length; i++) {
+        var q = px[i], k = clamp((prog - q.dl) / (1 - q.dl), 0, 1), e = 1 - Math.pow(1 - k, 3);
+        var x = q.hx + q.sx * (1 - e), y = q.hy + q.sy * (1 - e);
+        var dx = x - mouse.x, dy = y - mouse.y, d2 = dx * dx + dy * dy, tx = 0, ty = 0;
+        if (d2 < 8100) { var d = Math.sqrt(d2) || 1, f = (1 - d / 90) * 26; tx = dx / d * f; ty = dy / d * f; }
+        q.ox += (tx - q.ox) * 0.18; q.oy += (ty - q.oy) * 0.18;
+        cx.globalAlpha = 0.25 + 0.75 * e; cx.fillStyle = q.c; cx.fillRect(x + q.ox, y + q.oy, cell - 1, cell - 1);
+      }
+      cx.globalAlpha = 1;
+    }
+    build(); window.addEventListener('resize', build);
+    onVisible(box, function (v) { vis = v; }); requestAnimationFrame(frame);
+  })();
 
-  /* ── магнитные кнопки ── */
-  if (fine && !reduce) $$('.magnetic').forEach(function (b) {
-    b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px)'; });
-    b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+  /* ── ГИРЛЯНДА полароидов ── */
+  var ICONS = {
+    spark: '<path d="M50 8l9 30 30 9-30 9-9 30-9-30-30-9 30-9z"/><path d="M80 14l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>',
+    mic: '<rect x="38" y="10" width="24" height="44" rx="12"/><path d="M28 40c0 14 10 24 22 24s22-10 22-24M50 64v20M36 86h28"/><path d="M38 24h24M38 34h24"/>',
+    globe: '<circle cx="50" cy="50" r="36"/><path d="M14 50h72M50 14c-12 12-12 60 0 72M50 14c12 12 12 60 0 72M22 30h56M22 70h56"/>',
+    people: '<circle cx="34" cy="34" r="11"/><circle cx="66" cy="34" r="11"/><path d="M14 80c0-14 9-24 20-24s20 10 20 24M46 80c0-14 9-24 20-24s20 10 20 24"/>',
+    heart: '<path d="M50 84S12 62 12 36c0-12 9-22 21-22 8 0 14 5 17 11 3-6 9-11 17-11 12 0 21 10 21 22 0 26-38 48-38 48z"/>',
+    star: '<path d="M50 8l12 26 28 4-20 20 5 28-25-14-25 14 5-28-20-20 28-4z"/><circle cx="50" cy="50" r="7"/>',
+    cake: '<path d="M14 54h72v32H14zM20 54V40h60v14M32 40V26M50 40V22M68 40V26"/><path d="M32 22c-3-4 0-9 0-9s3 5 0 9M50 18c-3-4 0-9 0-9s3 5 0 9M68 22c-3-4 0-9 0-9s3 5 0 9"/><path d="M14 68c8 6 14 6 18 0 4 6 10 6 18 0 8 6 14 6 18 0 4 6 10 6 18 0"/>'
+  };
+  var gtrack = document.getElementById('ab36-gtrack'), garland = document.getElementById('ab36-garland');
+  gtrack.innerHTML = CONFIG.memories.map(function (m, i) {
+    var rot = (i % 2 ? 1 : -1) * (1.5 + (i * 7 % 3));
+    var ph = m.photo ? '<img src="' + m.photo + '" alt="" loading="lazy">' : '<svg viewBox="0 0 100 100">' + (ICONS[m.icon] || ICONS.star) + '</svg>';
+    return '<div class="g-item"><svg class="g-wire" viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q50 62 100 8" fill="none" stroke="#141a3e" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>' +
+      '<svg class="g-wire" viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true"><circle class="bulb" style="--bd:' + (i * 0.37 % 2).toFixed(2) + 's" cx="22" cy="28" r="2.6"/><circle class="bulb" style="--bd:' + (i * 0.53 % 2 + 0.6).toFixed(2) + 's" cx="78" cy="28" r="2.6"/></svg>' +
+      '<figure class="pol" style="--r:' + rot + 'deg" data-r="' + rot + '"><div class="pol-ph">' + ph + (m.year ? '<span class="yr">' + m.year + '</span>' : '') + '</div><figcaption class="pol-cap">' + m.caption + '</figcaption></figure></div>';
+  }).join('');
+  var pols = $$('.pol', gtrack).map(function (el) { return { el: el, base: +el.getAttribute('data-r'), a: 0, v: 0 }; });
+  pols.forEach(function (o) {
+    o.el.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') o.v += clamp(e.movementX, -30, 30) * 0.06; });
+    o.el.addEventListener('pointerdown', function () { o.v += 2.2; });
+  });
+  var lastSL = garland.scrollLeft, gVis = false;
+  garland.addEventListener('scroll', function () { var d = garland.scrollLeft - lastSL; lastSL = garland.scrollLeft; pols.forEach(function (o) { o.v -= clamp(d, -40, 40) * 0.04; }); }, { passive: true });
+  function swing(now) {
+    requestAnimationFrame(swing);
+    if (!gVis || reduce) return;
+    var t = now / 1000;
+    pols.forEach(function (o, i) {
+      o.v += -0.045 * o.a - 0.06 * o.v; o.a += o.v;
+      o.el.style.setProperty('--r', (o.base + o.a + Math.sin(t * 0.9 + i) * 0.8).toFixed(2) + 'deg');
+    });
+  }
+  onVisible(garland, function (v) { gVis = v; }); requestAnimationFrame(swing);
+  (function () {
+    var down = false, sx = 0, sl = 0;
+    garland.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; sx = e.clientX; sl = garland.scrollLeft; garland.classList.add('drag'); });
+    window.addEventListener('pointermove', function (e) { if (down) garland.scrollLeft = sl - (e.clientX - sx); });
+    window.addEventListener('pointerup', function () { down = false; garland.classList.remove('drag'); });
+  })();
+
+  /* ── арки: свет за курсором ── */
+  if (fine) $$('.arch').forEach(function (a) {
+    var inn = $('.arch-in', a);
+    a.addEventListener('pointermove', function (e) { var r = a.getBoundingClientRect(); inn.style.setProperty('--mx', (e.clientX - r.left) + 'px'); inn.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
   });
 
-  /* ── шкала годов ── */
-  var ticksBox = document.getElementById('ab36-ticks'), tk = '';
-  for (var yy = 1990; yy <= 2026; yy++) tk += '<i></i>';
-  ticksBox.innerHTML = tk;
-  var ticks = $$('i', ticksBox), yearEl = document.getElementById('ab36-year'), lines = $$('.line'), years = $('.years');
-
-  /* ── гости: раскрывающиеся панели ── */
-  var roles = $$('.role');
-  roles.forEach(function (r) {
-    var act = function () { roles.forEach(function (o) { o.classList.toggle('active', o === r); }); };
-    r.addEventListener('pointerenter', function () { if (fine) act(); });
-    r.addEventListener('click', act); r.addEventListener('focus', act);
-  });
-
-  /* ── киноплёнка ── */
-  var reel = $('.reel'), strip = document.getElementById('ab36-strip'), reelN = document.getElementById('ab36-reel-n'), reelBar = document.getElementById('ab36-reel-bar');
-  var reelOn = false, reelDist = 0;
-  function sizeReel() {
-    reelOn = !reduce && window.innerWidth >= 900;
-    root.classList.toggle('reel-on', reelOn);
-    if (reelOn) { reelDist = Math.max(0, strip.scrollWidth - window.innerWidth); reel.style.height = (window.innerHeight + reelDist) + 'px'; }
-    else { reel.style.height = ''; strip.style.transform = ''; }
-  }
-  strip.addEventListener('scroll', function () {
-    if (reelOn) return;
-    var max = strip.scrollWidth - strip.clientWidth, pr = max > 0 ? strip.scrollLeft / max : 0;
-    reelBar.style.setProperty('--rp', pr.toFixed(3)); reelN.textContent = '0' + (1 + Math.round(pr * 5));
-  }, { passive: true });
-
-  /* ── билет: наклон и блик ── */
-  var tilt = document.getElementById('ab36-tilt'), bt = document.getElementById('ab36-bigticket');
+  /* ── приглашение: наклон и блик ── */
+  var tilt = document.getElementById('ab36-tilt'), inv = document.getElementById('ab36-invite'), shine = $('.shine', inv);
   if (fine && !reduce) {
     tilt.addEventListener('pointermove', function (e) {
       var r = tilt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      bt.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg'); bt.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg'); bt.style.setProperty('--sx', (100 - x * 140).toFixed(0) + '%');
+      inv.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg'); inv.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg'); shine.style.setProperty('--sx', (100 - x * 140).toFixed(0) + '%');
     });
-    tilt.addEventListener('pointerleave', function () { bt.style.setProperty('--ry', '0deg'); bt.style.setProperty('--rx', '0deg'); bt.style.setProperty('--sx', '130%'); });
+    tilt.addEventListener('pointerleave', function () { inv.style.setProperty('--ry', '0deg'); inv.style.setProperty('--rx', '0deg'); shine.style.setProperty('--sx', '120%'); });
   }
 
-  /* ── прокрутка: прогресс, навбар, годы, плёнка, бегущая строка ── */
+  /* ── прокрутка: прогресс, навбар, линия программы ── */
   var nav = document.getElementById('ab36-nav'), progress = $('.progress'), mcta = document.getElementById('ab36-mcta');
   var heroCta = document.getElementById('ab36-hero-cta'), regSec = document.getElementById('ab36-reg');
-  var mqTrack = document.getElementById('ab36-mq'), mqX = 0, lastY = window.pageYOffset, vel = 0;
-  var pinOn = !reduce;
-  root.classList.toggle('pin-on', pinOn);
+  var tline = document.getElementById('ab36-tline'), tfill = $('.tl-fill', tline), tls = $$('.tl', tline);
+  var viewDone = document.getElementById('ab36-view-done');
   function inView(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; }
-  function secProgress(sec) { var r = sec.getBoundingClientRect(), total = sec.offsetHeight - window.innerHeight; return total > 0 ? clamp(-r.top / total, 0, 1) : (r.top < window.innerHeight * 0.5 ? 1 : 0); }
+  var ticking = false;
   function update() {
+    ticking = false;
     var y = window.pageYOffset, docH = document.documentElement.scrollHeight - window.innerHeight;
     progress.style.setProperty('--sp', docH > 0 ? (y / docH).toFixed(4) : 0);
     nav.classList.toggle('solid', y > 30);
     mcta.classList.toggle('show', y > 300 && !inView(heroCta) && !inView(regSec) && viewDone.hidden);
-    // годы
-    var yp = pinOn ? secProgress(years) : 1;
-    var year = Math.round(1990 + yp * 36);
-    yearEl.textContent = year; yearEl.classList.toggle('done', year >= 2026);
-    var on = Math.round(yp * 36);
-    for (var i = 0; i < ticks.length; i++) ticks[i].classList.toggle('on', i <= on);
-    if (pinOn) { var act = 0; lines.forEach(function (l, k) { if (yp >= +l.getAttribute('data-at')) act = k; }); lines.forEach(function (l, k) { l.classList.toggle('on', k === act); }); }
-    // плёнка
-    if (reelOn) {
-      var rp = secProgress(reel);
-      strip.style.transform = 'translate3d(' + (-rp * reelDist).toFixed(1) + 'px,0,0)';
-      reelBar.style.setProperty('--rp', rp.toFixed(3)); reelN.textContent = '0' + (1 + Math.round(rp * 5));
-    }
+    var r = tline.getBoundingClientRect(), mark = window.innerHeight * 0.6;
+    var tp = reduce ? 1 : clamp((mark - r.top) / r.height, 0, 1);
+    tfill.style.setProperty('--tp', tp.toFixed(4));
+    var reach = r.top + tp * r.height;
+    tls.forEach(function (li) { li.classList.toggle('lit', reduce || li.getBoundingClientRect().top + 40 <= reach); });
   }
-  function loop() {
-    var y = window.pageYOffset; vel = vel * 0.9 + (y - lastY) * 0.1; lastY = y;
-    if (!reduce) {
-      mqX -= 0.6 + Math.min(Math.abs(vel) * 0.35, 14);
-      var half = mqTrack.scrollWidth / 2; if (half > 0 && -mqX >= half) mqX += half;
-      mqTrack.style.transform = 'translate3d(' + mqX.toFixed(1) + 'px,0,0)';
-    }
-    update();
-    requestAnimationFrame(loop);
-  }
-  sizeReel(); window.addEventListener('resize', function () { sizeReel(); fitFame(); });
-  requestAnimationFrame(loop);
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 
   /* ── появление ── */
   if ('IntersectionObserver' in window && !reduce) {
@@ -1042,23 +1089,26 @@ html, body { background: #0a0707; color-scheme: dark; }
   var fame = document.getElementById('ab36-fame'), fameName = document.getElementById('ab36-fame-name');
   function fitFame() {
     var w = fame.offsetWidth; if (!w) return;
-    var fs = w * 0.085, max = w * 0.6, guard = 0;
+    var fs = w * 0.07, max = w * 0.6, guard = 0;
     fameName.style.whiteSpace = 'nowrap'; fameName.style.width = 'max-content'; fameName.style.setProperty('--fs', fs + 'px');
-    while (fameName.offsetWidth > max && fs > w * 0.052 && guard++ < 80) { fs -= 0.5; fameName.style.setProperty('--fs', fs + 'px'); }
+    while (fameName.offsetWidth > max && fs > w * 0.044 && guard++ < 80) { fs -= 0.5; fameName.style.setProperty('--fs', fs + 'px'); }
     if (fameName.offsetWidth > max) {
-      fs = w * 0.062; fameName.style.whiteSpace = 'normal'; fameName.style.width = (w * 0.56) + 'px'; fameName.style.setProperty('--fs', fs + 'px');
+      fs = w * 0.052; fameName.style.whiteSpace = 'normal'; fameName.style.width = (w * 0.56) + 'px'; fameName.style.setProperty('--fs', fs + 'px');
       while (fameName.offsetHeight > w * 0.14 && fs > 9 && guard++ < 160) { fs -= 0.5; fameName.style.setProperty('--fs', fs + 'px'); }
     }
   }
   function setStarName(name) { var n = (name || '').trim(); fameName.textContent = n || 'Ваше имя'; fameName.classList.toggle('ph', !n); fitFame(); }
   var savedGuest = store.get('ab36-guest');
   setStarName(savedGuest && savedGuest.name);
+  window.addEventListener('resize', fitFame);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFame);
+  var rope = document.getElementById('ab36-rope'), ropeCap = document.getElementById('ab36-rope-cap');
+  function openRope(on) { rope.classList.toggle('open', on); ropeCap.textContent = on ? 'вы в списке — проходите ✦' : 'вход по списку гостей'; }
 
   /* ══════════ РЕГИСТРАЦИЯ ══════════ */
   var form = document.getElementById('ab36-form'), fieldsBox = document.getElementById('ab36-fields');
   var alertBox = document.getElementById('ab36-alert'), submitBtn = document.getElementById('ab36-submit');
-  var viewForm = document.getElementById('ab36-view-form'), viewDone = document.getElementById('ab36-view-done');
+  var viewForm = document.getElementById('ab36-view-form');
   var touched = {};
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
@@ -1083,7 +1133,6 @@ html, body { background: #0a0707; color-scheme: dark; }
       '<span class="err" id="' + err + '" aria-live="polite"></span></div>';
   }).join('');
 
-  // имя сразу появляется на звезде
   var nameInput = document.getElementById('ab36-f-name');
   nameInput.addEventListener('input', function () { setStarName(nameInput.value); });
 
@@ -1128,13 +1177,12 @@ html, body { background: #0a0707; color-scheme: dark; }
   }
   applyMode(); window.addEventListener('load', applyMode);
 
-  // все кнопки «Зарегистрироваться» ведут к форме на странице
   $$('.js-reg').forEach(function (a) {
     a.setAttribute('href', CONFIG.popup);
     a.addEventListener('click', function (e) {
-      if (mode() === 'popup') return; // Tilda откроет свой попап
+      if (mode() === 'popup') return;
       e.preventDefault();
-      scrollToEl(regSec, 20);
+      scrollToEl(regSec, 10);
       if (fine && viewDone.hidden) setTimeout(function () { nameInput.focus({ preventScroll: true }); }, reduce ? 0 : 700);
     });
   });
@@ -1158,7 +1206,7 @@ html, body { background: #0a0707; color-scheme: dark; }
         el.value = data[f.id] || '';
         el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));
       });
-      var tk2 = tform.querySelector('[name="' + CONFIG.ticketField + '"]'); if (tk2) tk2.value = data.code;
+      var tk = tform.querySelector('[name="' + CONFIG.ticketField + '"]'); if (tk) tk.value = data.code;
       var done = false, timer, mo;
       function finish(ok, msg) { if (done) return; done = true; clearTimeout(timer); if (mo) mo.disconnect(); document.removeEventListener('tildaform:aftersuccess', onOk, true); ok ? resolve() : reject(new Error(msg || '')); }
       function onOk(e) { if (e.target === tform || tform.contains(e.target) || (e.target.contains && e.target.contains(tform))) finish(true); }
@@ -1204,23 +1252,23 @@ html, body { background: #0a0707; color-scheme: dark; }
     form.reset(); touched = {};
     $$('.invalid, .valid', form).forEach(function (el) { el.classList.remove('invalid', 'valid'); });
     $$('.err', form).forEach(function (el) { el.textContent = ''; });
-    store.set('ab36-guest', null); setStarName('');
+    store.set('ab36-guest', null); setStarName(''); openRope(false);
     viewDone.hidden = true; viewForm.hidden = false; nameInput.focus();
   });
 
   function bars(code) {
     var x = 0, out = '', s = code.replace(/\W/g, '');
-    for (var i = 0; i < s.length * 3 && x < 116; i++) {
+    for (var i = 0; i < s.length * 3 && x < 112; i++) {
       var c = s.charCodeAt(i % s.length) + i * 7, w = 1 + (c % 3), gap = 1 + ((c >> 2) % 3);
-      if (x + w > 116) break;
+      if (x + w > 112) break;
       out += '<rect x="' + x + '" y="0" width="' + w + '" height="38" fill="currentColor"/>'; x += w + gap;
     }
     return out;
   }
   function confetti() {
     if (reduce) return;
-    var box = document.getElementById('ab36-confetti'), colors = ['#037ef3', '#3b9cff', '#f48924', '#0cb9c1', '#ffc845', '#ffffff'], html = '';
-    for (var i = 0; i < 60; i++) html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;background:' + colors[i % colors.length] + ';--dx:' + (Math.random() * 160 - 80).toFixed(0) + 'px;--rot:' + (Math.random() * 900 - 450).toFixed(0) + 'deg;--t:' + (2 + Math.random() * 1.4).toFixed(2) + 's;--dl:' + (Math.random() * 0.4).toFixed(2) + 's' + (i % 3 ? '' : ';border-radius:50%;width:9px;height:9px') + '"></i>';
+    var box = document.getElementById('ab36-confetti'), colors = ['#037ef3', '#2531d4', '#d8b56a', '#f6e3a8', '#8ec7ff', '#ffffff'], html = '';
+    for (var i = 0; i < 60; i++) html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;background:' + colors[i % colors.length] + ';--dx:' + (Math.random() * 160 - 80).toFixed(0) + 'px;--rot:' + (Math.random() * 900 - 450).toFixed(0) + 'deg;--t:' + (2 + Math.random() * 1.4).toFixed(2) + 's;--dl:' + (Math.random() * 0.4).toFixed(2) + 's' + (i % 3 ? '' : ';width:8px;height:8px') + '"></i>';
     box.innerHTML = html; setTimeout(function () { box.innerHTML = ''; }, 4200);
   }
   function showTicket(g, fresh) {
@@ -1230,6 +1278,7 @@ html, body { background: #0a0707; color-scheme: dark; }
     document.getElementById('ab36-t-no').textContent = '№ ' + g.no;
     document.getElementById('ab36-t-bars').innerHTML = bars(g.code);
     viewForm.hidden = true; viewDone.hidden = false;
+    setTimeout(function () { openRope(true); }, fresh ? 500 : 0);
     var tEl = document.getElementById('ab36-ticket');
     if (fresh && !reduce) { tEl.classList.remove('pop'); void tEl.offsetWidth; tEl.classList.add('pop'); confetti(); }
     if (fresh) setTimeout(function () { document.getElementById('ab36-done-title').focus({ preventScroll: true }); }, 50);
@@ -1239,32 +1288,32 @@ html, body { background: #0a0707; color-scheme: dark; }
   /* ── звезда для сторис (1080×1920) ── */
   document.getElementById('ab36-save').addEventListener('click', function () {
     var g = store.get('ab36-guest') || { name: document.getElementById('ab36-t-name').textContent, code: document.getElementById('ab36-t-code').textContent };
-    var cs0 = getComputedStyle(root), F0 = cs0.getPropertyValue('--f-d').trim(), B0 = cs0.getPropertyValue('--f-b').trim(), DW0 = cs0.getPropertyValue('--dw').trim() || '600';
-    var ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load(DW0 + ' 100px ' + F0), document.fonts.load('700 60px ' + B0), document.fonts.load('600 30px ' + B0)]).catch(function () {}) : Promise.resolve();
+    var ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('100px "Great Vibes"'), document.fonts.load('italic 400 100px "Playfair Display"'), document.fonts.load('700 40px Montserrat'), document.fonts.load('500 40px Montserrat')]).catch(function () {}) : Promise.resolve();
     ready.then(function () {
       var W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
-      var cs = getComputedStyle(root), F = cs.getPropertyValue('--f-d').trim() || 'sans-serif', B = cs.getPropertyValue('--f-b').trim() || 'sans-serif', DW = (cs.getPropertyValue('--dw').trim() || '600');
-      var x = c.getContext('2d');
+      var x = c.getContext('2d'), B = 'Montserrat, sans-serif';
       function sp(px) { if ('letterSpacing' in x) x.letterSpacing = px + 'px'; }
-      x.fillStyle = '#0a0707'; x.fillRect(0, 0, W, H);
-      var g1 = x.createRadialGradient(W / 2, 900, 0, W / 2, 900, 900); g1.addColorStop(0, 'rgba(255,200,140,0.16)'); g1.addColorStop(1, 'rgba(255,200,140,0)'); x.fillStyle = g1; x.fillRect(0, 0, W, H);
-      var g2 = x.createRadialGradient(W / 2, 1750, 0, W / 2, 1750, 700); g2.addColorStop(0, 'rgba(3,126,243,0.35)'); g2.addColorStop(1, 'rgba(3,126,243,0)'); x.fillStyle = g2; x.fillRect(0, 0, W, H);
+      var bg = x.createRadialGradient(W / 2, 700, 0, W / 2, 700, 1300); bg.addColorStop(0, '#12287a'); bg.addColorStop(0.5, '#081646'); bg.addColorStop(1, '#040b26');
+      x.fillStyle = bg; x.fillRect(0, 0, W, H);
+      for (var i = 0; i < 260; i++) { x.globalAlpha = 0.3 + Math.random() * 0.7; x.fillStyle = '#e8eeff'; x.beginPath(); x.arc(Math.random() * W, Math.random() * H, Math.random() * 1.8 + 0.3, 0, 6.283); x.fill(); }
+      x.globalAlpha = 1;
+      x.strokeStyle = '#d8b56a'; x.lineWidth = 3; x.strokeRect(40, 40, W - 80, H - 80); x.lineWidth = 1.5; x.strokeStyle = 'rgba(216,181,106,.5)'; x.strokeRect(58, 58, W - 116, H - 116);
       x.textAlign = 'center';
-      x.fillStyle = '#ffffff'; x.font = '800 70px ' + B; sp(1); x.fillText('AIESEC', W / 2, 220);
-      x.fillStyle = 'rgba(246,241,234,0.7)'; x.font = '600 28px ' + B; sp(6); x.fillText('IN ALMATY · 36 ЛЕТ', W / 2, 275);
-      x.fillStyle = '#f6f1ea'; x.font = DW + ' 120px ' + F; sp(8); x.fillText('BIRTHDAY', W / 2, 410);
-      var S = 940, sx = (W - S) / 2, sy = 480, photo = starImg && starImg.complete && starImg.naturalWidth > 0;
+      x.font = 'italic 400 330px "Playfair Display", Georgia, serif'; sp(0); x.lineWidth = 2.5; x.strokeStyle = '#d8b56a'; x.strokeText('36', W / 2 + 230, 430);
+      x.fillStyle = '#ffffff'; x.font = '500 84px ' + B; sp(4); x.fillText('AIESEC', W / 2 - 90, 250);
+      x.font = '190px "Great Vibes", cursive'; sp(0); x.fillText('Birthday', W / 2 - 30, 410);
+      var S = 860, sx = (W - S) / 2, sy = 520, photo = starImg && starImg.complete && starImg.naturalWidth > 0;
       if (photo) { x.save(); x.shadowColor = 'rgba(0,0,0,0.7)'; x.shadowBlur = 60; x.shadowOffsetY = 30; x.drawImage(starImg, sx, sy, S, S); x.restore(); }
-      else { x.beginPath(); for (var i = 0; i < 10; i++) { var r = i % 2 ? S * 0.21 : S * 0.49, a = -Math.PI / 2 + i * Math.PI / 5; x.lineTo(W / 2 + r * Math.cos(a), sy + S * 0.52 + r * Math.sin(a)); } x.closePath(); x.fillStyle = '#c47a6c'; x.fill(); x.lineWidth = 14; x.strokeStyle = '#d4ac5a'; x.stroke(); }
-      var nm = (g.name || 'Гость').toUpperCase(), fs = 92; x.font = DW + ' ' + fs + 'px ' + F; sp(2);
-      while (x.measureText(nm).width > S * 0.6 && fs > 30) { fs -= 2; x.font = DW + ' ' + fs + 'px ' + F; }
+      else { x.beginPath(); for (var j = 0; j < 10; j++) { var r = j % 2 ? S * 0.21 : S * 0.49, a = -Math.PI / 2 + j * Math.PI / 5; x.lineTo(W / 2 + r * Math.cos(a), sy + S * 0.52 + r * Math.sin(a)); } x.closePath(); x.fillStyle = '#c47a6c'; x.fill(); x.lineWidth = 14; x.strokeStyle = '#d4ac5a'; x.stroke(); }
+      var nm = (g.name || 'Гость').toUpperCase(), fs = 70; x.font = '700 ' + fs + 'px ' + B; sp(2);
+      while (x.measureText(nm).width > S * 0.6 && fs > 26) { fs -= 2; x.font = '700 ' + fs + 'px ' + B; }
       var ny = sy + S * 0.446 + fs * 0.36;
       x.fillStyle = '#5c3c0c'; x.fillText(nm, W / 2, ny + 3); x.fillStyle = '#f2d48e'; x.fillText(nm, W / 2, ny);
-      x.font = '700 76px ' + F; sp(0); var my = sy + S * 0.638 + 27;
+      x.font = 'italic 500 70px "Playfair Display", Georgia, serif'; sp(0); var my = sy + S * 0.638 + 24;
       x.fillStyle = 'rgba(255,236,180,0.7)'; x.fillText('36', W / 2, my + 2); x.fillStyle = 'rgba(96,62,12,0.88)'; x.fillText('36', W / 2, my);
-      x.fillStyle = '#ffffff'; x.font = '700 44px ' + B; sp(0); x.fillText('Я в списке гостей', W / 2, 1600);
-      x.fillStyle = 'rgba(246,241,234,0.7)'; x.font = '600 32px ' + B; x.fillText(CONFIG.date + ', ' + CONFIG.time + ' · ' + CONFIG.city, W / 2, 1660);
-      x.fillStyle = 'rgba(246,241,234,0.45)'; x.font = '600 26px ' + B; x.fillText('Билет ' + (g.code || ''), W / 2, 1720);
+      x.fillStyle = '#f6e3a8'; x.font = '110px "Great Vibes", cursive'; x.fillText('я в списке гостей', W / 2, 1560);
+      x.fillStyle = '#ffffff'; x.font = '600 36px ' + B; sp(6); x.fillText((CONFIG.date + ' · ' + CONFIG.time + ' · ' + CONFIG.city).toUpperCase(), W / 2, 1660);
+      x.fillStyle = 'rgba(246,242,234,0.55)'; x.font = '600 26px ' + B; sp(4); x.fillText('БИЛЕТ ' + (g.code || ''), W / 2, 1730);
       try {
         c.toBlob(function (blob) {
           if (!blob) return;
@@ -1283,7 +1332,7 @@ html, body { background: #0a0707; color-scheme: dark; }
     var nameEl = f && f.querySelector('[name="' + FIELDS[0].tilda + '"]'), roleEl = f && f.querySelector('[name="Role"]');
     var g = { name: nameEl ? nameEl.value : 'Гость', role: roleEl ? roleEl.value : '', code: makeCode(), no: String(100 + Math.floor(Math.random() * 900)) };
     store.set('ab36-guest', g); setStarName(g.name); root.classList.remove('mode-popup'); showTicket(g, true);
-    setTimeout(function () { scrollToEl(regSec, 20); }, 600);
+    setTimeout(function () { scrollToEl(regSec, 10); }, 600);
   }, true);
 })();
 </script>
