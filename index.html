@@ -167,13 +167,6 @@ html, body { background: #060f33; color-scheme: dark; }
 .ab36.js .rv { opacity: 0; transform: translateY(24px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }
 .ab36.js .rv.in { opacity: 1; transform: none; }
 
-/* ═════ МОЗАИКА: пиксельный казахский орнамент ═════ */
-.ab36 .mosaic { position: relative; height: clamp(150px, 18vw, 230px); background: var(--night); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; touch-action: pan-y; }
-.ab36 .mosaic canvas { width: 100%; height: 100%; }
-.ab36 .mosaic-tag { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 14px 26px; background: var(--night); box-shadow: 0 0 0 1px var(--gold), 0 0 0 6px var(--night), 0 0 0 7px var(--line); text-align: center; white-space: nowrap; pointer-events: none; }
-.ab36 .mosaic-tag b { display: block; font-family: var(--f-n); font-style: italic; font-weight: 500; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.1; color: var(--gold-hi); }
-.ab36 .mosaic-tag span { display: block; margin-top: 4px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ink-2); }
-
 /* ═════ 36 ЛЕТ: гирлянда полароидов ═════ */
 .ab36 .memories { position: relative; padding: clamp(96px, 11vw, 150px) 0 clamp(80px, 9vw, 120px); overflow: hidden; background: radial-gradient(60% 50% at 80% 10%, rgba(142, 199, 255, 0.25), transparent 70%), linear-gradient(180deg, #2a38e0, var(--royal) 50%, #1b25b8); }
 .ab36 .doodles { position: absolute; inset: 0; pointer-events: none; color: rgba(255, 255, 255, 0.85); }
@@ -203,24 +196,6 @@ html, body { background: #060f33; color-scheme: dark; }
 .ab36 .pol-cap { padding: 10px 4px 14px; font-family: var(--f-h); font-weight: 700; font-size: 25px; line-height: 1.05; text-align: center; color: #18206a; }
 .ab36 .mem-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
 .ab36 .mem-foot p { font-family: var(--f-h); font-size: 22px; color: #fff; }
-
-/* ═════ ГОСТИ: арки Art Deco ═════ */
-.ab36 .guests { background: linear-gradient(180deg, var(--night), var(--navy) 60%, var(--night)); }
-.ab36 .guests-head { text-align: center; max-width: 760px; margin: 0 auto clamp(40px, 5vw, 64px); }
-.ab36 .guests-head .lead { margin: 16px auto 0; }
-.ab36 .arches { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 32px); }
-.ab36 .arch { --c: var(--blue); position: relative; aspect-ratio: 1 / 1.42; padding: 1.5px; border-radius: 50% 50% 10px 10px / 35% 35% 10px 10px; background: linear-gradient(180deg, var(--gold-hi), var(--gold-lo) 60%, var(--gold)); transition: transform .6s var(--ease), filter .4s; }
-.ab36 .arch-in { position: relative; height: 100%; overflow: hidden; border-radius: inherit; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; padding: 30px 26px 34px; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 20%), color-mix(in srgb, var(--c) 55%, transparent), transparent 70%), linear-gradient(180deg, #0a1a52, #050c2c); }
-.ab36 .arch-in::before { content: ""; position: absolute; inset: 9px; border: 1px solid var(--line); border-radius: 50% 50% 6px 6px / 35% 35% 6px 6px; pointer-events: none; }
-.ab36 .arch-in .pattern { opacity: 0.08; transition: opacity .5s; }
-.ab36 .arch:hover { transform: translateY(-8px); }
-.ab36 .arch:hover .arch-in .pattern { opacity: 0.16; }
-.ab36 .arch-orn { position: absolute; top: 20%; left: 50%; width: 46%; transform: translateX(-50%); color: var(--gold); transition: transform 1s var(--ease); }
-.ab36 .arch:hover .arch-orn { transform: translateX(-50%) rotate(45deg) scale(1.05); }
-.ab36 .arch-orn svg { width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.6; }
-.ab36 .arch .s { font-family: var(--f-s); font-size: 34px; line-height: 1; color: var(--gold-hi); }
-.ab36 .arch h3 { margin-top: 6px; font-weight: 700; font-size: clamp(24px, 2.4vw, 34px); letter-spacing: 0.08em; text-transform: uppercase; }
-.ab36 .arch p { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--ink-2); max-width: 22em; }
 
 /* ═════ ПРОГРАММА: золотая линия ═════ */
 .ab36 .program { background: radial-gradient(50% 40% at 50% 0%, rgba(95, 75, 139, 0.45), transparent 70%), var(--night); }
@@ -266,24 +241,6 @@ html, body { background: #060f33; color-scheme: dark; }
 .ab36 .facts .n { display: block; margin-top: 6px; padding: 0 6px; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
 .ab36 .inv-foot { margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .ab36 .inv-foot p { font-size: 13px; color: var(--ink-3); }
-
-/* ═════ FAQ ═════ */
-.ab36 .faq { background: var(--night); }
-.ab36 .faq-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px clamp(40px, 6vw, 96px); align-items: start; }
-.ab36 .faq-grid .note { margin-top: 20px; transform: rotate(-3deg); display: inline-block; }
-.ab36 .faq-list { border-top: 1px solid var(--line); }
-.ab36 .faq-item { border-bottom: 1px solid var(--line); }
-.ab36 .faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 72px; padding: 20px 0; text-align: left; font-size: 17px; font-weight: 600; transition: color .2s; }
-.ab36 .faq-q:hover { color: var(--gold-hi); }
-.ab36 .faq-x { position: relative; flex-shrink: 0; width: 26px; height: 26px; border: 1px solid var(--gold); transform: rotate(45deg); transition: transform .45s var(--ease), background .3s; }
-.ab36 .faq-x::before, .ab36 .faq-x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; background: var(--gold-hi); transform: translate(-50%, -50%) rotate(-45deg); transition: transform .4s var(--ease); }
-.ab36 .faq-x::after { transform: translate(-50%, -50%) rotate(45deg); }
-.ab36 .faq-item.open .faq-x { background: var(--gold); transform: rotate(135deg); }
-.ab36 .faq-item.open .faq-x::before, .ab36 .faq-item.open .faq-x::after { background: var(--night); }
-.ab36 .faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
-.ab36 .faq-item.open .faq-a { grid-template-rows: 1fr; }
-.ab36 .faq-a > div { overflow: hidden; }
-.ab36 .faq-a p { padding: 0 40px 24px 0; font-size: 15.5px; color: var(--ink-2); }
 
 /* ═════ РЕГИСТРАЦИЯ (форма — попап Tilda) ═════ */
 .ab36 .register { background: radial-gradient(45% 50% at 75% 40%, rgba(255, 220, 160, 0.1), transparent 70%), radial-gradient(45% 50% at 20% 60%, rgba(37, 49, 212, 0.3), transparent 70%), var(--navy); }
@@ -379,14 +336,13 @@ html, body { background: #060f33; color-scheme: dark; }
 /* адаптив */
 @media (max-width: 1024px) {
   .ab36 .nav-links { display: none; }
-  .ab36 .faq-grid, .ab36 .reg-grid, .ab36 .contacts-grid { grid-template-columns: 1fr; }
+  .ab36 .reg-grid, .ab36 .contacts-grid { grid-template-columns: 1fr; }
   .ab36 .fame-wrap { order: -1; }
   .ab36 .fame, .ab36 .rope { width: min(82%, 420px); }
   .ab36 .facts { grid-template-columns: repeat(2, 1fr); }
   .ab36 .facts > div:nth-child(3) { border-left: 0; }
 }
 @media (max-width: 800px) {
-  .ab36 .arches { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; gap: 26px; }
   .ab36 .mem-head { grid-template-columns: 1fr; }
   .ab36 .tline::before, .ab36 .tl-fill { left: 8px; }
   .ab36 .tl { grid-template-columns: 1fr; gap: 4px; padding: 18px 0 18px 40px; }
@@ -418,7 +374,6 @@ html, body { background: #060f33; color-scheme: dark; }
   .ab36 .choice-grid { grid-template-columns: 1fr; }
   .ab36 .m-cta { display: block; }
   .ab36 .foot { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
-  .ab36 .mosaic-tag { padding: 10px 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ab36 .sky, .ab36 .cone { display: none; }
@@ -445,10 +400,9 @@ html, body { background: #060f33; color-scheme: dark; }
     <a href="#ab36-top" class="logo" data-scroll aria-label="AIESEC Birthday, в начало"><span class="wm" data-logo>AIESEC</span><i>36</i></a>
     <ul class="nav-links">
       <li><a href="#ab36-about" data-scroll>36 лет</a></li>
-      <li><a href="#ab36-guests" data-scroll>Гости</a></li>
       <li><a href="#ab36-program" data-scroll>Программа</a></li>
       <li><a href="#ab36-info" data-scroll>Приглашение</a></li>
-      <li><a href="#ab36-faq" data-scroll>Вопросы</a></li>
+      <li><a href="#ab36-reg" data-scroll>Регистрация</a></li>
     </ul>
     <a href="#popup:reg" class="btn js-reg">Регистрация</a>
   </nav>
@@ -507,12 +461,6 @@ html, body { background: #060f33; color-scheme: dark; }
     </div>
   </header>
 
-  <!-- МОЗАИКА -->
-  <div class="mosaic" id="ab36-mosaic" aria-hidden="true">
-    <canvas id="ab36-mosaic-c"></canvas>
-    <div class="mosaic-tag"><b>1990 — 2026</b><span>AIESEC in Almaty</span></div>
-  </div>
-
   <!-- 36 ЛЕТ: гирлянда -->
   <section class="memories" id="ab36-about" aria-labelledby="ab36-mem-h">
     <div class="doodles" aria-hidden="true">
@@ -539,23 +487,6 @@ html, body { background: #060f33; color-scheme: dark; }
     <div class="wrap mem-foot">
       <p class="rv">А следующая глава — с тобой ✦</p>
       <a href="#popup:reg" class="btn js-reg rv">Я приду <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </section>
-
-  <!-- ГОСТИ -->
-  <section class="sec guests" id="ab36-guests" aria-labelledby="ab36-guests-h">
-    <div class="pattern"></div>
-    <div class="wrap">
-      <div class="guests-head">
-        <p class="kick rv">Гости вечера</p>
-        <h2 class="h2 rv" id="ab36-guests-h">Кого мы <span class="s">ждём</span></h2>
-        <p class="lead rv">Один зал для всех, кто был, есть и будет частью AIESEC.</p>
-      </div>
-      <div class="arches">
-        <article class="arch rv" style="--c:#037ef3"><div class="arch-in"><div class="pattern"></div><div class="arch-orn"><svg viewBox="0 0 100 100"><use href="#ab36-orn"/></svg></div><span class="s">в главных ролях</span><h3>Мемберы</h3><p>Все, кто сейчас в AIESEC: от новичков, только что прошедших рекрутмент, до EB.</p></div></article>
-        <article class="arch rv" style="--c:#7a62c4; --d:.1s"><div class="arch-in"><div class="pattern"></div><div class="arch-orn"><svg viewBox="0 0 100 100"><use href="#ab36-orn"/></svg></div><span class="s">особые гости</span><h3>Алюмни</h3><p>Те, кто строил AIESEC до нас. Встретьте своих и посмотрите, каким стал комитет.</p></div></article>
-        <article class="arch rv" style="--c:#c9a45a; --d:.2s"><div class="arch-in"><div class="pattern"></div><div class="arch-orn"><svg viewBox="0 0 100 100"><use href="#ab36-orn"/></svg></div><span class="s">при участии</span><h3>Партнёры</h3><p>Компании, университеты и друзья, которые были рядом все эти годы.</p></div></article>
-      </div>
     </div>
   </section>
 
@@ -602,24 +533,9 @@ html, body { background: #060f33; color-scheme: dark; }
           <div class="inv-rule"><i></i></div>
           <div class="inv-foot">
             <a class="btn btn--line" id="ab36-cal" href="#" target="_blank" rel="noopener">В Google Календарь</a>
-            <p>Регистрация до <b data-ab="deadline">—</b> · вход по списку гостей</p>
+            <p><span data-ab="price">—</span> Каждому гостю, в том числе +1, нужна своя регистрация до <b data-ab="deadline">—</b>.</p>
           </div>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ВОПРОСЫ -->
-  <section class="sec faq" id="ab36-faq" aria-labelledby="ab36-faq-h">
-    <div class="pattern"></div>
-    <div class="wrap faq-grid">
-      <div><p class="kick rv">Вопросы</p><h2 class="h2 rv" id="ab36-faq-h">Частые <span class="s">вопросы</span></h2><p class="note rv">не нашли ответ? пишите нам ↓</p></div>
-      <div class="faq-list">
-        <div class="faq-item rv"><button class="faq-q" type="button" aria-expanded="false"><span>Кто может прийти?</span><span class="faq-x" aria-hidden="true"></span></button><div class="faq-a"><div><p>Действующие мемберы AIESEC, алюмни любых лет, партнёры и друзья организации.</p></div></div></div>
-        <div class="faq-item rv"><button class="faq-q" type="button" aria-expanded="false"><span>Участие платное?</span><span class="faq-x" aria-hidden="true"></span></button><div class="faq-a"><div><p data-ab="price">—</p></div></div></div>
-        <div class="faq-item rv"><button class="faq-q" type="button" aria-expanded="false"><span>Можно прийти с +1?</span><span class="faq-x" aria-hidden="true"></span></button><div class="faq-a"><div><p>Да, но каждому гостю нужна своя регистрация — так мы внесём всех в список и рассчитаем места.</p></div></div></div>
-        <div class="faq-item rv"><button class="faq-q" type="button" aria-expanded="false"><span>Как понять, что регистрация прошла?</span><span class="faq-x" aria-hidden="true"></span></button><div class="faq-a"><div><p>Сразу после отправки появится гостевой билет с номером, а бархатный канат у звезды откроется. Ближе к дате пришлём детали.</p></div></div></div>
-        <div class="faq-item rv"><button class="faq-q" type="button" aria-expanded="false"><span>Я алюмни и хочу выступить или помочь</span><span class="faq-x" aria-hidden="true"></span></button><div class="faq-a"><div><p>Будем рады! Напишите организаторам — контакты внизу страницы.</p></div></div></div>
       </div>
     </div>
   </section>
@@ -717,7 +633,7 @@ html, body { background: #060f33; color-scheme: dark; }
     placeNote:  'Точный адрес пришлём всем, кто в списке гостей.',
     dress:      'Black & Gold',
     dressNote:  'Вечерний: тёмно-синий, чёрный или золото.',
-    price:      'Вход бесплатный, но только по списку гостей — количество мест ограничено.',
+    price:      'Вход бесплатный, по списку гостей.',
     popup:      '#popup:reg',   // хук попап-формы Tilda
     nameField:  'Name',         // переменная поля с именем в форме Tilda
     ticketField: 'Ticket',      // необязательное скрытое поле Tilda для номера билета
@@ -866,53 +782,6 @@ html, body { background: #060f33; color-scheme: dark; }
   }
   if (!reduce) { sizeSky(); window.addEventListener('resize', sizeSky); onVisible(hero, function (v) { heroVis = v; }); requestAnimationFrame(skyFrame); }
 
-  /* ── МОЗАИКА: пиксельный орнамент собирается и отталкивается от курсора ── */
-  (function () {
-    var box = document.getElementById('ab36-mosaic'), cv = document.getElementById('ab36-mosaic-c'), cx = cv.getContext ? cv.getContext('2d') : null;
-    if (!cx) return;
-    var COLORS = [null, '#0c1f5c', '#2531d4', '#037ef3', '#bfe0ff', '#d8b56a'];
-    function tile(x, y) {
-      var ax = Math.abs(x), ay = Math.abs(y), d = ax + ay, m = Math.max(ax, ay), n = Math.min(ax, ay);
-      if (d <= 2) return 4; if (d === 4) return 3; if ((x === 0 || y === 0) && d >= 5 && d <= 6) return 5;
-      if (d === 7) return 2; if (d === 10) return 3; if (d < 10) return 1;
-      if (m === 10 && n <= 2) return 2; if (ax === ay && d >= 14 && d <= 16) return 5; if (d === 17) return 1;
-      return 0;
-    }
-    var px = [], cell = 10, W = 0, H = 0, dpr = 1, vis = false, prog = 0, mouse = { x: -999, y: -999 };
-    function build() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2); W = box.offsetWidth; H = box.offsetHeight;
-      cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cell = W < 700 ? 7 : 9; px = [];
-      var cols = Math.ceil(W / cell) + 1, rows = Math.ceil(H / cell) + 1, offC = Math.floor((cols % 21) / 2), offR = Math.floor((rows % 21) / 2);
-      for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
-        var tx = ((c - offC) % 21 + 21) % 21 - 10, ty = ((r - offR) % 21 + 21) % 21 - 10, v = tile(tx, ty);
-        if (!v) continue;
-        if (v === 1 && Math.random() < 0.12) v = 2;
-        px.push({ hx: c * cell, hy: r * cell, c: COLORS[v], sx: (Math.random() - 0.5) * W * 0.6, sy: (Math.random() - 0.5) * 240, ox: 0, oy: 0, dl: Math.random() * 0.35 });
-      }
-    }
-    box.addEventListener('pointermove', function (e) { var r = box.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
-    box.addEventListener('pointerleave', function () { mouse.x = mouse.y = -999; });
-    function frame() {
-      requestAnimationFrame(frame);
-      if (!vis) return;
-      var r = box.getBoundingClientRect(), tgt = reduce ? 1 : clamp((window.innerHeight - r.top) / (window.innerHeight * 0.75), 0, 1);
-      prog += (tgt - prog) * 0.08;
-      cx.clearRect(0, 0, W, H);
-      for (var i = 0; i < px.length; i++) {
-        var q = px[i], k = clamp((prog - q.dl) / (1 - q.dl), 0, 1), e = 1 - Math.pow(1 - k, 3);
-        var x = q.hx + q.sx * (1 - e), y = q.hy + q.sy * (1 - e);
-        var dx = x - mouse.x, dy = y - mouse.y, d2 = dx * dx + dy * dy, tx = 0, ty = 0;
-        if (d2 < 8100) { var d = Math.sqrt(d2) || 1, f = (1 - d / 90) * 26; tx = dx / d * f; ty = dy / d * f; }
-        q.ox += (tx - q.ox) * 0.18; q.oy += (ty - q.oy) * 0.18;
-        cx.globalAlpha = 0.25 + 0.75 * e; cx.fillStyle = q.c; cx.fillRect(x + q.ox, y + q.oy, cell - 1, cell - 1);
-      }
-      cx.globalAlpha = 1;
-    }
-    build(); window.addEventListener('resize', build);
-    onVisible(box, function (v) { vis = v; }); requestAnimationFrame(frame);
-  })();
-
   /* ── ГИРЛЯНДА полароидов ── */
   var ICONS = {
     spark: '<path d="M50 8l9 30 30 9-30 9-9 30-9-30-30-9 30-9z"/><path d="M80 14l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>',
@@ -955,12 +824,6 @@ html, body { background: #060f33; color-scheme: dark; }
     window.addEventListener('pointerup', function () { down = false; garland.classList.remove('drag'); });
   })();
 
-  /* ── арки: свет за курсором ── */
-  if (fine) $$('.arch').forEach(function (a) {
-    var inn = $('.arch-in', a);
-    a.addEventListener('pointermove', function (e) { var r = a.getBoundingClientRect(); inn.style.setProperty('--mx', (e.clientX - r.left) + 'px'); inn.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
-  });
-
   /* ── приглашение: наклон и блик ── */
   var tilt = document.getElementById('ab36-tilt'), inv = document.getElementById('ab36-invite'), shine = $('.shine', inv);
   if (fine && !reduce) {
@@ -999,15 +862,6 @@ html, body { background: #060f33; color-scheme: dark; }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     $$('.rv').forEach(function (el) { io.observe(el); });
   } else $$('.rv').forEach(function (el) { el.classList.add('in'); });
-
-  /* ── FAQ ── */
-  $$('.faq-q').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var item = b.closest('.faq-item'), open = !item.classList.contains('open');
-      $$('.faq-item.open').forEach(function (i) { i.classList.remove('open'); $('.faq-q', i).setAttribute('aria-expanded', 'false'); });
-      if (open) { item.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
-    });
-  });
 
   /* ── звезда с именем ── */
   var fame = document.getElementById('ab36-fame'), fameName = document.getElementById('ab36-fame-name');
