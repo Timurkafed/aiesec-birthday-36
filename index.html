@@ -50,7 +50,6 @@ html, body { background: #060f33; color-scheme: dark; }
   --error: #ff8f86;
   --gold-g: linear-gradient(180deg, #faeab8 0%, #dcbb70 42%, #a8843f 72%, #efd594 100%);
 
-  --img-star: none;
   --gut: clamp(20px, 5vw, 72px);
   --max: 1280px;
   --navh: 66px;
@@ -83,6 +82,7 @@ html, body { background: #060f33; color-scheme: dark; }
 .ab36 .kick::before { content: ""; width: 10px; height: 10px; border: 1.5px solid currentColor; transform: rotate(45deg); box-shadow: inset 0 0 0 2px var(--night), inset 0 0 0 4px currentColor; }
 .ab36 .h2 { font-family: var(--f-b); font-weight: 700; text-transform: uppercase; font-size: clamp(40px, 6vw, 88px); line-height: 0.98; letter-spacing: 0.01em; text-wrap: balance; }
 .ab36 .h2 .s { display: inline-block; font-family: var(--f-s); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 1.32em; line-height: 0.6; color: var(--gold-hi); margin-left: 0.04em; vertical-align: -0.08em; }
+.ab36 p { text-wrap: pretty; }
 .ab36 .lead { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.75; color: var(--ink-2); max-width: 34em; }
 .ab36 .note { font-family: var(--f-h); font-size: 24px; line-height: 1.1; color: var(--gold-hi); }
 
@@ -98,6 +98,7 @@ html, body { background: #060f33; color-scheme: dark; }
 }
 .ab36 .btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.85), transparent); transform: skewX(-20deg); z-index: -1; transition: left .9s var(--ease); }
 .ab36 .btn:hover { filter: brightness(1.06); }
+.ab36 .btn:active { transform: scale(0.97); }
 .ab36 .btn:hover::after { left: 130%; }
 .ab36 .btn svg { width: 18px; height: 18px; transition: transform .35s var(--ease); }
 .ab36 .btn:hover svg { transform: translateX(4px); }
@@ -164,8 +165,6 @@ html, body { background: #060f33; color-scheme: dark; }
 .ab36.js .hero [data-in] { opacity: 0; transform: translateY(16px); }
 .ab36.play .hero [data-in] { animation: ab36-up 1.1s var(--ease) both; animation-delay: var(--d, 0s); }
 @keyframes ab36-up { to { opacity: 1; transform: none; } }
-.ab36.js .rv { opacity: 0; transform: translateY(24px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }
-.ab36.js .rv.in { opacity: 1; transform: none; }
 
 /* ═════ 36 ЛЕТ: гирлянда полароидов ═════ */
 .ab36 .memories { position: relative; padding: clamp(96px, 11vw, 150px) 0 clamp(80px, 9vw, 120px); overflow: hidden; background: radial-gradient(60% 50% at 80% 10%, rgba(142, 199, 255, 0.25), transparent 70%), linear-gradient(180deg, #2a38e0, var(--royal) 50%, #1b25b8); }
@@ -237,10 +236,12 @@ html, body { background: #060f33; color-scheme: dark; }
 .ab36 .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
 .ab36 .facts > div + div { border-left: 1px solid var(--line); }
 .ab36 .facts dt { font-size: 10.5px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
-.ab36 .facts .v { display: block; margin-top: 8px; font-family: var(--f-n); font-style: italic; font-weight: 500; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.1; }
+.ab36 .facts .v { display: block; margin-top: 10px; font-family: var(--f-n); font-style: italic; font-weight: 500; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.1; }
 .ab36 .facts .n { display: block; margin-top: 6px; padding: 0 6px; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
-.ab36 .inv-foot { margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.ab36 .inv-foot p { font-size: 13px; color: var(--ink-3); }
+.ab36 .inv-price { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.ab36 .ip-k { font-size: 10.5px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
+.ab36 .ip-v { font-family: var(--f-n); font-style: italic; font-weight: 500; font-size: clamp(40px, 5vw, 60px); line-height: 1.05; color: var(--gold-hi); font-variant-numeric: lining-nums; }
+.ab36 .ip-n { font-family: var(--f-s); font-size: clamp(28px, 3vw, 36px); line-height: 1; color: var(--ink); }
 
 /* ═════ РЕГИСТРАЦИЯ (форма — попап Tilda) ═════ */
 .ab36 .register { background: radial-gradient(45% 50% at 75% 40%, rgba(255, 220, 160, 0.1), transparent 70%), radial-gradient(45% 50% at 20% 60%, rgba(37, 49, 212, 0.3), transparent 70%), var(--navy); }
@@ -261,16 +262,11 @@ html, body { background: #060f33; color-scheme: dark; }
 .ab36 .demo-note.flash { animation: ab36-flash .9s var(--ease); }
 @keyframes ab36-flash { 0% { background: rgba(216, 181, 106, 0.25); } 100% { background: transparent; } }
 
-/* звезда + бархатный канат (Голливуд) */
-.ab36 .fame-wrap { position: relative; text-align: center; }
-.ab36 .fame-wrap::before { content: ""; position: absolute; left: 50%; top: -14%; width: 76%; height: 110%; transform: translateX(-50%); background: conic-gradient(from 160deg at 50% 0%, transparent 0deg, rgba(255, 226, 170, 0.1) 12deg, rgba(255, 226, 170, 0.22) 20deg, rgba(255, 226, 170, 0.1) 28deg, transparent 40deg); -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent); pointer-events: none; }
-.ab36 .fame { position: relative; width: min(100%, 470px); aspect-ratio: 1; margin: 0 auto; background: var(--img-star) center / contain no-repeat; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.7)); }
-.ab36:not(.imgs-on) .fame::before { content: ""; position: absolute; inset: 2%; background: linear-gradient(135deg, #f3d48a, #b07e2a); clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
-.ab36:not(.imgs-on) .fame::after { content: ""; position: absolute; inset: 5.5%; background: #c47a6c; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
-.ab36 .fame-name { position: absolute; z-index: 2; left: 50%; top: 44.6%; transform: translate(-50%, -50%); width: max-content; text-align: center; font-family: var(--f-b); font-weight: 700; text-transform: uppercase; line-height: 1.05; letter-spacing: 0.04em; white-space: nowrap; font-size: var(--fs, 30px); color: #f2d48e; text-shadow: 0 1px 0 #7a5214, 0 2px 0 #5c3c0c, 0 3px 6px rgba(40, 15, 5, 0.55); transition: opacity .2s; }
-.ab36 .fame-name.ph { opacity: 0.55; }
-.ab36 .fame-med { position: absolute; z-index: 2; left: 50%; top: 63.8%; transform: translate(-50%, -50%); font-family: var(--f-n); font-style: italic; font-weight: 500; font-size: clamp(18px, 3vw, 30px); color: rgba(96, 62, 12, 0.85); text-shadow: 0 1px 0 rgba(255, 236, 180, 0.7); }
-.ab36 .rope { width: min(100%, 470px); margin: -6px auto 0; overflow: visible; }
+/* гостевой билет + бархатный канат (Голливуд) */
+.ab36 .pass-wrap { position: relative; text-align: center; }
+.ab36 .pass-wrap::before { content: ""; position: absolute; left: 50%; top: -18%; width: 90%; height: 120%; transform: translateX(-50%); background: conic-gradient(from 160deg at 50% 0%, transparent 0deg, rgba(255, 226, 170, 0.08) 12deg, rgba(255, 226, 170, 0.2) 20deg, rgba(255, 226, 170, 0.08) 28deg, transparent 40deg); -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent); pointer-events: none; }
+.ab36 .pass-tilt { perspective: 1200px; }
+.ab36 .rope { width: min(100%, 420px); margin: 18px auto 0; overflow: visible; }
 .ab36 .rope .half { transform-box: view-box; transition: transform 1.3s cubic-bezier(.3, 1.5, .45, 1); }
 .ab36 .rope .half--l { transform-origin: 62px 46px; }
 .ab36 .rope .half--r { transform-origin: 408px 46px; }
@@ -294,6 +290,22 @@ html, body { background: #060f33; color-scheme: dark; }
 .ab36 .ticket { --stub: 86px; position: relative; width: min(100%, 340px); margin: 0 auto; text-align: left; overflow: hidden; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.55));
   -webkit-mask: radial-gradient(circle 12px at 0 calc(100% - var(--stub)), #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 12px at 100% calc(100% - var(--stub)), #0000 97%, #000) right / 51% 100% no-repeat;
           mask: radial-gradient(circle 12px at 0 calc(100% - var(--stub)), #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 12px at 100% calc(100% - var(--stub)), #0000 97%, #000) right / 51% 100% no-repeat; }
+.ab36 .pass { --stub: 96px; width: min(100%, 420px); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s var(--ease); }
+.ab36 .pass .t-main { padding: 30px 30px 24px; overflow: hidden; }
+.ab36 .pass .shine { z-index: 1; }
+.ab36 .pass .corner { width: 46px; top: 8px; z-index: 1; }
+.ab36 .pass .corner--tl { left: 8px; } .ab36 .pass .corner--tr { right: 8px; }
+.ab36 .pass .t-top { position: relative; z-index: 2; margin: 0 26px; }
+.ab36 .pass .t-title { position: relative; margin-top: 18px; text-align: center; }
+.ab36 .pass .t-title b { font-size: 26px; letter-spacing: 0.08em; }
+.ab36 .pass .t-title b { display: block; margin-bottom: 4px; }
+.ab36 .pass .t-title i { font-size: 64px; line-height: 0.95; }
+.ab36 .pass .t-title em { position: absolute; right: 2%; top: 14px; font-family: var(--f-n); font-style: italic; font-weight: 400; font-size: 90px; line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--gold); opacity: 0.85; }
+.ab36 .pass .t-name { margin-top: 18px; padding-top: 14px; }
+.ab36 .pass .t-name .t-v { font-size: 26px; min-height: 1.1em; transition: opacity .2s; }
+.ab36 .pass .t-name .t-v.ph { opacity: 0.4; }
+.ab36 .pass .t-grid { gap: 14px; margin-top: 16px; }
+.ab36 .pass .t-v { font-size: 15px; }
 .ab36 .ticket.pop { animation: ab36-pop .9s var(--ease) both .1s; }
 @keyframes ab36-pop { from { opacity: 0; transform: translateY(26px) rotate(-3deg) scale(.96); } to { opacity: 1; transform: none; } }
 .ab36 .t-main { position: relative; padding: 22px 22px 18px; background: linear-gradient(160deg, #0f2270, #081646 60%, #2b1f55); }
@@ -327,6 +339,9 @@ html, body { background: #060f33; color-scheme: dark; }
 .ab36 .foot-mark { position: relative; display: inline-block; line-height: 0.8; user-select: none; }
 .ab36 .foot-mark b { display: block; font-weight: 600; font-size: clamp(70px, 17vw, 260px); letter-spacing: 0.04em; color: transparent; -webkit-text-stroke: 1px rgba(216, 181, 106, 0.4); }
 .ab36 .foot-mark i { position: absolute; right: -2%; bottom: -18%; font-family: var(--f-s); font-style: normal; font-size: clamp(50px, 9vw, 140px); color: var(--gold-hi); transform: rotate(-6deg); }
+.ab36 .foot-row .insta { color: var(--ink-2); transition: color .2s; }
+.ab36 .foot-row .insta b { color: var(--gold-hi); font-weight: 600; }
+.ab36 .foot-row .insta:hover { color: #fff; }
 .ab36 .foot-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: clamp(40px, 6vw, 70px); padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
 
 .ab36 .m-cta { position: fixed; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 905; display: none; transform: translateY(150%); transition: transform .45s var(--ease); }
@@ -337,8 +352,8 @@ html, body { background: #060f33; color-scheme: dark; }
 @media (max-width: 1024px) {
   .ab36 .nav-links { display: none; }
   .ab36 .reg-grid, .ab36 .contacts-grid { grid-template-columns: 1fr; }
-  .ab36 .fame-wrap { order: -1; }
-  .ab36 .fame, .ab36 .rope { width: min(82%, 420px); }
+  .ab36 .pass-wrap { order: -1; }
+  .ab36 .rope { width: min(86%, 380px); }
   .ab36 .facts { grid-template-columns: repeat(2, 1fr); }
   .ab36 .facts > div:nth-child(3) { border-left: 0; }
 }
@@ -449,7 +464,7 @@ html, body { background: #060f33; color-scheme: dark; }
       </h1>
       <p class="hero-meta" data-in style="--d:.9s"><span data-ab="date">—</span><i></i><span data-ab="time">—</span><i></i><span data-ab="city">—</span></p>
       <div class="hero-actions" data-in style="--d:1.05s">
-        <a href="#popup:reg" class="btn js-reg" id="ab36-hero-cta">Зарегистрироваться <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#popup:reg" class="btn js-reg" id="ab36-hero-cta">Зарегистрироваться</a>
         <a href="#ab36-info" class="btn btn--line" data-scroll>Приглашение</a>
       </div>
       <div class="board" data-in style="--d:1.2s" role="timer" aria-label="До начала вечера">
@@ -474,7 +489,6 @@ html, body { background: #060f33; color-scheme: dark; }
     <div class="wrap">
       <div class="mem-head">
         <div>
-          <p class="kick rv">36 лет AIESEC в Алматы</p>
           <h2 class="h2 rv" id="ab36-mem-h">36 лет <span class="s">историй</span></h2>
           <p class="lead rv">С 1990 года здесь растут лидеры: конференции, стажировки по всему миру, команды и друзья на всю жизнь. В этот вечер мы соберём все поколения в одном зале.</p>
         </div>
@@ -486,7 +500,7 @@ html, body { background: #060f33; color-scheme: dark; }
     </div>
     <div class="wrap mem-foot">
       <p class="rv">А следующая глава — с тобой ✦</p>
-      <a href="#popup:reg" class="btn js-reg rv">Я приду <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#popup:reg" class="btn js-reg rv">Я приду</a>
     </div>
   </section>
 
@@ -494,18 +508,17 @@ html, body { background: #060f33; color-scheme: dark; }
   <section class="sec program" id="ab36-program" aria-labelledby="ab36-prog-h">
     <div class="wrap">
       <div class="program-head">
-        <p class="kick rv">Программа</p>
         <h2 class="h2 rv" id="ab36-prog-h">Как пройдёт <span class="s">вечер</span></h2>
         <p class="lead rv">Тайминг ориентировочный, финальную программу пришлём ближе к дате.</p>
       </div>
       <ol class="tline" id="ab36-tline">
         <li class="tl-fill" aria-hidden="true" style="list-style:none"></li>
-        <li class="tl"><span class="tl-dot"></span><span class="tl-time">18:30</span><div class="tl-body"><h3>Сбор гостей</h3><p>Welcome-зона, фотозона и первые встречи старых друзей.</p></div></li>
-        <li class="tl"><span class="tl-dot"></span><span class="tl-time">19:00</span><div class="tl-body"><h3>Открытие</h3><p>Свет гаснет, прожекторы — приветствие команды AIESEC in Almaty.</p></div></li>
-        <li class="tl"><span class="tl-dot"></span><span class="tl-time">19:30</span><div class="tl-body"><h3>36 лет за 36 минут</h3><p>Алюмни разных поколений рассказывают, как всё было.</p></div></li>
-        <li class="tl"><span class="tl-dot"></span><span class="tl-time">20:15</span><div class="tl-body"><h3>Награждение</h3><p>Отмечаем мемберов, команды и партнёров, которые сделали этот год.</p></div></li>
-        <li class="tl"><span class="tl-dot"></span><span class="tl-time">21:00</span><div class="tl-body"><h3>Торт и свечи</h3><p>Загадываем желание на следующие 36 лет.</p></div></li>
-        <li class="tl"><span class="tl-dot"></span><span class="tl-time">21:30</span><div class="tl-body"><h3>Афтепати</h3><p>Музыка, танцы и нетворкинг до конца вечера.</p></div></li>
+        <li class="tl"><span class="tl-dot"></span><span class="tl-time">19:00</span><div class="tl-body"><h3>Сбор гостей</h3><p>Welcome-зона, фотозона и первые встречи старых друзей.</p></div></li>
+        <li class="tl"><span class="tl-dot"></span><span class="tl-time">19:30</span><div class="tl-body"><h3>Открытие</h3><p>Свет гаснет, прожекторы — приветствие команды AIESEC in Almaty.</p></div></li>
+        <li class="tl"><span class="tl-dot"></span><span class="tl-time">20:00</span><div class="tl-body"><h3>36 лет за 36 минут</h3><p>Алюмни разных поколений рассказывают, как всё было.</p></div></li>
+        <li class="tl"><span class="tl-dot"></span><span class="tl-time">20:45</span><div class="tl-body"><h3>Награждение</h3><p>Отмечаем мемберов, команды и партнёров, которые сделали этот год.</p></div></li>
+        <li class="tl"><span class="tl-dot"></span><span class="tl-time">21:30</span><div class="tl-body"><h3>Торт и свечи</h3><p>Загадываем желание на следующие 36 лет.</p></div></li>
+        <li class="tl"><span class="tl-dot"></span><span class="tl-time">22:00</span><div class="tl-body"><h3>Афтепати</h3><p>Музыка, танцы и нетворкинг до конца вечера.</p></div></li>
       </ol>
     </div>
   </section>
@@ -525,15 +538,16 @@ html, body { background: #060f33; color-scheme: dark; }
           <p class="inv-title">на AIESEC Birthday · 36</p>
           <div class="inv-rule"><i></i></div>
           <dl class="facts">
-            <div><dt>Дата</dt><dd><span class="v" data-ab="date">—</span><span class="n" data-ab="weekday">—</span></dd></div>
-            <div><dt>Время</dt><dd><span class="v" data-ab="time">—</span><span class="n">Начало в <span data-ab="startTime">—</span></span></dd></div>
-            <div><dt>Место</dt><dd><span class="v" data-ab="place">—</span><span class="n" data-ab="placeNote">—</span></dd></div>
-            <div><dt>Дресс-код</dt><dd><span class="v" data-ab="dress">—</span><span class="n" data-ab="dressNote">—</span></dd></div>
+            <div><dt>Дата</dt><dd class="v" data-ab="date">—</dd></div>
+            <div><dt>Время</dt><dd class="v" data-ab="time">—</dd></div>
+            <div><dt>Место</dt><dd class="v" data-ab="place">—</dd></div>
+            <div><dt>Дресс-код</dt><dd class="v" data-ab="dress">—</dd></div>
           </dl>
           <div class="inv-rule"><i></i></div>
-          <div class="inv-foot">
-            <a class="btn btn--line" id="ab36-cal" href="#" target="_blank" rel="noopener">В Google Календарь</a>
-            <p><span data-ab="price">—</span> Каждому гостю, в том числе +1, нужна своя регистрация до <b data-ab="deadline">—</b>.</p>
+          <div class="inv-price">
+            <span class="ip-k">Вход</span>
+            <span class="ip-v" data-ab="price">—</span>
+            <span class="ip-n" data-ab="plusOne">—</span>
           </div>
         </article>
       </div>
@@ -546,47 +560,50 @@ html, body { background: #060f33; color-scheme: dark; }
     <div class="wrap reg-grid">
       <div class="reg-card" id="ab36-reg-card">
         <div id="ab36-view-form" class="reg-body">
-          <p class="kick">Регистрация</p>
           <h2 class="reg-title" id="ab36-reg-title">Список <span class="s">гостей</span></h2>
-          <p class="reg-sub">Заполните короткую форму — это меньше минуты. После отправки ваше имя появится на звезде, а бархатный канат откроется.</p>
+          <p class="reg-sub">Заполните короткую форму — это меньше минуты. Ваше имя появится на гостевом билете, а бархатный канат откроется.</p>
           <ol class="reg-steps">
             <li><b><span>1</span></b>Нажмите «Зарегистрироваться»</li>
             <li><b><span>2</span></b>Заполните форму</li>
             <li><b><span>3</span></b>Получите гостевой билет</li>
           </ol>
-          <a href="#popup:reg" class="btn js-reg reg-cta" id="ab36-reg-cta">Зарегистрироваться <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <p class="form-foot">Регистрация до <b data-ab="deadline">—</b> · вход по списку гостей</p>
+          <a href="#popup:reg" class="btn js-reg reg-cta" id="ab36-reg-cta">Зарегистрироваться</a>
+          <p class="form-foot">Вход <b data-ab="price">—</b> · <span data-ab="plusOne">—</span></p>
           <p class="demo-note" id="ab36-demo-note" hidden>Предпросмотр: на сайте в Tilda эта кнопка откроет форму регистрации.</p>
         </div>
         <div class="done" id="ab36-view-done" hidden>
           <div class="confetti" id="ab36-confetti" aria-hidden="true"></div>
           <h2 class="done-title" tabindex="-1" id="ab36-done-title"><span class="s">Добро пожаловать</span>вы в списке гостей</h2>
-          <p class="done-sub">Сохраните билет — по номеру мы отметим вас на входе.</p>
-          <article class="ticket" id="ab36-ticket" aria-label="Гостевой билет">
-            <div class="t-main">
-              <div class="t-top"><span>Гостевой билет</span><span id="ab36-t-no">№ 000</span></div>
-              <p class="t-title"><b>AIESEC</b><i>Birthday</i></p>
-              <div class="t-name"><span class="t-k">Гость</span><span class="t-v" id="ab36-t-name">—</span></div>
-              <div class="t-grid">
-                <div><span class="t-k">Дата</span><span class="t-v" data-ab="date">—</span></div>
-                <div><span class="t-k">Время</span><span class="t-v" data-ab="time">—</span></div>
-                <div><span class="t-k">Город</span><span class="t-v" data-ab="city">—</span></div>
-                <div><span class="t-k">Место</span><span class="t-v" data-ab="place">—</span></div>
-              </div>
-            </div>
-            <div class="t-stub">
-              <svg id="ab36-t-bars" viewBox="0 0 112 38" preserveAspectRatio="none" aria-hidden="true"></svg>
-              <div class="t-code"><small>Номер билета</small><span id="ab36-t-code">AB36</span></div>
-            </div>
-          </article>
+          <p class="done-sub">Ваш гостевой билет готов. Сохраните его — по номеру мы отметим вас на входе.</p>
           <div class="done-actions">
-            <button type="button" class="btn" id="ab36-save">Сохранить звезду для сторис</button>
+            <button type="button" class="btn" id="ab36-save">Сохранить билет для сторис</button>
             <a href="#popup:reg" class="again js-reg js-again">Зарегистрировать ещё одного гостя</a>
           </div>
         </div>
       </div>
-      <div class="fame-wrap rv">
-        <div class="fame" id="ab36-fame" aria-hidden="true"><span class="fame-name ph" id="ab36-fame-name">Здесь будет ваше имя</span><span class="fame-med">36</span></div>
+      <div class="pass-wrap rv" id="ab36-pass-wrap">
+        <div class="pass-tilt" id="ab36-pass-tilt">
+          <article class="ticket pass" id="ab36-ticket" aria-label="Гостевой билет">
+            <div class="t-main">
+              <div class="shine"></div>
+              <span class="corner corner--tl"><svg viewBox="0 0 90 90"><use href="#ab36-deco"/></svg></span>
+              <span class="corner corner--tr"><svg viewBox="0 0 90 90"><use href="#ab36-deco"/></svg></span>
+              <div class="t-top"><span>Гостевой билет</span><span id="ab36-t-no">№ ···</span></div>
+              <p class="t-title"><b><span class="wm" data-logo>AIESEC</span></b><i>Birthday</i><em>36</em></p>
+              <div class="t-name"><span class="t-k">Гость</span><span class="t-v ph" id="ab36-t-name">Ваше имя</span></div>
+              <div class="t-grid">
+                <div><span class="t-k">Дата</span><span class="t-v" data-ab="date">—</span></div>
+                <div><span class="t-k">Время</span><span class="t-v" data-ab="time">—</span></div>
+                <div><span class="t-k">Место</span><span class="t-v" data-ab="place">—</span></div>
+                <div><span class="t-k">Дресс-код</span><span class="t-v" data-ab="dress">—</span></div>
+              </div>
+            </div>
+            <div class="t-stub">
+              <svg id="ab36-t-bars" viewBox="0 0 112 38" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div class="t-code"><small>Номер билета</small><span id="ab36-t-code">AB36-···-···</span></div>
+            </div>
+          </article>
+        </div>
         <svg class="rope" id="ab36-rope" viewBox="0 0 470 150" aria-hidden="true">
           <g class="half half--l"><path d="M62 46 Q150 120 235 74" fill="none" stroke="url(#ab36-velvet)" stroke-width="13" stroke-linecap="round"/><path d="M62 42 Q150 114 235 70" fill="none" stroke="rgba(255,150,160,.35)" stroke-width="3" stroke-linecap="round"/><circle cx="235" cy="74" r="7" fill="url(#ab36-ball)"/></g>
           <g class="half half--r"><path d="M408 46 Q320 120 235 74" fill="none" stroke="url(#ab36-velvet)" stroke-width="13" stroke-linecap="round"/><path d="M408 42 Q320 114 235 70" fill="none" stroke="rgba(255,150,160,.35)" stroke-width="3" stroke-linecap="round"/></g>
@@ -602,16 +619,16 @@ html, body { background: #060f33; color-scheme: dark; }
   <!-- КОНТАКТЫ -->
   <section class="contacts" id="ab36-contacts" aria-labelledby="ab36-contacts-h">
     <div class="wrap contacts-grid">
-      <div><p class="kick rv">Контакты</p><h2 class="h2 rv" id="ab36-contacts-h">Остались <span class="s">вопросы?</span></h2></div>
+      <div><h2 class="h2 rv" id="ab36-contacts-h">Остались <span class="s">вопросы?</span></h2></div>
       <ul class="clist">
-        <li><a class="rv" href="https://instagram.com/aieseckz" target="_blank" rel="noopener"><span><small>Instagram</small><b>@aieseckz</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
-        <li><a class="rv" href="https://t.me/USERNAME" target="_blank" rel="noopener"><span><small>Telegram организатора</small><b>@username</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
-        <li><a class="rv" href="https://wa.me/77000000000" target="_blank" rel="noopener"><span><small>WhatsApp</small><b>+7 700 000 00 00</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        <li><a class="rv" href="https://t.me/Timkafed" target="_blank" rel="noopener"><span><small>Telegram</small><b>@Timkafed</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        <li><a class="rv" href="https://t.me/zeretb" target="_blank" rel="noopener"><span><small>Telegram</small><b>@zeretb</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        <li><a class="rv" href="https://wa.me/77054828938" target="_blank" rel="noopener"><span><small>WhatsApp</small><b>+7 705 482 89 38</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
       </ul>
     </div>
     <footer class="foot">
       <span class="foot-mark" aria-hidden="true"><b data-logo>AIESEC</b><i>Birthday</i></span>
-      <div class="foot-row"><span>AIESEC in Almaty · 36 лет</span><span>© 2026 AIESEC in Kazakhstan</span></div>
+      <div class="foot-row"><span>AIESEC in Almaty · 36 лет</span><a class="insta" href="https://instagram.com/aieseckz" target="_blank" rel="noopener">Наш Instagram — <b>@aieseckz</b></a><span>© 2026 AIESEC in Kazakhstan</span></div>
     </footer>
   </section>
 
@@ -624,23 +641,17 @@ html, body { background: #060f33; color-scheme: dark; }
 
   /* ══════════ CONFIG — меняйте здесь ══════════ */
   var CONFIG = {
-    eventStart: '2026-12-12T18:30:00+05:00', // начало (Алматы, UTC+5): дата, день недели, время, таймер, календарь
-    durationHours: 5,
-    startTime:  '19:00',
+    eventStart: '2026-12-19T19:00:00+05:00', // начало (Алматы, UTC+5): дата, время, таймер
     city:       'Алматы',
-    deadline:   '10 декабря',
     place:      'Алматы',
-    placeNote:  'Точный адрес пришлём всем, кто в списке гостей.',
-    dress:      'Black & Gold',
-    dressNote:  'Вечерний: тёмно-синий, чёрный или золото.',
-    price:      'Вход бесплатный, по списку гостей.',
+    dress:      'Голливуд',
+    price:      '2 500 ₸',
+    plusOne:    'можно прийти с +1',
     popup:      '#popup:reg',   // хук попап-формы Tilda
     nameField:  'Name',         // переменная поля с именем в форме Tilda
     ticketField: 'Ticket',      // необязательное скрытое поле Tilda для номера билета
     logo:  '',   // официальный логотип AIESEC (белый, SVG/PNG) — ссылка. Пусто = надпись
     human: '',   // AIESEC human (PNG с прозрачным фоном) — ссылка. Пусто = не показывать
-    imageBase: 'images/',
-    images: { star: 'star.webp' },
     /* Полароиды гирлянды. photo — ссылка на фото (необязательно): без фото рисуется иллюстрация. */
     memories: [
       { year: '1990', caption: 'С этого всё началось', icon: 'spark' },
@@ -684,23 +695,9 @@ html, body { background: #060f33; color-scheme: dark; }
   CONFIG.weekday = wd.charAt(0).toUpperCase() + wd.slice(1) + ', ' + Y;
   $$('[data-ab]').forEach(function (el) { var v = CONFIG[el.getAttribute('data-ab')]; if (v) el.textContent = v; });
 
-  /* ── логотип, human, календарь ── */
+  /* ── логотип и AIESEC human ── */
   if (CONFIG.logo) $$('[data-logo]').forEach(function (el) { el.innerHTML = '<img src="' + CONFIG.logo + '" alt="AIESEC">'; });
   if (CONFIG.human) { var hu = document.getElementById('ab36-human'); hu.src = CONFIG.human; hu.hidden = false; }
-  (function () {
-    var start = new Date(CONFIG.eventStart), end = new Date(start.getTime() + CONFIG.durationHours * 36e5);
-    var f = function (d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
-    document.getElementById('ab36-cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('AIESEC Birthday · 36 лет') +
-      '&dates=' + f(start) + '/' + f(end) + '&location=' + encodeURIComponent(CONFIG.place + ', ' + CONFIG.city) + '&details=' + encodeURIComponent('Вечер для всех поколений AIESEC в Алматы.');
-  })();
-
-  /* ── картинки ── */
-  function imgUrl(k) { var f = CONFIG.images[k]; return /^(https?:)?\/\//.test(f) || f.indexOf('data:') === 0 ? f : CONFIG.imageBase + f; }
-  var starImg = new Image(), su = imgUrl('star');
-  if (/^(https?:)?\/\//.test(su) && su.indexOf(location.origin) !== 0) starImg.crossOrigin = 'anonymous';
-  starImg.onload = function () { root.style.setProperty('--img-star', 'url("' + su + '")'); root.classList.add('imgs-on'); setTimeout(fitFame, 30); };
-  starImg.src = su;
-
   /* ── старт анимаций после загрузки шрифтов ── */
   function play() { root.classList.add('play'); setTimeout(function () { root.classList.add('lit'); }, 1500); }
   var fontsReady = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('italic 400 100px "Playfair Display"'), document.fonts.load('100px "Great Vibes"')]) : Promise.resolve();
@@ -863,23 +860,19 @@ html, body { background: #060f33; color-scheme: dark; }
     $$('.rv').forEach(function (el) { io.observe(el); });
   } else $$('.rv').forEach(function (el) { el.classList.add('in'); });
 
-  /* ── звезда с именем ── */
-  var fame = document.getElementById('ab36-fame'), fameName = document.getElementById('ab36-fame-name');
-  function fitFame() {
-    var w = fame.offsetWidth; if (!w) return;
-    var fs = w * 0.07, max = w * 0.6, guard = 0;
-    fameName.style.whiteSpace = 'nowrap'; fameName.style.width = 'max-content'; fameName.style.setProperty('--fs', fs + 'px');
-    while (fameName.offsetWidth > max && fs > w * 0.044 && guard++ < 80) { fs -= 0.5; fameName.style.setProperty('--fs', fs + 'px'); }
-    if (fameName.offsetWidth > max) {
-      fs = w * 0.052; fameName.style.whiteSpace = 'normal'; fameName.style.width = (w * 0.56) + 'px'; fameName.style.setProperty('--fs', fs + 'px');
-      while (fameName.offsetHeight > w * 0.14 && fs > 9 && guard++ < 160) { fs -= 0.5; fameName.style.setProperty('--fs', fs + 'px'); }
-    }
-  }
-  function setStarName(name) { var n = (name || '').trim(); fameName.textContent = n || 'Здесь будет ваше имя'; fameName.classList.toggle('ph', !n); fitFame(); }
+  /* ── гостевой билет: имя и номер ── */
+  var passName = document.getElementById('ab36-t-name');
+  function setStarName(name) { var n = (name || '').trim(); passName.textContent = n || 'Ваше имя'; passName.classList.toggle('ph', !n); }
   var savedGuest = store.get('ab36-guest');
   setStarName(savedGuest && savedGuest.name);
-  window.addEventListener('resize', fitFame);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFame);
+  var passTilt = document.getElementById('ab36-pass-tilt'), pass = document.getElementById('ab36-ticket'), passShine = $('.shine', pass);
+  if (fine && !reduce) {
+    passTilt.addEventListener('pointermove', function (e) {
+      var r = passTilt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      pass.style.setProperty('--ry', (x * 12).toFixed(2) + 'deg'); pass.style.setProperty('--rx', (-y * 9).toFixed(2) + 'deg'); passShine.style.setProperty('--sx', (100 - x * 160).toFixed(0) + '%');
+    });
+    passTilt.addEventListener('pointerleave', function () { pass.style.setProperty('--ry', '0deg'); pass.style.setProperty('--rx', '0deg'); passShine.style.setProperty('--sx', '120%'); });
+  }
   var rope = document.getElementById('ab36-rope'), ropeCap = document.getElementById('ab36-rope-cap');
   function openRope(on) { rope.classList.toggle('open', on); ropeCap.textContent = on ? 'вы в списке — проходите ✦' : 'вход по списку гостей'; }
 
@@ -899,7 +892,7 @@ html, body { background: #060f33; color-scheme: dark; }
   $$('.js-reg').forEach(function (a) {
     a.setAttribute('href', CONFIG.popup);
     a.addEventListener('click', function (e) {
-      if (a.classList.contains('js-again')) { store.set('ab36-guest', null); setStarName(''); openRope(false); viewDone.hidden = true; viewForm.hidden = false; pending = { code: makeCode(), no: String(100 + Math.floor(Math.random() * 900)) }; }
+      if (a.classList.contains('js-again')) { store.set('ab36-guest', null); setStarName(''); openRope(false); document.getElementById('ab36-t-code').textContent = 'AB36-···-···'; document.getElementById('ab36-t-no').textContent = '№ ···'; viewDone.hidden = true; viewForm.hidden = false; pending = { code: makeCode(), no: String(100 + Math.floor(Math.random() * 900)) }; }
       if (hasTildaPopup()) return; // Tilda откроет попап сама
       e.preventDefault();
       if (!inView(regSec)) scrollToEl(regSec, 10);
@@ -933,7 +926,7 @@ html, body { background: #060f33; color-scheme: dark; }
     box.innerHTML = html; setTimeout(function () { box.innerHTML = ''; }, 4200);
   }
   function showTicket(g, fresh) {
-    document.getElementById('ab36-t-name').textContent = g.name;
+    setStarName(g.name);
     document.getElementById('ab36-t-code').textContent = g.code;
     document.getElementById('ab36-t-no').textContent = '№ ' + g.no;
     document.getElementById('ab36-t-bars').innerHTML = bars(g.code);
@@ -943,6 +936,7 @@ html, body { background: #060f33; color-scheme: dark; }
     if (fresh && !reduce) { tEl.classList.remove('pop'); void tEl.offsetWidth; tEl.classList.add('pop'); confetti(); }
     if (fresh) setTimeout(function () { document.getElementById('ab36-done-title').focus({ preventScroll: true }); }, 50);
   }
+  document.getElementById('ab36-t-bars').innerHTML = bars('AB36AIESEC');
   if (savedGuest && savedGuest.code) showTicket(savedGuest, false);
 
   /* ── звезда для сторис (1080×1920) ── */
@@ -962,26 +956,45 @@ html, body { background: #060f33; color-scheme: dark; }
       x.font = 'italic 400 330px "Playfair Display", Georgia, serif'; sp(0); x.lineWidth = 2.5; x.strokeStyle = '#d8b56a'; x.strokeText('36', W / 2 + 230, 430);
       x.fillStyle = '#ffffff'; x.font = '500 84px ' + B; sp(4); x.fillText('AIESEC', W / 2 - 90, 250);
       x.font = '190px "Great Vibes", cursive'; sp(0); x.fillText('Birthday', W / 2 - 30, 410);
-      var S = 860, sx = (W - S) / 2, sy = 520, photo = starImg && starImg.complete && starImg.naturalWidth > 0;
-      if (photo) { x.save(); x.shadowColor = 'rgba(0,0,0,0.7)'; x.shadowBlur = 60; x.shadowOffsetY = 30; x.drawImage(starImg, sx, sy, S, S); x.restore(); }
-      else { x.beginPath(); for (var j = 0; j < 10; j++) { var r = j % 2 ? S * 0.21 : S * 0.49, a = -Math.PI / 2 + j * Math.PI / 5; x.lineTo(W / 2 + r * Math.cos(a), sy + S * 0.52 + r * Math.sin(a)); } x.closePath(); x.fillStyle = '#c47a6c'; x.fill(); x.lineWidth = 14; x.strokeStyle = '#d4ac5a'; x.stroke(); }
-      var nm = (g.name || 'Гость').toUpperCase(), fs = 70; x.font = '700 ' + fs + 'px ' + B; sp(2);
-      while (x.measureText(nm).width > S * 0.6 && fs > 26) { fs -= 2; x.font = '700 ' + fs + 'px ' + B; }
-      var ny = sy + S * 0.446 + fs * 0.36;
-      x.fillStyle = '#5c3c0c'; x.fillText(nm, W / 2, ny + 3); x.fillStyle = '#f2d48e'; x.fillText(nm, W / 2, ny);
-      x.font = 'italic 500 70px "Playfair Display", Georgia, serif'; sp(0); var my = sy + S * 0.638 + 24;
-      x.fillStyle = 'rgba(255,236,180,0.7)'; x.fillText('36', W / 2, my + 2); x.fillStyle = 'rgba(96,62,12,0.88)'; x.fillText('36', W / 2, my);
-      x.fillStyle = '#f6e3a8'; x.font = '110px "Great Vibes", cursive'; x.fillText('я в списке гостей', W / 2, 1560);
+      // гостевой билет
+      var tx = 150, ty = 540, tw = 780, th = 820, stub = 200, cut = ty + th - stub;
+      x.save(); x.shadowColor = 'rgba(0,0,0,0.6)'; x.shadowBlur = 60; x.shadowOffsetY = 30;
+      var tg = x.createLinearGradient(tx, ty, tx + tw, ty + th); tg.addColorStop(0, '#13277a'); tg.addColorStop(0.6, '#081646'); tg.addColorStop(1, '#2b1f55');
+      x.fillStyle = tg; x.fillRect(tx, ty, tw, th - stub); x.restore();
+      var gg = x.createLinearGradient(0, cut, 0, ty + th); gg.addColorStop(0, '#faeab8'); gg.addColorStop(0.45, '#dcbb70'); gg.addColorStop(1, '#a8843f');
+      x.fillStyle = gg; x.fillRect(tx, cut, tw, stub);
+      x.fillStyle = '#081646'; x.beginPath(); x.arc(tx, cut, 22, 0, 6.283); x.fill(); x.beginPath(); x.arc(tx + tw, cut, 22, 0, 6.283); x.fill();
+      x.strokeStyle = '#d8b56a'; x.lineWidth = 2; x.strokeRect(tx + 18, ty + 18, tw - 36, th - stub - 18);
+      x.setLineDash([14, 10]); x.strokeStyle = 'rgba(17,22,58,.45)'; x.beginPath(); x.moveTo(tx + 30, cut); x.lineTo(tx + tw - 30, cut); x.stroke(); x.setLineDash([]);
+      var L = tx + 60; x.textAlign = 'left';
+      x.fillStyle = '#d8b56a'; x.font = '700 24px ' + B; sp(6); x.fillText('ГОСТЕВОЙ БИЛЕТ', L, ty + 90);
+      x.textAlign = 'right'; x.fillText('№ ' + (g.no || ''), tx + tw - 60, ty + 90); x.textAlign = 'left';
+      x.fillStyle = 'rgba(216,181,106,.45)'; x.fillRect(L, ty + 130, tw - 120, 2);
+      x.fillStyle = '#d8b56a'; x.font = '700 22px ' + B; sp(6); x.fillText('ГОСТЬ', L, ty + 200);
+      var nm = (g.name || 'Гость').toUpperCase(), fs = 66; x.font = '700 ' + fs + 'px ' + B; sp(2);
+      while (x.measureText(nm).width > tw - 120 && fs > 34) { fs -= 2; x.font = '700 ' + fs + 'px ' + B; }
+      x.fillStyle = '#ffffff'; x.fillText(nm, L, ty + 200 + fs + 14);
+      [['ДАТА', CONFIG.date], ['ВРЕМЯ', CONFIG.time], ['МЕСТО', CONFIG.place], ['ДРЕСС-КОД', CONFIG.dress]].forEach(function (r, i) {
+        var cx = L + (i % 2) * 340, cy = ty + 400 + Math.floor(i / 2) * 110;
+        x.fillStyle = '#d8b56a'; x.font = '700 20px ' + B; sp(5); x.fillText(r[0], cx, cy);
+        x.fillStyle = '#ffffff'; x.font = 'italic 500 44px "Playfair Display", Georgia, serif'; sp(0); x.fillText(r[1], cx, cy + 52);
+      });
+      var bx = L, sc = (g.code || 'AB36').replace(/\W/g, ''); x.fillStyle = '#11163a';
+      for (var k = 0; k < sc.length * 3; k++) { var cc = sc.charCodeAt(k % sc.length) + k * 7, bw = (1 + cc % 3) * 3, gap = (1 + (cc >> 2) % 3) * 3; if (bx + bw > L + 300) break; x.fillRect(bx, cut + 55, bw, 90); bx += bw + gap; }
+      x.textAlign = 'right'; x.fillStyle = 'rgba(17,22,58,.7)'; x.font = '700 20px ' + B; sp(5); x.fillText('НОМЕР БИЛЕТА', tx + tw - 60, cut + 90);
+      x.fillStyle = '#11163a'; x.font = '800 40px ' + B; sp(2); x.fillText(g.code || '', tx + tw - 60, cut + 140);
+      x.textAlign = 'center';
+      x.fillStyle = '#f6e3a8'; x.font = '110px "Great Vibes", cursive'; sp(0); x.fillText('я в списке гостей', W / 2, 1560);
       x.fillStyle = '#ffffff'; x.font = '600 36px ' + B; sp(6); x.fillText((CONFIG.date + ' · ' + CONFIG.time + ' · ' + CONFIG.city).toUpperCase(), W / 2, 1660);
-      x.fillStyle = 'rgba(246,242,234,0.55)'; x.font = '600 26px ' + B; sp(4); x.fillText('БИЛЕТ ' + (g.code || ''), W / 2, 1730);
+      x.fillStyle = 'rgba(246,242,234,0.55)'; x.font = '600 26px ' + B; sp(4); x.fillText('AIESEC IN ALMATY · 36 ЛЕТ', W / 2, 1730);
       try {
         c.toBlob(function (blob) {
           if (!blob) return;
-          var file = window.File ? new File([blob], 'aiesec-birthday-star.png', { type: 'image/png' }) : null;
+          var file = window.File ? new File([blob], 'aiesec-birthday-ticket.png', { type: 'image/png' }) : null;
           if (file && navigator.canShare && navigator.canShare({ files: [file] }) && !fine) { navigator.share({ files: [file], title: 'AIESEC Birthday' }).catch(function () {}); }
-          else { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'aiesec-birthday-star.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }
+          else { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'aiesec-birthday-ticket.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }
         }, 'image/png');
-      } catch (err) { if (starImg) { starImg = null; document.getElementById('ab36-save').click(); } }
+      } catch (err) {}
     });
   });
 
