@@ -1,0 +1,112 @@
+<title>AIESEC Birthday directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Три направления первого экрана, стопкой; каждое — кадр 16:9 */
+:root {
+  --page: #0d0d12; --text: #f2efe8; --muted: rgba(242, 239, 232, 0.6); --line: rgba(242, 239, 232, 0.14);
+  --gold: #cfb47a; --royal: #2433d8; --paper: #fbf8f1; --ink: #13163a;
+  --f-b: 'Montserrat', system-ui, sans-serif; --f-s: 'Great Vibes', cursive; --f-n: 'Playfair Display', Georgia, serif; --f-h: 'Caveat', cursive;
+  color-scheme: dark;
+}
+body { background: var(--page); color: var(--text); font-family: var(--f-b); margin: 0; }
+.page { max-width: 1240px; margin: 0 auto; padding-block: 48px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.intro h1 { font-weight: 600; font-size: clamp(24px, 3vw, 34px); margin: 0; text-wrap: balance; }
+.intro p { color: var(--muted); max-width: 46em; line-height: 1.6; margin: 10px 0 0; }
+.opt { margin-top: 56px; }
+.opt-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.opt-head b { font-size: 40px; font-weight: 600; line-height: 1; color: var(--gold); }
+.opt-head h2 { margin: 0; font-size: 20px; font-weight: 600; }
+.opt-head p { margin: 0; flex-basis: 100%; color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 52em; }
+.frame { position: relative; width: 100%; aspect-ratio: 16 / 9; max-width: 100%; overflow: hidden; border-radius: 6px; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px rgba(0,0,0,.8); container-type: inline-size; }
+
+/* A — тихий премиум */
+.a { background: radial-gradient(60% 70% at 70% 40%, #141a3a 0%, #070912 70%); color: var(--text); }
+.a::after { content: ""; position: absolute; inset: 0; opacity: .08; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.a-top { position: absolute; left: 6cqw; right: 6cqw; top: 5cqw; display: flex; justify-content: space-between; font-size: 1.15cqw; letter-spacing: .02em; color: var(--muted); }
+.a-top strong { color: var(--text); font-weight: 600; letter-spacing: .06em; }
+.a-36 { position: absolute; right: 4cqw; top: 3cqw; font-family: var(--f-n); font-style: italic; font-weight: 400; font-size: 46cqw; line-height: .8; color: transparent; -webkit-text-stroke: .1cqw var(--gold); letter-spacing: -.03em; }
+.a-main { position: absolute; left: 6cqw; bottom: 8cqw; }
+.a-main .w { font-weight: 500; font-size: 3.4cqw; letter-spacing: .14em; }
+.a-main .s { font-family: var(--f-s); font-size: 11cqw; line-height: .9; margin-top: -.6cqw; }
+.a-main .d { margin-top: 2.6cqw; font-size: 1.5cqw; color: var(--muted); display: flex; gap: 2.4cqw; }
+.a-main .d span { color: var(--text); }
+.a-cta { position: absolute; right: 6cqw; bottom: 8cqw; font-size: 1.4cqw; font-weight: 600; letter-spacing: .04em; padding: 1.2cqw 2.4cqw; border: 1px solid var(--gold); color: var(--text); }
+
+/* B — шапка как обложка */
+.b { background: #071240; }
+.b img { position: absolute; inset: 0; width: 100%; height: 72%; object-fit: cover; }
+.b-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 28%; display: flex; align-items: center; justify-content: space-between; gap: 3cqw; padding: 0 6cqw; background: #050b29; border-top: 1px solid rgba(207,180,122,.35); }
+.b-facts { display: flex; gap: 4.5cqw; }
+.b-facts div small { display: block; font-size: 1cqw; letter-spacing: .1em; color: var(--gold); }
+.b-facts div span { display: block; margin-top: .6cqw; font-family: var(--f-n); font-size: 2.4cqw; }
+.b-cta { font-size: 1.4cqw; font-weight: 600; padding: 1.4cqw 2.8cqw; background: var(--gold); color: #0b1236; }
+
+/* C — коллаж AIESEC */
+.c { background: var(--royal); color: #fff; }
+.c-title { position: absolute; left: 6cqw; top: 6cqw; }
+.c-title .h { font-family: var(--f-h); font-weight: 700; font-size: 8.5cqw; line-height: .85; transform: rotate(-4deg); }
+.c-title .w { margin-top: 1.6cqw; font-weight: 700; font-size: 2.2cqw; letter-spacing: .04em; }
+.c-title .d { margin-top: 1cqw; font-size: 1.5cqw; opacity: .9; }
+.c-36 { position: absolute; left: 6cqw; bottom: 5cqw; display: grid; place-items: center; width: 11cqw; aspect-ratio: 1; border-radius: 50%; background: #fff; color: var(--royal); font-weight: 700; font-size: 4.6cqw; transform: rotate(-10deg); box-shadow: 0 1cqw 2cqw rgba(0,0,40,.35); }
+.c-cta { position: absolute; left: 20cqw; bottom: 8cqw; font-size: 1.5cqw; font-weight: 700; padding: 1.3cqw 2.6cqw; border-radius: 99px; background: #fff; color: var(--royal); }
+.pol { position: absolute; width: 17cqw; padding: .9cqw .9cqw 3.4cqw; background: var(--paper); box-shadow: 0 1.4cqw 2.4cqw rgba(0,0,40,.35); }
+.pol i { display: block; aspect-ratio: 1; background: repeating-linear-gradient(135deg, #c9cde6 0 .6cqw, #dfe2f2 .6cqw 1.2cqw); }
+.pol span { position: absolute; left: 0; right: 0; bottom: .8cqw; text-align: center; font-family: var(--f-h); font-weight: 600; font-size: 1.8cqw; color: var(--ink); }
+.p1 { right: 26cqw; top: 6cqw; transform: rotate(-6deg); } .p2 { right: 7cqw; top: 9cqw; transform: rotate(5deg); }
+.p3 { right: 18cqw; top: 29cqw; transform: rotate(3deg); } .p4 { right: 37cqw; top: 31cqw; transform: rotate(-3deg); }
+.c-doodle { position: absolute; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.note { margin-top: 10px; font-size: 13px; color: var(--muted); }
+@media (max-width: 640px) { .opt-head b { font-size: 30px; } }
+</style>
+
+<main class="page">
+  <section class="intro">
+    <h1>Три направления первого экрана</h1>
+    <p>Это эскизы первого экрана, а не готовые сайты: так быстрее понять, в какую сторону идти. Выберите букву, и я соберу весь сайт в этом направлении.</p>
+  </section>
+
+  <section class="opt">
+    <div class="opt-head"><b>A</b><h2>Тихий премиум</h2><p>Почти без украшений: тёмный фон с лёгким зерном, крупная типографика, тонкая золотая «36» и много воздуха. Дорого за счёт сдержанности, как у кинофестивалей и брендов.</p></div>
+    <div class="frame a" role="img" aria-label="Эскиз A">
+      <div class="a-top"><strong>AIESEC in Almaty</strong><span>36 лет</span></div>
+      <div class="a-36">36</div>
+      <div class="a-main">
+        <div class="w">AIESEC</div>
+        <div class="s">Birthday</div>
+        <div class="d"><span>19 декабря</span><span>19:00</span><span>Алматы</span></div>
+      </div>
+      <div class="a-cta">Зарегистрироваться</div>
+    </div>
+  </section>
+
+  <section class="opt">
+    <div class="opt-head"><b>B</b><h2>Ваша шапка как обложка</h2><p>Первый экран — ваша шапка целиком, без моих перерисовок. Ниже спокойная полоса с деталями и кнопкой, остальной сайт тихий, без золотых завитков.</p></div>
+    <div class="frame b" role="img" aria-label="Эскиз B">
+      <img src="images/banner.webp" alt="">
+      <div class="b-bar">
+        <div class="b-facts"><div><small>Дата</small><span>19 декабря</span></div><div><small>Время</small><span>19:00</span></div><div><small>Вход</small><span>2 500 ₸</span></div></div>
+        <div class="b-cta">Зарегистрироваться</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="opt">
+    <div class="opt-head"><b>C</b><h2>Живой коллаж AIESEC</h2><p>Правая часть вашего мудборда: ярко-синий, полароиды с настоящими фото, рисунки от руки. Меньше «люкса», больше атмосферы и души AIESEC. Для этого варианта понадобятся 6–10 фото с прошлых мероприятий.</p></div>
+    <div class="frame c" role="img" aria-label="Эскиз C">
+      <div class="c-title"><div class="h">Happy<br>Birthday,<br>AIESEC!</div><div class="w">36 лет AIESEC in Almaty</div><div class="d">19 декабря · 19:00 · Алматы</div></div>
+      <div class="pol p1"><i></i><span>фото 1</span></div>
+      <div class="pol p2"><i></i><span>фото 2</span></div>
+      <div class="pol p3"><i></i><span>фото 3</span></div>
+      <div class="pol p4"><i></i><span>фото 4</span></div>
+      <svg class="c-doodle" style="right:4cqw;bottom:6cqw;width:6cqw" viewBox="0 0 50 50"><path d="M25 3l6 15 16 2-12 11 4 16-14-8-14 8 4-16L3 20l16-2z"/></svg>
+      <svg class="c-doodle" style="left:40cqw;top:5cqw;width:4cqw" viewBox="0 0 50 50"><path d="M25 3l6 15 16 2-12 11 4 16-14-8-14 8 4-16L3 20l16-2z"/></svg>
+      <div class="c-36">36</div>
+      <div class="c-cta">Зарегистрироваться</div>
+    </div>
+    <p class="note">Серые квадраты — места под ваши фото.</p>
+  </section>
+</main>
