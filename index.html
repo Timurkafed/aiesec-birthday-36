@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#080a14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&family=Great+Vibes&family=Bodoni+Moda:opsz,wght@6..96,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&family=Great+Vibes&family=Bodoni+Moda:opsz,wght@6..96,400&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 
 <style>
 html, body { background: #080a14; color-scheme: dark; }
@@ -39,6 +39,8 @@ html, body { background: #080a14; color-scheme: dark; }
   --f-b: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-s: 'Great Vibes', 'Segoe Script', cursive;
   --f-d: 'Bodoni Moda', Didot, 'Bodoni 72', Georgia, serif;
+  --f-h: 'Caveat', 'Segoe Print', cursive;
+  --violet: #5b4bc4;
   --gut: clamp(20px, 6vw, 96px);
   --max: 1280px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -84,7 +86,7 @@ html, body { background: #080a14; color-scheme: dark; }
 .ab36 .nav .btn { height: 42px; padding: 0 20px; font-size: 13px; }
 
 /* ═════ HERO ═════ */
-.ab36 .hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; isolation: isolate; display: flex; align-items: flex-end; padding: 120px 0 clamp(56px, 8vh, 96px); background: radial-gradient(70% 80% at 72% 38%, #141a36 0%, #0b0e1e 45%, var(--bg) 80%); }
+.ab36 .hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; isolation: isolate; display: flex; align-items: flex-end; padding: 120px 0 clamp(56px, 8vh, 96px); background: radial-gradient(45% 55% at 78% 34%, rgba(3, 126, 243, 0.22), transparent 70%), radial-gradient(50% 60% at 8% 100%, rgba(91, 75, 196, 0.28), transparent 70%), radial-gradient(70% 80% at 72% 38%, #121838 0%, #0b0e1e 45%, var(--bg) 80%); }
 .ab36 .light { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle 46vmax at var(--lx, 70%) var(--ly, 35%), rgba(234, 215, 168, 0.09), transparent 60%); transition: opacity 1s; }
 .ab36 .hero .wrap { width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px; }
 .ab36 .num { position: absolute; right: calc(var(--gut) - 0.14em); top: 50%; transform: translateY(-56%); z-index: -1; line-height: 0.8; user-select: none; color: var(--ink); white-space: nowrap; }
@@ -111,6 +113,57 @@ html, body { background: #080a14; color-scheme: dark; }
 .ab36 .numpick button { height: 32px; padding: 0 12px; border-radius: 999px; color: var(--ink-2); transition: background-color .2s, color .2s; }
 .ab36 .numpick button[aria-pressed="true"] { background: var(--gold); color: var(--bg); }
 
+
+/* прожекторы премьеры: только свет, без нарисованных предметов */
+.ab36 .beams { position: absolute; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; filter: blur(18px); mix-blend-mode: screen; }
+.ab36 .beams i { position: absolute; bottom: -8%; width: 30vmax; height: 150vh; transform-origin: 50% 100%; background: linear-gradient(to top, rgba(214, 226, 255, 0.3), rgba(214, 226, 255, 0.08) 50%, transparent 85%); clip-path: polygon(47% 100%, 53% 100%, 100% 0, 0 0); -webkit-mask-image: linear-gradient(90deg, transparent 5%, #000 42%, #000 58%, transparent 95%); mask-image: linear-gradient(90deg, transparent 5%, #000 42%, #000 58%, transparent 95%); transform: translateX(-50%) rotate(var(--a)); }
+.ab36 .beams i:nth-child(1) { left: 22%; --a: -24deg; --b: 10deg; }
+.ab36 .beams i:nth-child(2) { left: 74%; --a: 20deg; --b: -14deg; opacity: 0.8; }
+.ab36.play .beams i { animation: ab36-sweep 13s ease-in-out infinite alternate; }
+.ab36.play .beams i:nth-child(2) { animation-duration: 17s; animation-delay: -6s; }
+@keyframes ab36-sweep { from { transform: translateX(-50%) rotate(var(--a)); } to { transform: translateX(-50%) rotate(var(--b)); } }
+
+/* «36» из пикселей — мозаика из мудборда */
+.ab36 .mosaic { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.ab36.n-mosaic .mosaic { display: block; }
+.ab36.n-mosaic .num { font-family: var(--f-b); font-weight: 700; font-size: clamp(210px, 31vw, 520px); letter-spacing: -0.04em; color: transparent; }
+.ab36.n-mosaic .hero .num { pointer-events: none; }
+
+/* рисунки от руки */
+.ab36 .dd { position: absolute; overflow: visible; fill: none; stroke: var(--gold-hi); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.ab36 .dd path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ab36 .dd.drawn path { animation: ab36-draw 1.1s var(--ease) forwards; animation-delay: var(--dd, 0s); }
+.ab36 .dd.drawn path + path { animation-delay: calc(var(--dd, 0s) + .5s); }
+.ab36 .dd.drawn path + path + path { animation-delay: calc(var(--dd, 0s) + .65s); }
+@keyframes ab36-draw { to { stroke-dashoffset: 0; } }
+.ab36 .title .s { position: relative; display: inline-block; }
+.ab36 .dd-star { right: -0.42em; top: 0.02em; width: 0.36em; height: 0.36em; }
+.ab36 .hand { position: relative; font-family: var(--f-h); font-weight: 500; font-size: 25px; line-height: 1.1; color: var(--gold-hi); transform: rotate(-3deg); margin-right: 64px; }
+.ab36 .dd-arrow { right: -62px; top: 12px; width: 56px; height: 56px; }
+.ab36 .ul { position: relative; white-space: nowrap; color: var(--ink); }
+.ab36 .dd-ul { left: -4%; bottom: -0.5em; width: 108%; height: 0.6em; stroke-width: 1.6; }
+.ab36 .plus { position: relative; width: fit-content; margin-top: 12px !important; padding: 2px 4px; }
+.ab36 .dd-circle { left: -18px; top: -14px; width: calc(100% + 38px); height: calc(100% + 28px); stroke-width: 1.4; }
+.ab36 .dd-circle path { vector-effect: non-scaling-stroke; }
+
+/* вывеска кинотеатра: лампочки и бегущая строка */
+.ab36 .marquee { position: relative; overflow: hidden; background: linear-gradient(#0d1022, #0a0c1a); box-shadow: inset 0 1px 0 rgba(203, 176, 122, 0.4), inset 0 -1px 0 rgba(203, 176, 122, 0.4); }
+.ab36 .bulbs { position: relative; height: 16px; }
+.ab36 .bulbs::before, .ab36 .bulbs::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, #fff3d1 0 1.6px, rgba(255, 214, 140, 0.45) 2.4px, transparent 5px) 0 50% / 24px 16px repeat-x; }
+.ab36 .bulbs::after { background-position: 12px 50%; opacity: 0.25; }
+.ab36.play .bulbs::before { animation: ab36-chase 1.6s steps(1) infinite; }
+.ab36.play .bulbs::after { animation: ab36-chase 1.6s steps(1) infinite reverse; }
+@keyframes ab36-chase { 0% { opacity: 1; } 50% { opacity: 0.25; } }
+.ab36 .mq { display: flex; width: max-content; padding: 10px 0; }
+.ab36.play .mq { animation: ab36-mq 46s linear infinite; }
+.ab36 .mq span { display: inline-flex; align-items: center; font-size: 14px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; white-space: nowrap; color: var(--gold-hi); text-shadow: 0 0 14px rgba(255, 214, 140, 0.35); }
+.ab36 .mq span::after { content: ""; width: 6px; height: 6px; margin: 0 30px; background: var(--gold); transform: rotate(45deg); }
+@keyframes ab36-mq { to { transform: translateX(-50%); } }
+
+/* казахский орнамент «қошқар мүйіз» — тонкая линия */
+.ab36 .orn { display: block; width: 100%; height: 20px; color: var(--gold); }
+.ab36 .orn-s { width: 144px; margin-bottom: 30px; opacity: 0.85; }
+
 /* появление первого экрана — единственная постановка на странице */
 .ab36.js .hero [data-in] { opacity: 0; transform: translateY(14px); }
 .ab36.js .hero .num { opacity: 0; }
@@ -120,12 +173,14 @@ html, body { background: #080a14; color-scheme: dark; }
 @keyframes ab36-num { from { opacity: 0; filter: blur(12px); } to { opacity: 1; } }
 
 /* ═════ О ВЕЧЕРЕ ═════ */
-.ab36 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(40px, 7vw, 120px); align-items: start; }
+.ab36 .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px clamp(40px, 7vw, 120px); align-items: start; }
 .ab36 .about-grid .lead + .lead { margin-top: 1em; }
 
 /* ═════ ПРОГРАММА ═════ */
 .ab36 .prog { margin-top: clamp(40px, 5vw, 72px); list-style: none; border-top: 1px solid var(--line); }
-.ab36 .prog li { display: grid; grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.ab36 .prog li { position: relative; display: grid; grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--line); transition: background-color .4s; }
+.ab36 .prog li:hover { background: linear-gradient(90deg, rgba(234, 215, 168, 0.05), transparent 70%); }
+.ab36 .prog h3 small { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
 .ab36 .prog time { font-size: 22px; font-weight: 300; font-variant-numeric: tabular-nums; color: var(--gold-hi); }
 .ab36 .prog h3 { font-size: 20px; font-weight: 500; }
 .ab36 .prog p { font-size: 15px; color: var(--ink-2); }
@@ -141,6 +196,7 @@ html, body { background: #080a14; color-scheme: dark; }
 
 /* ═════ РЕГИСТРАЦИЯ ═════ */
 .ab36 .reg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(40px, 7vw, 120px); align-items: center; }
+.ab36 .reg-grid > *, .ab36 .about-grid > *, .ab36 .contacts-grid > * { min-width: 0; }
 .ab36 .reg-text .lead { margin-top: 20px; }
 .ab36 .reg-actions { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; margin-top: 36px; }
 .ab36 .reg-price { font-size: 14px; color: var(--ink-3); }
@@ -162,7 +218,11 @@ html, body { background: #080a14; color-scheme: dark; }
 .ab36 .p-v { display: block; margin-top: 4px; font-size: 15px; font-weight: 500; }
 .ab36 .p-name .p-v { font-size: 26px; font-weight: 400; line-height: 1.2; overflow-wrap: anywhere; min-height: 1.2em; transition: opacity .2s; }
 .ab36 .p-name .p-v.ph { opacity: 0.35; }
-.ab36 .p-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.ab36 .p-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 14px; margin-top: 20px; }
+.ab36 .pass .orn { margin: -8px 0 18px; opacity: 0.75; }
+.ab36 .p-seal { position: absolute; right: 30px; top: 104px; width: 88px; height: 88px; border-radius: 50%; color: #17132e; background: conic-gradient(from var(--ang, 0deg), #ecd9a4, #b6cdfa, #cdb3ff, #f5e3b5, #a6e6d8, #ecd9a4); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.4); transform: rotate(-8deg); }
+.ab36 .p-seal svg { width: 100%; height: 100%; }
+.ab36 .p-micro { margin-top: 22px; overflow: hidden; white-space: nowrap; font-size: 7.5px; letter-spacing: 0.32em; color: var(--ink-3); opacity: 0.7; }
 .ab36 .p-stub { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 30px -34px 0; padding: 22px 34px 24px; box-shadow: 0 -1px 0 rgba(203, 176, 122, 0.35); }
 .ab36 .p-stub::before, .ab36 .p-stub::after { content: ""; position: absolute; top: -11px; width: 22px; height: 22px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.35); }
 .ab36 .p-stub::before { left: -11px; } .ab36 .p-stub::after { right: -11px; }
@@ -197,7 +257,8 @@ html, body { background: #080a14; color-scheme: dark; }
 @media (max-width: 860px) {
   .ab36 .about-grid, .ab36 .reg-grid, .ab36 .contacts-grid { grid-template-columns: 1fr; }
   .ab36 .pass { margin: 0 auto; }
-  .ab36 .prog li { grid-template-columns: 84px minmax(0, 1fr); }
+  .ab36 .prog li { grid-template-columns: 84px minmax(0, 1fr); align-items: start; row-gap: 8px; }
+  .ab36 .prog time { margin-top: 15px; }
   .ab36 .prog li p { grid-column: 2; }
 }
 @media (max-width: 640px) {
@@ -207,16 +268,24 @@ html, body { background: #080a14; color-scheme: dark; }
   .ab36 .hero .wrap { grid-template-columns: 1fr; align-content: end; }
   .ab36 .num { top: 136px; right: 50%; transform: translateX(50%); }
   .ab36.n-script .num { transform: translateX(50%) rotate(-4deg); }
+  .ab36.n-mosaic .num { font-size: 58vw; }
+  .ab36 .hand { margin-right: 0; align-self: flex-start; font-size: 23px; }
+  .ab36 .dd-arrow { display: none; }
+  .ab36 .p-seal { width: 74px; height: 74px; right: 20px; top: 96px; }
+  .ab36 .p-grid { grid-template-columns: 1fr 1fr; }
+  .ab36 .beams i { width: 60vmax; }
   .ab36.n-thin .num, .ab36.n-didone .num { font-size: 62vw; }
   .ab36.n-gold .num { font-size: 56vw; }
   .ab36.n-script .num { font-size: 72vw; }
-  .ab36 .title .s { font-size: 26vw; }
+  .ab36 .title .s { font-size: 23vw; }
+  .ab36 .dd-star { right: -0.3em; width: 0.28em; height: 0.28em; }
   .ab36 .h-side { align-items: stretch; }
   .ab36 .h-side .btn { width: 100%; }
   .ab36 .countdown { text-align: left; }
   .ab36 .numpick { top: 70px; left: 12px; right: 12px; transform: none; justify-content: center; gap: 2px; font-size: 12px; }
   .ab36 .numpick span { display: none; }
-  .ab36 .numpick button { padding: 0 9px; }
+  .ab36 .numpick { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+  .ab36 .numpick button { flex: none; padding: 0 9px; font-size: 11.5px; }
   .ab36 .facts { grid-template-columns: 1fr 1fr; }
   .ab36 .facts > div, .ab36 .facts > div + div { padding: 22px 12px 4px 0; box-shadow: none; }
   .ab36 .facts > div:nth-child(even) { padding-left: 16px; box-shadow: -1px 0 0 var(--line); }
@@ -230,10 +299,12 @@ html, body { background: #080a14; color-scheme: dark; }
   .ab36.js .hero [data-in], .ab36.js .hero .num { opacity: 1 !important; animation: none !important; }
   .ab36.js .hero [data-in] { transform: none; }
   .ab36 .pass { transform: none !important; }
+  .ab36 .dd path { stroke-dashoffset: 0; }
 }
 </style>
 
 <div class="ab36" id="ab36">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="ab36-orn" width="48" height="20" patternUnits="userSpaceOnUse"><g fill="none" stroke="#cbb07a" stroke-width="1.1" stroke-linecap="round"><path d="M0 18.5 H48"/><path d="M24 18.5 V11 C24 6 27.5 3 32.5 3 C37.5 3 39.5 8 36.5 10.8 C34.5 12.6 31 11.8 31.8 9"/><path d="M24 11 C24 6 20.5 3 15.5 3 C10.5 3 8.5 8 11.5 10.8 C13.5 12.6 17 11.8 16.2 9"/><path d="M0 14 L2.5 16.5 L0 19 M48 14 L45.5 16.5 L48 19"/></g></pattern></defs></svg>
   <nav class="nav" id="ab36-nav" aria-label="Навигация">
     <a href="#ab36-top" class="logo" data-scroll data-logo aria-label="AIESEC Birthday, в начало">AIESEC</a>
     <ul class="nav-links">
@@ -246,10 +317,12 @@ html, body { background: #080a14; color-scheme: dark; }
   </nav>
 
   <header class="hero" id="ab36-top">
+    <div class="beams" aria-hidden="true"><i></i><i></i></div>
     <div class="light" id="ab36-light" aria-hidden="true"></div>
-    <div class="num" aria-hidden="true"><span>36</span></div>
+    <div class="num" aria-hidden="true"><span>36</span><canvas class="mosaic" id="ab36-mosaic"></canvas></div>
     <div class="numpick" id="ab36-numpick" role="group" aria-label="Вид цифр 36" hidden>
       <span>36:</span>
+      <button type="button" data-n="mosaic">Мозаика</button>
       <button type="button" data-n="thin">Тонкие</button>
       <button type="button" data-n="gold">Золото</button>
       <button type="button" data-n="didone">Классика</button>
@@ -258,7 +331,7 @@ html, body { background: #080a14; color-scheme: dark; }
     <div class="wrap">
       <div class="h-text">
         <p class="presents" data-in style="--d:.2s">AIESEC in Almaty празднует 36 лет</p>
-        <h1 class="title"><span class="w" data-in style="--d:.35s" data-logo>AIESEC</span><span class="s" data-in style="--d:.5s">Birthday</span><span class="sr">, 36 лет</span></h1>
+        <h1 class="title"><span class="w" data-in style="--d:.35s" data-logo>AIESEC</span><span class="s" data-in style="--d:.5s">Birthday<svg class="dd dd-star" viewBox="0 0 50 50" style="--dd:1.3s" aria-hidden="true"><path pathLength="1" d="M24 4.5 L29.4 19.2 L45.6 19.8 L32.4 28.9 L37.2 44.6 L24.6 34.9 L11.2 43.8 L16.3 28.2 L3.4 18.7 L19.2 18.9 L24.9 3.2"/><path pathLength="1" d="M46 6 L49 2"/><path pathLength="1" d="M42 3 L43 0"/></svg></span><span class="sr">, 36 лет</span></h1>
         <dl class="meta" data-in style="--d:.7s">
           <div><dt><small>Дата</small></dt><dd><span data-ab="date">—</span></dd></div>
           <div><dt><small>Время</small></dt><dd><span data-ab="time">—</span></dd></div>
@@ -266,18 +339,21 @@ html, body { background: #080a14; color-scheme: dark; }
         </dl>
       </div>
       <div class="h-side" data-in style="--d:.85s">
+        <p class="hand">красная дорожка ждёт<svg class="dd dd-arrow" viewBox="0 0 60 60" style="--dd:1.6s" aria-hidden="true"><path pathLength="1" d="M4 8 C 26 2, 48 14, 46 44"/><path pathLength="1" d="M37 36 L46 46 L53 34"/></svg></p>
         <a href="#popup:reg" class="btn btn--fill js-reg" id="ab36-hero-cta">Зарегистрироваться</a>
         <p class="countdown" aria-live="off">До вечера <b id="ab36-cd">—</b></p>
       </div>
     </div>
   </header>
 
+  <div class="marquee" aria-hidden="true"><div class="bulbs"></div><div class="mq"><span>Премьера вечера</span><span>AIESEC Birthday</span><span>36 лет AIESEC in Almaty</span><span>19 декабря · 19:00</span><span>Дресс-код Голливуд</span><span>Вход 2 500 ₸ · можно с +1</span><span>Премьера вечера</span><span>AIESEC Birthday</span><span>36 лет AIESEC in Almaty</span><span>19 декабря · 19:00</span><span>Дресс-код Голливуд</span><span>Вход 2 500 ₸ · можно с +1</span></div><div class="bulbs"></div></div>
+
   <section class="sec" id="ab36-about" aria-labelledby="ab36-about-h">
     <div class="wrap about-grid">
-      <h2 class="h2" id="ab36-about-h">36 лет назад в Алматы появился AIESEC. Отмечаем вместе со всеми, кто был его частью.</h2>
+      <div><svg class="orn orn-s" aria-hidden="true"><rect width="100%" height="20" fill="url(#ab36-orn)"/></svg><h2 class="h2" id="ab36-about-h">36 лет назад в Алматы появился AIESEC. Отмечаем вместе со всеми, кто был его частью.</h2></div>
       <div>
         <p class="lead">Мемберы, алюмни разных лет, партнёры и друзья организации соберутся в одном зале. Вспомним историю комитета, наградим тех, кто сделал этот год, и проведём вечер в духе голливудской премьеры.</p>
-        <p class="lead">Дресс-код — Голливуд. Приходите в образе, в котором не стыдно пройти по красной дорожке.</p>
+        <p class="lead">Дресс-код — <span class="ul">Голливуд<svg class="dd dd-ul" viewBox="0 0 140 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7 C 40 2, 92 2, 137 5 C 100 6.5, 62 8.5, 30 12"/></svg></span>. Приходите в образе, в котором не стыдно пройти по красной дорожке.</p>
       </div>
     </div>
   </section>
@@ -286,12 +362,12 @@ html, body { background: #080a14; color-scheme: dark; }
     <div class="wrap">
       <h2 class="h2" id="ab36-prog-h">Программа вечера</h2>
       <ol class="prog">
-        <li><time>19:00</time><h3>Сбор гостей</h3><p>Фотозона и встречи старых друзей.</p></li>
-        <li><time>19:30</time><h3>Открытие</h3><p>Приветствие команды AIESEC in Almaty.</p></li>
-        <li><time>20:00</time><h3>36 лет за 36 минут</h3><p>Алюмни разных поколений рассказывают, как всё было.</p></li>
-        <li><time>20:45</time><h3>Награждение</h3><p>Мемберы, команды и партнёры, которые сделали этот год.</p></li>
-        <li><time>21:30</time><h3>Торт</h3><p>Желание на следующие 36 лет.</p></li>
-        <li><time>22:00</time><h3>Афтепати</h3><p>Музыка и танцы до конца вечера.</p></li>
+        <li><time>19:00</time><h3><small>Сцена 01</small>Сбор гостей</h3><p>Фотозона и встречи старых друзей.</p></li>
+        <li><time>19:30</time><h3><small>Сцена 02</small>Открытие</h3><p>Приветствие команды AIESEC in Almaty.</p></li>
+        <li><time>20:00</time><h3><small>Сцена 03</small>36 лет за 36 минут</h3><p>Алюмни разных поколений рассказывают, как всё было.</p></li>
+        <li><time>20:45</time><h3><small>Сцена 04</small>Награждение</h3><p>Мемберы, команды и партнёры, которые сделали этот год.</p></li>
+        <li><time>21:30</time><h3><small>Сцена 05</small>Торт</h3><p>Желание на следующие 36 лет.</p></li>
+        <li><time>22:00</time><h3><small>Сцена 06</small>Афтепати</h3><p>Музыка и танцы до конца вечера.</p></li>
       </ol>
       <p class="prog-note">Время ориентировочное, финальную программу пришлём зарегистрированным гостям.</p>
     </div>
@@ -305,7 +381,7 @@ html, body { background: #080a14; color-scheme: dark; }
         <div><dt>Время</dt><dd data-ab="time">—</dd></div>
         <div><dt>Место</dt><dd data-ab="place">—</dd></div>
         <div><dt>Дресс-код</dt><dd data-ab="dress">—</dd></div>
-        <div><dt>Вход</dt><dd><span data-ab="price">—</span><span class="plus" data-ab="plusOne">—</span></dd></div>
+        <div><dt>Вход</dt><dd><span data-ab="price">—</span><span class="plus"><span data-ab="plusOne">—</span><svg class="dd dd-circle" viewBox="0 0 200 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 30 C 6 14, 60 4, 120 5 C 182 6, 202 22, 180 36 C 150 50, 40 50, 12 36 C 2 28, 22 12, 62 8"/></svg></span></dd></div>
       </dl>
     </div>
   </section>
@@ -333,6 +409,8 @@ html, body { background: #080a14; color-scheme: dark; }
       </div>
       <div class="pass-tilt" id="ab36-pass-tilt">
         <article class="pass" id="ab36-pass" aria-label="Гостевой билет">
+          <svg class="orn" aria-hidden="true"><rect width="100%" height="20" fill="url(#ab36-orn)"/></svg>
+          <div class="p-seal" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="ab36-ring" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width=".7"/><circle cx="50" cy="50" r="28" fill="none" stroke="currentColor" stroke-width=".7"/><text font-size="8" font-weight="600" fill="currentColor" style="font-family:Montserrat,sans-serif"><textPath href="#ab36-ring" textLength="236" lengthAdjust="spacing">AIESEC IN ALMATY · 1990 — 2026 ·</textPath></text><text x="50" y="60" text-anchor="middle" font-size="27" fill="currentColor" style="font-family:'Bodoni Moda',serif">36</text></svg></div>
           <div class="p-top"><span>Гостевой билет</span><span id="ab36-p-no">№ —</span></div>
           <p class="p-title"><b data-logo>AIESEC</b><i>Birthday</i></p>
           <div class="p-name"><span class="p-k">Гость</span><span class="p-v ph" id="ab36-p-name">Ваше имя</span></div>
@@ -341,7 +419,10 @@ html, body { background: #080a14; color-scheme: dark; }
             <div><span class="p-k">Время</span><span class="p-v" data-ab="time">—</span></div>
             <div><span class="p-k">Место</span><span class="p-v" data-ab="place">—</span></div>
             <div><span class="p-k">Дресс-код</span><span class="p-v" data-ab="dress">—</span></div>
+            <div><span class="p-k">Вход</span><span class="p-v" data-ab="price">—</span></div>
+            <div><span class="p-k">Гость +1</span><span class="p-v">можно</span></div>
           </div>
+          <div class="p-micro" aria-hidden="true">AIESEC IN ALMATY · 36 ЛЕТ · AIESEC BIRTHDAY · ПРЕМЬЕРА ВЕЧЕРА · AIESEC IN ALMATY · 36 ЛЕТ · AIESEC BIRTHDAY</div>
           <div class="p-stub">
             <svg id="ab36-p-bars" viewBox="0 0 110 34" preserveAspectRatio="none" aria-hidden="true"></svg>
             <div class="p-code"><small>Номер билета</small><span id="ab36-p-code">AB36-···-···</span></div>
@@ -362,6 +443,7 @@ html, body { background: #080a14; color-scheme: dark; }
     </div>
   </section>
 
+  <svg class="orn" aria-hidden="true" style="opacity:.35"><rect width="100%" height="20" fill="url(#ab36-orn)"/></svg>
   <footer class="foot"><span>AIESEC in Almaty, 36 лет</span><a href="https://instagram.com/aieseckz" target="_blank" rel="noopener">Наш Instagram: @aieseckz</a><span>© 2026 AIESEC in Kazakhstan</span></footer>
 
   <div class="m-cta" id="ab36-mcta"><a href="#popup:reg" class="btn btn--fill js-reg" tabindex="-1">Зарегистрироваться</a></div>
@@ -379,7 +461,7 @@ html, body { background: #080a14; color-scheme: dark; }
     dress:    'Голливуд',
     price:    '2 500 ₸',
     plusOne:  'можно прийти с +1',
-    numStyle: 'thin',      // вид цифр «36»: 'thin' | 'gold' | 'didone' | 'script'
+    numStyle: 'mosaic',    // вид цифр «36»: 'mosaic' | 'thin' | 'gold' | 'didone' | 'script'
     numPicker: true,       // временный переключатель вида «36» на первом экране — выключить после выбора
     logo:     '',          // ссылка на официальный логотип AIESEC (белый SVG/PNG). Пусто = надпись
     popup:    '#popup:reg',
@@ -409,16 +491,17 @@ html, body { background: #080a14; color-scheme: dark; }
   if (CONFIG.logo) $$('[data-logo]').forEach(function (el) { el.innerHTML = '<img src="' + CONFIG.logo + '" alt="AIESEC">'; });
 
   /* вид «36» */
-  var NUMS = ['thin', 'gold', 'didone', 'script'];
+  var NUMS = ['mosaic', 'thin', 'gold', 'didone', 'script'];
   function setNum(n) {
     NUMS.forEach(function (k) { root.classList.toggle('n-' + k, k === n); });
     $$('#ab36-numpick button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-n') === n ? 'true' : 'false'); });
+    if (window.ab36Mosaic) window.ab36Mosaic();
   }
-  var savedNum = null; try { savedNum = localStorage.getItem('ab36-num'); } catch (e) {}
+  var savedNum = null; try { savedNum = localStorage.getItem('ab36-num2'); } catch (e) {}
   setNum(CONFIG.numPicker && NUMS.indexOf(savedNum) > -1 ? savedNum : CONFIG.numStyle);
   if (CONFIG.numPicker) {
     var np = document.getElementById('ab36-numpick'); np.hidden = false;
-    $$('button', np).forEach(function (b) { b.addEventListener('click', function () { var n = b.getAttribute('data-n'); setNum(n); try { localStorage.setItem('ab36-num', n); } catch (e) {} }); });
+    $$('button', np).forEach(function (b) { b.addEventListener('click', function () { var n = b.getAttribute('data-n'); setNum(n); try { localStorage.setItem('ab36-num2', n); } catch (e) {} }); });
   }
 
   /* старт первого экрана после загрузки шрифтов */
@@ -432,6 +515,68 @@ html, body { background: #080a14; color-scheme: dark; }
     light.style.setProperty('--lx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
     light.style.setProperty('--ly', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
   });
+
+
+  /* «36» мозаикой: пиксели собираются в цифры, разбегаются от курсора и мерцают */
+  (function () {
+    var cv = document.getElementById('ab36-mosaic'), numEl = cv.parentNode, ctx, W = 0, H = 0, cs = 8, cells = [], start = 0, raf = 0, ptr = null, inner = [];
+    var PAL = [['#037ef3', 30], ['#2a4fd6', 18], ['#5b4bc4', 18], ['#8a6fd8', 6], ['#cbb07a', 15], ['#ead7a8', 8], ['#f1ede4', 5]];
+    function pick() { var t = Math.random() * 100, a = 0; for (var i = 0; i < PAL.length; i++) { a += PAL[i][1]; if (t < a) return PAL[i][0]; } return PAL[0][0]; }
+    function build() {
+      if (!root.classList.contains('n-mosaic')) { cancelAnimationFrame(raf); return; }
+      W = numEl.offsetWidth; H = numEl.offsetHeight; if (!W || !H) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = W * dpr; cv.height = H * dpr; ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var off = document.createElement('canvas'); off.width = W; off.height = H; var o = off.getContext('2d');
+      var fs = parseFloat(getComputedStyle(numEl).fontSize);
+      o.font = '700 ' + fs + 'px Montserrat, sans-serif'; o.textAlign = 'center'; o.textBaseline = 'middle';
+      if ('letterSpacing' in o) o.letterSpacing = (-0.04 * fs) + 'px';
+      o.fillText('36', W / 2, H / 2 + fs * 0.03);
+      var d = o.getImageData(0, 0, W, H).data;
+      cs = Math.max(6, Math.round(W / 40)); cells = []; inner = [];
+      for (var y = 0; y + cs <= H; y += cs) for (var x = 0; x + cs <= W; x += cs) {
+        var a = d[(((y + cs / 2) | 0) * W + ((x + cs / 2) | 0)) * 4 + 3], inside = a > 110;
+        if (inside || Math.random() < 0.014) { var c = { x: x, y: y, c: pick(), d: (x / W) * 650 + Math.random() * 450, o: inside ? 1 : 0.3, tw: 0 }; cells.push(c); if (inside) inner.push(c); }
+      }
+      start = performance.now(); run();
+    }
+    function draw(now) {
+      ctx.clearRect(0, 0, W, H);
+      var t = now - start, busy = false, g = cs - Math.max(1.5, cs * 0.16);
+      for (var i = 0; i < cells.length; i++) {
+        var c = cells[i], p = reduce ? 1 : Math.min(1, Math.max(0, (t - c.d) / 650)), e = 1 - Math.pow(1 - p, 3), ox = 0, oy = 0, near = 0;
+        if (p < 1) busy = true;
+        if (ptr) { var dx = c.x + cs / 2 - ptr.x, dy = c.y + cs / 2 - ptr.y, dist = Math.sqrt(dx * dx + dy * dy) || 1; near = Math.max(0, 1 - dist / (cs * 6)); ox = dx / dist * near * cs * 1.4; oy = dy / dist * near * cs * 1.4; }
+        var tw = c.tw > now ? (c.tw - now) / 700 : 0; if (tw) busy = true;
+        ctx.globalAlpha = c.o * e;
+        ctx.fillStyle = tw > 0.3 || near > 0.6 ? '#f1ede4' : c.c;
+        var sz = g * (0.5 + 0.5 * e);
+        ctx.fillRect(c.x + (cs - sz) / 2 + ox, c.y + (cs - sz) / 2 + oy + (1 - e) * cs * 2, sz, sz);
+      }
+      ctx.globalAlpha = 1;
+      return busy;
+    }
+    function run() { cancelAnimationFrame(raf); raf = requestAnimationFrame(function f(now) { if (draw(now) || ptr) raf = requestAnimationFrame(f); }); }
+    window.ab36Mosaic = build;
+    if (!reduce) setInterval(function () {
+      if (!inner.length || !root.classList.contains('n-mosaic') || document.hidden || window.pageYOffset > window.innerHeight) return;
+      for (var k = 0; k < 2; k++) inner[(Math.random() * inner.length) | 0].tw = performance.now() + 700;
+      run();
+    }, 260);
+    if (fine && !reduce) {
+      hero.addEventListener('pointermove', function (e) { if (!root.classList.contains('n-mosaic')) return; var r = cv.getBoundingClientRect(); ptr = { x: e.clientX - r.left, y: e.clientY - r.top }; run(); });
+      hero.addEventListener('pointerleave', function () { ptr = null; run(); });
+    }
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 200); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
+  })();
+
+  /* рисунки от руки прорисовываются, когда попадают в кадр */
+  var dds = $$('.dd');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('drawn'); io.unobserve(en.target); } }); }, { threshold: 0.6 });
+    dds.forEach(function (d) { io.observe(d); });
+  } else dds.forEach(function (d) { d.classList.add('drawn'); });
 
   /* якоря */
   function scrollToEl(t) { window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - 40, behavior: reduce ? 'auto' : 'smooth' }); }
@@ -466,7 +611,7 @@ html, body { background: #080a14; color-scheme: dark; }
   }
   document.getElementById('ab36-p-bars').innerHTML = bars('AB36AIESEC');
   if (fine && !reduce) {
-    passTilt.addEventListener('pointermove', function (e) { var r = passTilt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; pass.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg'); pass.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg'); pass.style.setProperty('--sx', (100 - x * 160).toFixed(0) + '%'); });
+    passTilt.addEventListener('pointermove', function (e) { var r = passTilt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; pass.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg'); pass.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg'); pass.style.setProperty('--sx', (100 - x * 160).toFixed(0) + '%'); pass.style.setProperty('--ang', (x * 220).toFixed(0) + 'deg'); });
     passTilt.addEventListener('pointerleave', function () { pass.style.setProperty('--ry', '0deg'); pass.style.setProperty('--rx', '0deg'); pass.style.setProperty('--sx', '120%'); });
   }
 
