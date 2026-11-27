@@ -142,7 +142,8 @@ html, body { background: #080a14; color-scheme: dark; }
 .ab36 .dd-arrow { right: -62px; top: 12px; width: 56px; height: 56px; }
 .ab36 .ul { position: relative; white-space: nowrap; color: var(--ink); }
 .ab36 .dd-ul { left: -4%; bottom: -0.5em; width: 108%; height: 0.6em; stroke-width: 1.6; }
-.ab36 .plus { position: relative; width: fit-content; margin-top: 12px !important; padding: 2px 4px; }
+.ab36 .plus { position: relative; display: inline-block; margin-left: 8px; padding: 2px 4px; color: var(--gold-hi); }
+.ab36 .plus .dd-circle { left: -12px; top: -9px; width: calc(100% + 24px); height: calc(100% + 18px); }
 .ab36 .dd-circle { left: -18px; top: -14px; width: calc(100% + 38px); height: calc(100% + 28px); stroke-width: 1.4; }
 .ab36 .dd-circle path { vector-effect: non-scaling-stroke; }
 
@@ -181,7 +182,7 @@ html, body { background: #080a14; color-scheme: dark; }
 /* ═════ ДЕТАЛИ ═════ */
 
 /* ═════ РЕГИСТРАЦИЯ ═════ */
-.ab36 .reg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(40px, 7vw, 120px); align-items: center; }
+.ab36 .reg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(32px, 5vw, 80px); align-items: center; }
 .ab36 .reg-grid > *, .ab36 .about-grid > *, .ab36 .contacts-grid > * { min-width: 0; }
 .ab36 .reg-text .lead { margin-top: 20px; }
 .ab36 .reg-actions { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; margin-top: 36px; }
@@ -210,7 +211,7 @@ html, body { background: #080a14; color-scheme: dark; }
 .ab36 .p-seal svg { width: 100%; height: 100%; }
 .ab36 .p-micro { margin-top: 22px; overflow: hidden; white-space: nowrap; font-size: 7.5px; letter-spacing: 0.32em; color: var(--ink-3); opacity: 0.7; }
 .ab36 .p-stub { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 30px -34px 0; padding: 22px 34px 24px; box-shadow: 0 -1px 0 rgba(203, 176, 122, 0.35); }
-.ab36 .p-stub::before, .ab36 .p-stub::after { content: ""; position: absolute; top: -11px; width: 22px; height: 22px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.35); }
+.ab36 .p-stub::before, .ab36 .p-stub::after { content: ""; position: absolute; top: -11px; width: 22px; height: 22px; border-radius: 50%; background: #0b0e1e; box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.35); }
 .ab36 .p-stub::before { left: -11px; } .ab36 .p-stub::after { right: -11px; }
 .ab36 .p-stub svg { width: 110px; height: 34px; color: var(--ink-2); }
 .ab36 .p-code { text-align: right; font-size: 16px; font-weight: 500; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; color: var(--gold-hi); }
@@ -294,8 +295,10 @@ html, body { background: #080a14; color-scheme: dark; }
 .ab36 .facts .plus { display: block; margin: 12px auto 0 !important; font-size: 14px; font-weight: 400; color: var(--gold-hi); }
 
 /* ═════ регистрация: прожектор на билет ═════ */
-.ab36 #ab36-reg { position: relative; overflow: hidden; }
-.ab36 #ab36-reg::before { content: ""; position: absolute; right: 8%; top: -20%; width: 46%; height: 140%; pointer-events: none; background: radial-gradient(50% 45% at 50% 62%, rgba(91, 75, 196, 0.22), transparent 70%), linear-gradient(to bottom, rgba(214, 226, 255, 0.07), transparent 75%); clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); filter: blur(30px); }
+.ab36 .bill { margin-top: 0; }
+.ab36 .reg-in { overflow: hidden; text-align: left; padding: clamp(40px, 5.5vw, 80px) clamp(24px, 5vw, 72px); }
+.ab36 .reg-in .eyebrow { justify-content: flex-start; }
+.ab36 .reg-in::before { content: ""; position: absolute; right: 8%; top: -20%; width: 46%; height: 140%; pointer-events: none; background: radial-gradient(50% 45% at 50% 62%, rgba(91, 75, 196, 0.22), transparent 70%), linear-gradient(to bottom, rgba(214, 226, 255, 0.07), transparent 75%); clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); filter: blur(30px); }
 .ab36 .reg-grid { position: relative; }
 
 /* билет: цвет и защитный узор (гильош) */
@@ -325,9 +328,13 @@ html, body { background: #080a14; color-scheme: dark; }
   .ab36 .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ab36 .facts > div:nth-child(4) { box-shadow: none; }
   .ab36 .facts > div:nth-child(n+4) { border-top: 1px solid var(--line); }
-  .ab36 #ab36-reg::before { right: -10%; width: 120%; top: 30%; }
+  .ab36 .reg-in::before { right: -10%; width: 120%; top: 30%; }
       }
 @media (max-width: 640px) {
+  .ab36 .reg-in { padding: 32px 14px 36px; }
+  .ab36 .p-title i { font-size: 46px; }
+  .ab36 .p-seal { width: 62px !important; height: 62px !important; top: 92px !important; right: 18px !important; }
+  .ab36 .reg-in .eyebrow, .ab36 .reg-in .reg-text { padding: 0 6px; }
   .ab36 .nav { height: 62px; }
   .ab36 .nav .btn { display: none; }
   .ab36 .hero { align-items: stretch; padding-top: 140px; }
@@ -383,7 +390,7 @@ html, body { background: #080a14; color-scheme: dark; }
     <ul class="nav-links">
       <li><a href="#ab36-about" data-scroll>О вечере</a></li>
       <li><a href="#ab36-program" data-scroll>Программа</a></li>
-      <li><a href="#ab36-info" data-scroll>Детали</a></li>
+      <li><a href="#ab36-reg" data-scroll>Регистрация</a></li>
       <li><a href="#ab36-contacts" data-scroll>Контакты</a></li>
     </ul>
     <a href="#popup:reg" class="btn js-reg">Регистрация</a>
@@ -456,28 +463,8 @@ html, body { background: #080a14; color-scheme: dark; }
     </div>
   </section>
 
-  <section class="sec" id="ab36-info" aria-labelledby="ab36-info-h">
-    <div class="wrap">
-      <div class="sec-head"><p class="eyebrow"><i></i>Детали</p><h2 class="h2" id="ab36-info-h">Всё, что нужно знать</h2></div>
-      <div class="bill">
-        <div class="bill-in">
-          <p class="bill-credit">AIESEC in Almaty представляет</p>
-          <p class="bill-name">Birthday</p>
-          <dl class="facts">
-            <div><dt>Дата</dt><dd data-ab="date">—</dd></div>
-            <div><dt>Время</dt><dd data-ab="time">—</dd></div>
-            <div><dt>Место</dt><dd data-ab="place">—</dd></div>
-            <div><dt>Дресс-код</dt><dd data-ab="dress">—</dd></div>
-            <div><dt>Вход</dt><dd><span data-ab="price">—</span><span class="plus"><span data-ab="plusOne">—</span><svg class="dd dd-circle" viewBox="0 0 200 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 30 C 6 14, 60 4, 120 5 C 182 6, 202 22, 180 36 C 150 50, 40 50, 12 36 C 2 28, 22 12, 62 8"/></svg></span></dd></div>
-          </dl>
-          <p class="bill-credit">Премьера · 36 лет · <span data-ab="city">Алматы</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="sec" id="ab36-reg" aria-labelledby="ab36-reg-h">
-    <div class="wrap reg-grid">
+    <div class="wrap"><div class="bill"><div class="bill-in reg-in"><div class="reg-grid">
       <div class="reg-text">
         <div id="ab36-view-form">
           <p class="eyebrow"><i></i>Регистрация</p>
@@ -485,7 +472,7 @@ html, body { background: #080a14; color-scheme: dark; }
           <p class="lead">Заполните короткую форму. Пока вы вводите имя, оно появляется на билете, а после отправки билет получит номер — по нему мы отметим вас на входе.</p>
           <div class="reg-actions">
             <a href="#popup:reg" class="btn btn--fill js-reg" id="ab36-reg-cta">Зарегистрироваться</a>
-            <p class="reg-price">Вход <b data-ab="price">—</b>, <span data-ab="plusOne">—</span></p>
+            <p class="reg-price">Вход <b data-ab="price">—</b>, <span class="plus"><span data-ab="plusOne">—</span><svg class="dd dd-circle" viewBox="0 0 200 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 30 C 6 14, 60 4, 120 5 C 182 6, 202 22, 180 36 C 150 50, 40 50, 12 36 C 2 28, 22 12, 62 8"/></svg></span></p>
           </div>
           <p class="demo-note" id="ab36-demo-note" hidden>Это предпросмотр: на сайте в Tilda кнопка откроет форму регистрации.</p>
         </div>
@@ -521,7 +508,7 @@ html, body { background: #080a14; color-scheme: dark; }
           </div>
         </article>
       </div>
-    </div>
+    </div></div></div></div>
   </section>
 
   <section class="sec" id="ab36-contacts" aria-labelledby="ab36-contacts-h">
