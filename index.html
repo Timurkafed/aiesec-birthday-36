@@ -731,6 +731,16 @@ html.ab36-tp .ab36p.t-popup .t-popup__container { border-top: 3px solid transpar
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
   root.classList.add('js');
+  /* обёртки Tilda (#allrecords и др.) бывают с overflow: hidden — тогда табло программы не «прилипает» при прокрутке.
+     Меняем на clip: лишнее по-прежнему обрезается, а sticky работает */
+  (function () {
+    var clip = window.CSS && CSS.supports && CSS.supports('overflow', 'clip') ? 'clip' : 'visible', de = document.documentElement;
+    var bad = function (e) { var c = getComputedStyle(e); return /hidden|auto|scroll/.test(c.overflowX + c.overflowY); };
+    for (var up = root.parentElement; up && up !== de; up = up.parentElement) {
+      if (up === document.body && !bad(de)) break; /* overflow у body без overflow у html уходит в окно — это не мешает */
+      if (bad(up)) up.style.setProperty('overflow', clip, 'important');
+    }
+  })();
   var F = CONFIG.features || {};
   Object.keys(F).forEach(function (k) { root.classList.toggle('f-' + k, !!F[k]); });
   document.documentElement.classList.toggle('ab36-tp', !!F.tildaPopupStyle);
