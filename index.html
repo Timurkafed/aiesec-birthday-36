@@ -263,10 +263,10 @@ html, body { background: #080a14; color-scheme: dark; }
 .ab36 .tl-fill { position: absolute; inset: 0; background: linear-gradient(180deg, var(--blue), var(--violet) 45%, var(--gold-hi)); transform-origin: top; transform: scaleY(var(--tp, 0)); box-shadow: 0 0 12px rgba(234, 215, 168, 0.5); }
 .ab36 .tl-head { position: absolute; left: -4px; top: calc(var(--tp, 0) * 100%); width: 9px; height: 9px; margin-top: -4.5px; background: var(--gold-hi); box-shadow: 0 0 16px 2px rgba(234, 215, 168, 0.8); opacity: var(--th, 0); transition: opacity .3s; }
 .ab36 .tline ol { list-style: none; }
-.ab36 .tl { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0 96px; padding: 30px 0; }
-.ab36 .tl-dot { position: absolute; left: 50%; top: 52px; width: 13px; height: 13px; margin-left: -6.5px; background: var(--bg); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.6); transition: background-color .4s, box-shadow .4s; }
+.ab36 .tl { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0 96px; padding: 18px 0; }
+.ab36 .tl-dot { position: absolute; left: 50%; top: 40px; width: 13px; height: 13px; margin-left: -6.5px; background: var(--bg); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.6); transition: background-color .4s, box-shadow .4s; }
 .ab36 .tl.lit .tl-dot { background: var(--gold-hi); box-shadow: 0 0 16px rgba(234, 215, 168, 0.8); }
-.ab36 .tl-time { justify-self: end; font-weight: 200; font-size: clamp(48px, 5.4vw, 80px); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; opacity: 0.22; transition: opacity .6s; }
+.ab36 .tl-time { justify-self: end; font-weight: 200; font-size: clamp(42px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; opacity: 0.22; transition: opacity .6s; }
 .ab36 .tl.lit .tl-time { opacity: 1; }
 .ab36 .tl-time span { background: linear-gradient(180deg, #f6f1e6 25%, #b9a57c 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .ab36 .tl-body { padding-top: 6px; opacity: 0.45; transform: translateY(6px); transition: opacity .6s, transform .6s var(--ease); }
@@ -321,8 +321,8 @@ html, body { background: #080a14; color-scheme: dark; }
   .ab36 .pass { margin: 0 auto; }
   .ab36 .tl-rail { left: 6px; }
   .ab36 .tl { grid-template-columns: 1fr; gap: 6px; padding: 20px 0 20px 40px; }
-  .ab36 .tl-dot { left: 6px; top: 34px; }
-  .ab36 .tl-time, .ab36 .tl:nth-child(even) .tl-time { order: 0; justify-self: start; font-size: 46px; }
+  .ab36 .tl-dot { left: 6px; top: 30px; }
+  .ab36 .tl-time, .ab36 .tl:nth-child(even) .tl-time { order: 0; justify-self: start; font-size: 40px; }
   .ab36 .tl:nth-child(even) .tl-body { order: 1; text-align: left; }
   .ab36 .tl:nth-child(even) .tl-body p { margin-left: 0; }
   .ab36 .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -434,8 +434,8 @@ html, body { background: #080a14; color-scheme: dark; }
       <div class="about-grid">
         <h2 class="h2" id="ab36-about-h"><span class="g">36 лет</span> назад в Алматы появился AIESEC. Отмечаем вместе со всеми, кто был его частью.</h2>
         <div>
-          <p class="lead">Мемберы, алюмни разных лет, партнёры и друзья организации соберутся в одном зале. Вспомним историю комитета, наградим тех, кто сделал этот год, и проведём вечер в духе голливудской премьеры.</p>
-          <p class="lead">Дресс-код — <span class="ul">Голливуд<svg class="dd dd-ul" viewBox="0 0 140 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7 C 40 2, 92 2, 137 5 C 100 6.5, 62 8.5, 30 12"/></svg></span>. Приходите в образе, в котором не стыдно пройти по красной дорожке.</p>
+          <p class="lead">Мемберы, аламни разных лет, партнёры и друзья организации соберутся в одном зале. Вспомним историю комитета, наградим тех, кто сделал этот год, и проведём вечер в духе голливудской премьеры.</p>
+          <p class="lead">Дресс-код — <span class="ul">Голливуд<svg class="dd dd-ul" viewBox="0 0 140 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7 C 40 2, 92 2, 137 5 C 100 6.5, 62 8.5, 30 12"/></svg></span>. Приходите в образе, в котором не стыдно пройтись по красной дорожке.</p>
         </div>
       </div>
       <div class="years" id="ab36-years" role="img" aria-label="36 лет: с 1990 по 2026 год, каждый квадрат — один год">
@@ -451,15 +451,20 @@ html, body { background: #080a14; color-scheme: dark; }
       <div class="tline" id="ab36-tline">
         <div class="tl-rail" aria-hidden="true"><span class="tl-fill"></span><span class="tl-head"></span></div>
         <ol>
-          <li class="tl"><span class="tl-dot"></span><time class="tl-time"><span>19:00</span></time><div class="tl-body"><small>Сцена 01</small><h3>Сбор гостей</h3><p>Фотозона и встречи старых друзей.</p></div></li>
-          <li class="tl"><span class="tl-dot"></span><time class="tl-time"><span>19:30</span></time><div class="tl-body"><small>Сцена 02</small><h3>Открытие</h3><p>Свет гаснет, прожекторы — приветствие команды AIESEC in Almaty.</p></div></li>
-          <li class="tl"><span class="tl-dot"></span><time class="tl-time"><span>20:00</span></time><div class="tl-body"><small>Сцена 03</small><h3>36 лет за 36 минут</h3><p>Алюмни разных поколений рассказывают, как всё было.</p></div></li>
-          <li class="tl"><span class="tl-dot"></span><time class="tl-time"><span>20:45</span></time><div class="tl-body"><small>Сцена 04</small><h3>Награждение</h3><p>Мемберы, команды и партнёры, которые сделали этот год.</p></div></li>
-          <li class="tl"><span class="tl-dot"></span><time class="tl-time"><span>21:30</span></time><div class="tl-body"><small>Сцена 05</small><h3>Торт</h3><p>Загадываем желание на следующие 36 лет.</p></div></li>
-          <li class="tl"><span class="tl-dot"></span><time class="tl-time"><span>22:00</span></time><div class="tl-body"><small>Сцена 06</small><h3>Афтепати</h3><p>Музыка и танцы до конца вечера.</p></div></li>
+          <li class="tl"><span class="tl-dot"></span><time class="tl-time"><span>17:30</span></time><div class="tl-body"><small>Сцена 01 · до 18:00</small><h3>Сбор гостей</h3></div></li>
+          <li class="tl"><span class="tl-dot"></span><time class="tl-time"><span>18:00</span></time><div class="tl-body"><small>Сцена 02 · до 18:35</small><h3>Открытие</h3></div></li>
+          <li class="tl"><span class="tl-dot"></span><time class="tl-time"><span>18:35</span></time><div class="tl-body"><small>Сцена 03 · до 18:50</small><h3>Речь текущего борда</h3></div></li>
+          <li class="tl"><span class="tl-dot"></span><time class="tl-time"><span>18:50</span></time><div class="tl-body"><small>Сцена 04 · до 19:00</small><h3>Речь избранного борда</h3></div></li>
+          <li class="tl"><span class="tl-dot"></span><time class="tl-time"><span>19:00</span></time><div class="tl-body"><small>Сцена 05 · до 19:20</small><h3>Активность</h3></div></li>
+          <li class="tl"><span class="tl-dot"></span><time class="tl-time"><span>19:20</span></time><div class="tl-body"><small>Сцена 06 · до 19:50</small><h3>Речь партнёров</h3></div></li>
+          <li class="tl"><span class="tl-dot"></span><time class="tl-time"><span>19:50</span></time><div class="tl-body"><small>Сцена 07 · до 20:20</small><h3>Кофе-брейк</h3></div></li>
+          <li class="tl"><span class="tl-dot"></span><time class="tl-time"><span>20:20</span></time><div class="tl-body"><small>Сцена 08 · до 20:30</small><h3>Номинации</h3></div></li>
+          <li class="tl"><span class="tl-dot"></span><time class="tl-time"><span>20:30</span></time><div class="tl-body"><small>Сцена 09 · до 20:45</small><h3>Активность</h3></div></li>
+          <li class="tl"><span class="tl-dot"></span><time class="tl-time"><span>20:45</span></time><div class="tl-body"><small>Сцена 10 · до 21:00</small><h3>Речь аламни</h3></div></li>
+          <li class="tl"><span class="tl-dot"></span><time class="tl-time"><span>21:00</span></time><div class="tl-body"><small>Сцена 11 · до 21:20</small><h3>Аукцион</h3></div></li>
+          <li class="tl"><span class="tl-dot"></span><time class="tl-time"><span>21:20</span></time><div class="tl-body"><small>Сцена 12 · до 22:00</small><h3>Закрытие</h3></div></li>
         </ol>
       </div>
-      <p class="prog-note">Время ориентировочное, финальную программу пришлём зарегистрированным гостям.</p>
     </div>
   </section>
 
@@ -474,7 +479,6 @@ html, body { background: #080a14; color-scheme: dark; }
             <a href="#popup:reg" class="btn btn--fill js-reg" id="ab36-reg-cta">Зарегистрироваться</a>
             <p class="reg-price">Вход <b data-ab="price">—</b>, <span class="plus"><span data-ab="plusOne">—</span><svg class="dd dd-circle" viewBox="0 0 200 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 30 C 6 14, 60 4, 120 5 C 182 6, 202 22, 180 36 C 150 50, 40 50, 12 36 C 2 28, 22 12, 62 8"/></svg></span></p>
           </div>
-          <p class="demo-note" id="ab36-demo-note" hidden>Это предпросмотр: на сайте в Tilda кнопка откроет форму регистрации.</p>
         </div>
         <div class="done" id="ab36-view-done" hidden>
           <h2 class="done-title" tabindex="-1" id="ab36-done-title">До встречи на вечере</h2>
@@ -499,7 +503,7 @@ html, body { background: #080a14; color-scheme: dark; }
             <div><span class="p-k">Место</span><span class="p-v" data-ab="place">—</span></div>
             <div><span class="p-k">Дресс-код</span><span class="p-v" data-ab="dress">—</span></div>
             <div><span class="p-k">Вход</span><span class="p-v" data-ab="price">—</span></div>
-            <div><span class="p-k">Гость +1</span><span class="p-v">можно</span></div>
+            <div><span class="p-k">С собой</span><span class="p-v">+1 гость</span></div>
           </div>
           <div class="p-micro" aria-hidden="true">AIESEC IN ALMATY · 36 ЛЕТ · AIESEC BIRTHDAY · ПРЕМЬЕРА ВЕЧЕРА · AIESEC IN ALMATY · 36 ЛЕТ · AIESEC BIRTHDAY</div>
           <div class="p-stub">
@@ -513,7 +517,7 @@ html, body { background: #080a14; color-scheme: dark; }
 
   <section class="sec" id="ab36-contacts" aria-labelledby="ab36-contacts-h">
     <div class="wrap contacts-grid">
-      <div><p class="eyebrow"><i></i>Контакты</p><h2 class="h2" id="ab36-contacts-h">Остались вопросы?</h2><p class="lead" style="margin-top:16px">Напишите организаторам, ответим быстро.</p><p class="hand-note">пишите, не стесняйтесь</p></div>
+      <div><p class="eyebrow"><i></i>Контакты</p><h2 class="h2" id="ab36-contacts-h">Остались вопросы?</h2><p class="lead" style="margin-top:16px">Напишите организаторам, ответим быстро.</p><p class="hand-note">пишите, не стесняйтесь )</p></div>
       <ul class="clist">
         <li><a href="https://t.me/Timkafed" target="_blank" rel="noopener"><span><small>Telegram</small><b>@Timkafed</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
         <li><a href="https://t.me/zeretb" target="_blank" rel="noopener"><span><small>Telegram</small><b>@zeretb</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
@@ -737,7 +741,7 @@ html, body { background: #080a14; color-scheme: dark; }
   })();
 
   /* регистрация: попап Tilda */
-  var viewForm = document.getElementById('ab36-view-form'), demoNote = document.getElementById('ab36-demo-note');
+  var viewForm = document.getElementById('ab36-view-form');
   function makeCode() {
     var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '';
     var rnd = window.crypto && crypto.getRandomValues ? crypto.getRandomValues(new Uint8Array(6)) : [0, 0, 0, 0, 0, 0].map(function () { return Math.random() * 256; });
@@ -768,7 +772,6 @@ html, body { background: #080a14; color-scheme: dark; }
       if (hasTildaPopup()) return; // Tilda откроет попап сама
       e.preventDefault();
       if (!inView(regSec)) scrollToEl(regSec);
-      demoNote.hidden = false;
     });
   });
   document.addEventListener('input', function (e) { var t = e.target; if (t && t.name === CONFIG.nameField && !root.contains(t)) setName(t.value); }, true);
