@@ -318,6 +318,132 @@ html, body { background: #080a14; color-scheme: dark; }
 .ab36 .finale .btn { margin-top: 36px; }
 .ab36 .hand-note { margin-top: 26px; font-family: var(--f-h); font-size: 24px; color: var(--gold-hi); transform: rotate(-2deg); }
 
+
+/* ═════════ ВЫКЛЮЧАТЕЛИ (CONFIG.features) ═════════ */
+.ab36:not(.f-board) .board, .ab36.f-board .tline { display: none; }
+.ab36:not(.f-credits) #ab36-credits, .ab36.f-credits #ab36-contacts, .ab36.f-credits .finale { display: none; }
+.ab36:not(.f-film) #ab36-film { display: none; }
+.ab36:not(.f-flipCountdown) .fcd-row { display: none; }
+.ab36.f-flipCountdown .countdown { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ── перекидные цифры (табло, таймер) ── */
+.ab36 .flap { position: relative; display: inline-block; width: 0.74em; height: 1.16em; perspective: 4em; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1; color: #f4efe4; }
+.ab36 .flap + .flap { margin-left: 0.06em; }
+.ab36 .flap .h { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.ab36 .flap .t, .ab36 .flap .ft { top: 0; border-radius: 0.07em 0.07em 0 0; background: linear-gradient(#20254a, #171b36); transform-origin: 50% 100%; }
+.ab36 .flap .b, .ab36 .flap .fb { bottom: 0; border-radius: 0 0 0.07em 0.07em; background: linear-gradient(#141831, #0f1226); transform-origin: 50% 0; }
+.ab36 .flap .ft, .ab36 .flap .fb { z-index: 2; }
+.ab36 .flap .fb { transform: rotateX(90deg); }
+.ab36 .flap .h b { position: absolute; left: 0; right: 0; height: 200%; display: flex; align-items: center; justify-content: center; font-weight: 500; }
+.ab36 .flap .t b, .ab36 .flap .ft b { top: 0; }
+.ab36 .flap .b b, .ab36 .flap .fb b { bottom: 0; }
+.ab36 .flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; margin-top: -0.5px; z-index: 3; background: rgba(0, 0, 0, 0.7); }
+.ab36 .flap::before { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: 0.07em; box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.18), 0 0.08em 0.2em rgba(0, 0, 0, 0.5); pointer-events: none; }
+.ab36 .flap.go .ft { animation: ab36-ft var(--fd, 160ms) ease-in forwards; }
+.ab36 .flap.go .fb { animation: ab36-fb var(--fd, 160ms) ease-out var(--fd, 160ms) forwards; }
+@keyframes ab36-ft { to { transform: rotateX(-90deg); } }
+@keyframes ab36-fb { from { transform: rotateX(90deg); } to { transform: rotateX(0deg); } }
+.ab36 .flap-sep { display: inline-block; width: 0.32em; text-align: center; font-weight: 300; color: var(--gold-hi); vertical-align: top; line-height: 1.1; }
+
+/* ── 1. программа-табло ── */
+.ab36 .board { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 32px clamp(40px, 6vw, 96px); align-items: start; margin-top: clamp(48px, 6vw, 80px); }
+.ab36 .bd-panel { position: sticky; top: calc(50vh - 170px); padding: clamp(28px, 3vw, 40px); background: radial-gradient(80% 70% at 50% 0%, rgba(3, 126, 243, 0.14), transparent 70%), #0b0e1e; box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.35), 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
+.ab36 .bd-top { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-3); }
+.ab36 .bd-top b { font-weight: 500; color: var(--gold); }
+.ab36 .bd-live { display: inline-flex; align-items: center; gap: 8px; }
+.ab36 .bd-live::before { content: ""; width: 7px; height: 7px; background: #ff5a4f; box-shadow: 0 0 10px #ff5a4f; animation: ab36-rec 1.4s steps(1) infinite; }
+@keyframes ab36-rec { 50% { opacity: 0.2; } }
+.ab36 .bd-clock { margin: 26px 0 22px; font-size: clamp(64px, 7.4vw, 118px); white-space: nowrap; }
+.ab36 .bd-scene small { display: block; font-size: 11.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+.ab36 .bd-scene span { display: block; margin-top: 8px; min-height: 1.25em; font-size: clamp(22px, 2.2vw, 30px); font-weight: 400; line-height: 1.25; }
+.ab36 .bd-scene span.in { animation: ab36-bdt .5s var(--ease) both; }
+@keyframes ab36-bdt { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
+.ab36 .bd-list { list-style: none; border-top: 1px solid var(--line); }
+.ab36 .bd-list li { position: relative; display: grid; grid-template-columns: 82px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 22px 0 22px 22px; border-bottom: 1px solid var(--line); cursor: pointer; opacity: 0.5; transition: opacity .4s, background-color .4s; }
+.ab36 .bd-list li::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; background: var(--line); transition: background-color .3s, box-shadow .3s; }
+.ab36 .bd-list li.past { opacity: 0.32; }
+.ab36 .bd-list li.on { opacity: 1; background: linear-gradient(90deg, rgba(234, 215, 168, 0.07), transparent 75%); }
+.ab36 .bd-list li.on::before { background: var(--gold-hi); box-shadow: 0 0 12px rgba(234, 215, 168, 0.8); }
+.ab36 .bd-list li:hover { opacity: 1; }
+.ab36 .bd-list time { font-size: 18px; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--gold-hi); }
+.ab36 .bd-list span { font-size: 18px; font-weight: 500; }
+.ab36 .bd-list em { font-style: normal; font-size: 11px; letter-spacing: 0.2em; color: var(--ink-3); }
+
+/* ── 2. финал-титры ── */
+.ab36 .credits { position: relative; border-top: 1px solid var(--line); }
+.ab36 .cr-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; -webkit-mask-image: linear-gradient(transparent 0, #000 16%, #000 84%, transparent); mask-image: linear-gradient(transparent 0, #000 16%, #000 84%, transparent); }
+.ab36 .cr-roll { position: absolute; left: 0; right: 0; top: 100%; padding: 0 var(--gut); text-align: center; transform: translate3d(0, var(--cy, 0px), 0); will-change: transform; }
+.ab36 .cr-pre { font-size: 12px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: var(--ink-3); }
+.ab36 .cr-title { margin-top: 8px; font-family: var(--f-s); font-weight: 400; font-size: clamp(84px, 11vw, 168px); line-height: 1; color: var(--gold-hi); }
+.ab36 .cr-sub { margin-top: 10px; font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-2); }
+.ab36 .cr-list { max-width: 820px; margin: 22vh auto 0; display: grid; gap: 44px; }
+.ab36 .cr-list > div { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: baseline; }
+.ab36 .cr-list dt { text-align: right; font-size: 12px; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); }
+.ab36 .cr-list dd { text-align: left; font-size: clamp(18px, 1.7vw, 23px); font-weight: 300; line-height: 1.45; }
+.ab36 .cr-list dd a { display: block; width: fit-content; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+.ab36 .cr-list dd a:hover { color: var(--gold-hi); border-color: rgba(234, 215, 168, 0.5); }
+.ab36 .cr-list dd small { color: var(--ink-3); font-size: 0.8em; }
+.ab36 .cr-fin { padding: 24vh 0 8px; }
+.ab36 .cr-fin p { font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-3); }
+.ab36 .cr-fin h2 { margin-top: 12px; font-family: var(--f-s); font-weight: 400; font-size: clamp(56px, 7.5vw, 116px); line-height: 1.1; color: var(--gold-hi); }
+.ab36 .cr-fin .btn { margin-top: 34px; }
+.ab36.cr-static .credits { padding: clamp(80px, 10vw, 140px) 0; }
+.ab36.cr-static .cr-stage { position: static; height: auto; -webkit-mask-image: none; mask-image: none; }
+.ab36.cr-static .cr-roll { position: static; transform: none; }
+
+/* ── 3. плёнка ── */
+.ab36 .film-sec { padding: clamp(88px, 11vw, 160px) 0 clamp(72px, 9vw, 130px); border-top: 1px solid var(--line); overflow: hidden; }
+.ab36 .film-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; }
+.ab36 .film-hint { font-family: var(--f-h); font-size: 24px; color: var(--gold-hi); transform: rotate(-2deg); }
+.ab36 .film { position: relative; margin-top: clamp(36px, 4vw, 56px); background: #060709; box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.9); cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.ab36 .film.drag { cursor: grabbing; }
+.ab36 .film-track { position: relative; display: flex; gap: 14px; width: max-content; padding: 46px 7px; will-change: transform; }
+.ab36 .film-track::before, .ab36 .film-track::after { content: ""; position: absolute; left: 0; right: 0; height: 12px; opacity: 0.85; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12'%3E%3Crect x='8' y='1' width='12' height='10' rx='2.2' fill='%23d9d2bf'/%3E%3C/svg%3E") 0 0 / 28px 12px repeat-x; }
+.ab36 .film-track::before { top: 10px; } .ab36 .film-track::after { bottom: 10px; }
+.ab36 .fr { position: relative; flex: none; height: clamp(200px, 25vw, 330px); aspect-ratio: var(--ar, 4 / 3); background: #12141c; }
+.ab36 .fr-in { position: absolute; inset: 0; overflow: hidden; }
+.ab36 .fr img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; filter: sepia(0.22) saturate(0.9) contrast(1.04) brightness(0.9); transition: filter .6s, transform 1s var(--ease); }
+.ab36 .fr:hover img { filter: none; transform: scale(1.04); }
+.ab36 .fr-in::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.55); pointer-events: none; }
+.ab36 .fr-ed { position: absolute; left: 2px; top: -23px; font-size: 9px; font-weight: 600; letter-spacing: 0.22em; color: #e0a046; opacity: 0.85; white-space: nowrap; }
+.ab36 .fr-cap { position: absolute; left: 14px; bottom: 10px; z-index: 1; font-family: var(--f-h); font-size: 23px; line-height: 1; color: #fff8ea; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8); transform: rotate(-2deg); }
+.ab36 .lbox { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; background: rgba(4, 5, 10, 0.92); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); cursor: zoom-out; animation: ab36-fade .3s ease both; }
+.ab36 .lbox img { max-width: min(1100px, 100%); max-height: 80vh; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8); }
+.ab36 .lbox p { font-family: var(--f-h); font-size: 26px; color: var(--gold-hi); }
+@keyframes ab36-fade { from { opacity: 0; } }
+
+/* ── 4. полёт пикселей ── */
+.ab36 .fly { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 880; pointer-events: none; }
+
+/* ── 5. момент после регистрации ── */
+.ab36 .pass.torn { box-shadow: none; background-size: 100% calc(100% - var(--sh, 0px)) !important; background-repeat: no-repeat !important; }
+.ab36 .pass.torn::before { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: var(--sh, 0px); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.35), 0 40px 80px -30px rgba(0, 0, 0, 0.9); pointer-events: none; }
+.ab36 .pass.torn .p-guil { clip-path: inset(0 0 var(--sh, 0px) 0); }
+.ab36 .pass.torn .p-stub { background: linear-gradient(160deg, #141638, #0c0f24); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.35), 0 18px 30px -12px rgba(0, 0, 0, 0.8); transform: translate(10px, 22px) rotate(3.5deg); transition: transform 1s cubic-bezier(0.2, 1.5, 0.4, 1); -webkit-mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 10px 100% repeat-x; mask: conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 10px 100% repeat-x; }
+.ab36 .pass.torn .p-stub::before, .ab36 .pass.torn .p-stub::after { display: none; }
+.ab36 .p-seal.stamp { animation: ab36-stamp .55s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+@keyframes ab36-stamp { from { transform: scale(1.9) rotate(-40deg); opacity: 0; } 60% { opacity: 1; } to { transform: rotate(-8deg); } }
+.ab36 .burst { position: fixed; z-index: 990; width: 9px; height: 9px; pointer-events: none; }
+
+/* окно регистрации для предпросмотра (в Tilda вместо него открывается её попап) */
+.ab36 .pv { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(4, 5, 10, 0.82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: ab36-fade .25s ease both; }
+.ab36 .pv-card { position: relative; width: min(440px, 100%); padding: 34px 30px 30px; background: radial-gradient(70% 50% at 100% 0%, rgba(124, 92, 230, 0.25), transparent 70%), #0d1024; box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.4), 0 40px 80px rgba(0, 0, 0, 0.6); }
+.ab36 .pv-card h3 { font-weight: 300; font-size: 30px; line-height: 1.15; }
+.ab36 .pv-card label { display: block; margin-top: 18px; font-size: 12.5px; color: var(--ink-3); }
+.ab36 .pv-card input { display: block; width: 100%; height: 50px; margin-top: 6px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--ink); background: rgba(255, 255, 255, 0.04); border: 0; box-shadow: inset 0 0 0 1px var(--line); border-radius: 0; outline: none; transition: box-shadow .2s; }
+.ab36 .pv-card input:focus { box-shadow: inset 0 0 0 1px var(--gold); }
+.ab36 .pv-card .btn { width: 100%; margin-top: 26px; }
+.ab36 .pv-x { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; font-size: 26px; line-height: 1; color: var(--ink-3); }
+.ab36 .pv-x:hover { color: var(--ink); }
+
+/* ── 7. таймер перекидными цифрами ── */
+.ab36 .fcd { display: flex; gap: 10px; font-size: 30px; }
+.ab36 .fcd > div { text-align: center; }
+.ab36 .fcd small { display: block; margin-top: 6px; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
+.ab36 .fcd-row { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.ab36 .fcd-cap { font-size: 12px; color: var(--ink-3); }
+.ab36.mq-js .mq { animation: none !important; }
+
 @media (max-width: 1024px) {
   .ab36 .burger { display: block; }
   .ab36 .nav .btn { margin-left: 8px; }
@@ -341,6 +467,21 @@ html, body { background: #080a14; color-scheme: dark; }
   .ab36 .reg-in::before { right: -10%; width: 120%; top: 30%; }
       }
 @media (max-width: 640px) {
+  .ab36 .board { grid-template-columns: 1fr; gap: 20px; }
+  .ab36 .bd-panel { top: 70px; z-index: 5; padding: 18px 18px 16px; }
+  .ab36 .bd-clock { margin: 14px 0 12px; font-size: 54px; }
+  .ab36 .bd-scene span { font-size: 20px; }
+  .ab36 .bd-list li { grid-template-columns: 64px minmax(0, 1fr) auto; padding: 18px 0 18px 20px; }
+  .ab36 .bd-list time, .ab36 .bd-list span { font-size: 16px; }
+  .ab36 .cr-list > div { grid-template-columns: 1fr; gap: 8px; }
+  .ab36 .cr-list dt, .ab36 .cr-list dd { text-align: center; }
+  .ab36 .cr-list dd a { margin: 0 auto; }
+  .ab36 .fcd { font-size: 20px; gap: 6px; }
+  .ab36 .fcd small { margin-top: 4px; font-size: 8.5px; letter-spacing: 0.12em; }
+  .ab36 .fcd-row { flex-direction: row; align-items: flex-start; gap: 14px; }
+  .ab36 .fcd-cap { padding-top: 4px; }
+  .ab36 .h-side { gap: 14px; }
+  .ab36 .fr-cap { font-size: 19px; }
   .ab36 .reg-in { padding: 32px 14px 36px; }
   .ab36 .p-title i { font-size: 46px; }
   .ab36 .p-seal { width: 62px !important; height: 62px !important; top: 92px !important; right: 18px !important; }
@@ -387,6 +528,7 @@ html, body { background: #080a14; color-scheme: dark; }
   .ab36 .foot { padding-bottom: calc(96px + env(safe-area-inset-bottom)); flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .ab36 .bd-live::before { animation: none; }
   .ab36.js .hero [data-in], .ab36.js .hero .num { opacity: 1 !important; animation: none !important; }
   .ab36.js .hero [data-in] { transform: none; }
   .ab36 .pass { transform: none !important; }
@@ -434,6 +576,7 @@ html, body { background: #080a14; color-scheme: dark; }
         <p class="hand">красная дорожка ждёт<svg class="dd dd-arrow" viewBox="0 0 60 60" style="--dd:1.6s" aria-hidden="true"><path pathLength="1" d="M4 8 C 26 2, 48 14, 46 44"/><path pathLength="1" d="M37 36 L46 46 L53 34"/></svg></p>
         <a href="#popup:reg" class="btn btn--fill js-reg" id="ab36-hero-cta">Зарегистрироваться</a>
         <p class="countdown" aria-live="off">До вечера <b id="ab36-cd">—</b></p>
+        <div class="fcd-row" aria-hidden="true"><p class="fcd-cap">До вечера</p><div class="fcd" id="ab36-fcd"></div></div>
       </div>
     </div>
   </header>
@@ -457,6 +600,14 @@ html, body { background: #080a14; color-scheme: dark; }
     </div>
   </section>
 
+  <section class="film-sec" id="ab36-film" aria-labelledby="ab36-film-h">
+    <div class="wrap film-head">
+      <div><p class="eyebrow"><i></i>Кадры</p><h2 class="h2" id="ab36-film-h">36 лет в кадре</h2></div>
+      <p class="film-hint" aria-hidden="true">тяните плёнку ←</p>
+    </div>
+    <div class="film" id="ab36-filmstrip" role="region" aria-label="Фото AIESEC in Almaty разных лет"><div class="film-track" id="ab36-ftrack"></div></div>
+  </section>
+
   <section class="sec" id="ab36-program" aria-labelledby="ab36-prog-h">
     <div class="wrap">
       <div class="sec-head"><p class="eyebrow"><i></i>Программа</p><h2 class="h2" id="ab36-prog-h">Как пройдёт вечер</h2></div>
@@ -476,6 +627,14 @@ html, body { background: #080a14; color-scheme: dark; }
           <li class="tl"><span class="tl-dot"></span><time class="tl-time"><span>21:00</span></time><div class="tl-body"><small>Сцена 11</small><h3>Аукцион</h3></div></li>
           <li class="tl"><span class="tl-dot"></span><time class="tl-time"><span>21:20</span></time><div class="tl-body"><small>Сцена 12</small><h3>Закрытие</h3></div></li>
         </ol>
+      </div>
+      <div class="board" id="ab36-board">
+        <div class="bd-panel" aria-live="polite">
+          <div class="bd-top"><span class="bd-live">Сейчас на сцене</span><b id="ab36-bd-no">01 / 12</b></div>
+          <div class="bd-clock" id="ab36-bd-clock" aria-hidden="true"></div>
+          <p class="bd-scene"><small id="ab36-bd-sc">Сцена 01</small><span id="ab36-bd-title">Сбор гостей</span></p>
+        </div>
+        <ol class="bd-list" id="ab36-bd-list"></ol>
       </div>
     </div>
   </section>
@@ -527,6 +686,26 @@ html, body { background: #080a14; color-scheme: dark; }
     </div></div></div></div>
   </section>
 
+  <section class="credits" id="ab36-credits" aria-labelledby="ab36-cr-h">
+    <div class="cr-stage">
+      <div class="cr-roll" id="ab36-cr-roll">
+        <p class="cr-pre">AIESEC in Almaty представляет</p>
+        <h2 class="cr-title" id="ab36-cr-h">Birthday</h2>
+        <p class="cr-sub">36 лет · Премьера</p>
+        <dl class="cr-list">
+          <div><dt>Производство</dt><dd>AIESEC in Almaty</dd></div>
+          <div><dt>В ролях</dt><dd>мемберы, аламни, партнёры<br>и друзья организации</dd></div>
+          <div><dt>Сценарий</dt><dd>12 сцен <small>· начало в 17:30</small></dd></div>
+          <div><dt>Дресс-код</dt><dd data-ab="dress">Голливуд</dd></div>
+          <div><dt>Вход</dt><dd><span data-ab="price">2 500 ₸</span> <small>· +1 гость</small></dd></div>
+          <div id="ab36-cr-q"><dt>Вопросы</dt><dd><a href="https://t.me/Timkafed" target="_blank" rel="noopener">Telegram @Timkafed</a><a href="https://t.me/zeretb" target="_blank" rel="noopener">Telegram @zeretb</a><a href="https://wa.me/77054828938" target="_blank" rel="noopener">WhatsApp +7 705 482 89 38</a></dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://instagram.com/aieseckz" target="_blank" rel="noopener">@aieseckz</a></dd></div>
+        </dl>
+        <div class="cr-fin" id="ab36-cr-fin"><p><span data-ab="date">19 декабря</span> · <span data-ab="time">17:30</span> · <span data-ab="city">Алматы</span></p><p class="cr-title" style="font-size:clamp(56px,7.5vw,116px);letter-spacing:0;text-transform:none;color:var(--gold-hi)">До встречи на премьере</p><a href="#popup:reg" class="btn btn--fill js-reg">Зарегистрироваться</a></div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="ab36-contacts" aria-labelledby="ab36-contacts-h">
     <div class="wrap contacts-grid">
       <div><p class="eyebrow"><i></i>Контакты</p><h2 class="h2" id="ab36-contacts-h">Остались вопросы?</h2><p class="lead" style="margin-top:16px">Напишите организаторам, ответим быстро.</p><p class="hand-note">пишите, не стесняйтесь )</p></div>
@@ -542,6 +721,17 @@ html, body { background: #080a14; color-scheme: dark; }
   <svg class="orn" aria-hidden="true" style="opacity:.35"><rect width="100%" height="20" fill="url(#ab36-orn)"/></svg>
   <footer class="foot"><span>AIESEC in Almaty, 36 лет</span><a href="https://instagram.com/aieseckz" target="_blank" rel="noopener">Наш Instagram: @aieseckz</a><span>© 2026 AIESEC in Kazakhstan</span></footer>
 
+  <canvas class="fly" id="ab36-fly" aria-hidden="true"></canvas>
+  <div class="pv" id="ab36-pv" hidden>
+    <form class="pv-card" id="ab36-pv-form" autocomplete="on">
+      <button type="button" class="pv-x" id="ab36-pv-x" aria-label="Закрыть">×</button>
+      <p class="eyebrow"><i></i>Регистрация</p>
+      <h3>Гостевой билет</h3>
+      <label>Имя и фамилия<input name="pvName" required autocomplete="name"></label>
+      <label>Телефон<input name="pvPhone" type="tel" autocomplete="tel"></label>
+      <button type="submit" class="btn btn--fill">Отправить</button>
+    </form>
+  </div>
   <div class="m-cta" id="ab36-mcta"><a href="#popup:reg" class="btn btn--fill js-reg" tabindex="-1">Зарегистрироваться</a></div>
 </div>
 
@@ -562,7 +752,40 @@ html, body { background: #080a14; color-scheme: dark; }
     logo:     '',          // ссылка на официальный логотип AIESEC (белый SVG/PNG). Пусто = надпись
     popup:    '#popup:reg',
     nameField: 'Name',     // переменная поля с именем в форме Tilda
-    ticketField: 'Ticket'  // необязательное скрытое поле Tilda для номера билета
+    ticketField: 'Ticket', // необязательное скрытое поле Tilda для номера билета
+
+    /* Новые блоки. Если что-то не понравилось — поставьте false, и вернётся прежний вид. */
+    features: {
+      board:         true,  // 1. программа-табло с перекидными цифрами (false — лента времени с линией)
+      credits:       true,  // 2. финал-титры (false — блок «Остались вопросы?» и «До встречи на премьере»)
+      film:          true,  // 3. плёнка с фото (false — без неё)
+      pixelFly:      true,  // 4. пиксели «36» перелетают в ряд «36 лет» при прокрутке
+      ticketMoment:  true,  // 5. анимация билета после регистрации
+      flipCountdown: true,  // 7. таймер перекидными цифрами (false — строка текста)
+      marqueeSpeed:  true   // 7. бегущая строка ускоряется и меняет направление от прокрутки
+    },
+
+    /* Плёнка. На Tilda укажите полную ссылку на папку с фото (см. README). */
+    imageBase: 'images/film/',
+    film: [
+      { src: '01.webp', cap: '90-е' },
+      { src: '02.webp', cap: '90-е' },
+      { src: '03.webp', ar: '4/5' },
+      { src: '04.webp', cap: 'Bye-bye party' },
+      { src: '05.webp' },
+      { src: '06.webp', ar: '4/5', cap: 'LDS spring’25' },
+      { src: '07.webp' },
+      { src: '08.webp' },
+      { src: '09.webp' },
+      { src: '10.webp' },
+      { src: '11.webp', ar: '4/5' },
+      { src: '12.webp' },
+      { src: '13.webp', ar: '4/5' },
+      { src: '14.webp' },
+      { src: '15.webp' },
+      { src: '16.webp' },
+      { src: '17.webp' }
+    ]
   };
   /* ═════════════════════════════════════════════ */
 
@@ -577,6 +800,8 @@ html, body { background: #080a14; color-scheme: dark; }
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
   root.classList.add('js');
+  var F = CONFIG.features || {};
+  Object.keys(F).forEach(function (k) { root.classList.toggle('f-' + k, !!F[k]); });
 
   /* даты */
   var MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
@@ -654,6 +879,7 @@ html, body { background: #080a14; color-scheme: dark; }
     }
     function run() { cancelAnimationFrame(raf); raf = requestAnimationFrame(function f(now) { if (draw(now) || ptr) raf = requestAnimationFrame(f); }); }
     window.ab36Mosaic = build;
+    window.ab36MosaicData = function () { return { cells: cells, cs: cs, cv: cv }; };
     if (!reduce) setInterval(function () {
       if (!inner.length || !root.classList.contains('n-mosaic') || document.hidden || window.pageYOffset > window.innerHeight) return;
       for (var k = 0; k < 2; k++) inner[(Math.random() * inner.length) | 0].tw = performance.now() + 700;
@@ -695,14 +921,146 @@ html, body { background: #080a14; color-scheme: dark; }
   }
   tick(); setInterval(tick, 1000);
 
+  /* перекидные цифры */
+  function flapEl(v) { var e = document.createElement('span'); e.className = 'flap'; e.innerHTML = '<span class="h t"><b>' + v + '</b></span><span class="h b"><b>' + v + '</b></span><span class="h ft"><b>' + v + '</b></span><span class="h fb"><b>' + v + '</b></span>'; e._v = v; return e; }
+  function flapSet(e, v) {
+    if (e._v === v) return;
+    var q = e.querySelectorAll('b'), old = e._v; e._v = v;
+    if (reduce) { for (var i = 0; i < 4; i++) q[i].textContent = v; return; }
+    q[0].textContent = v; q[1].textContent = old; q[2].textContent = old; q[3].textContent = v;
+    e.classList.remove('go'); void e.offsetWidth; e.classList.add('go');
+    clearTimeout(e._t); e._t = setTimeout(function () { q[1].textContent = v; q[2].textContent = v; e.classList.remove('go'); }, 2 * (e._fd || 160) + 20);
+  }
+  function flapTo(e, v) { /* табло: перещёлкивает через промежуточные цифры */
+    e._goal = v; if (e._run) return;
+    if (reduce) { flapSet(e, v); return; }
+    e._run = true; e._fd = 70; e.style.setProperty('--fd', '70ms');
+    (function step() {
+      if (e._v === e._goal) { e._run = false; return; }
+      var c = parseInt(e._v, 10), g = parseInt(e._goal, 10);
+      flapSet(e, isNaN(c) || isNaN(g) ? e._goal : String((c + 1) % 10));
+      setTimeout(step, 150);
+    })();
+  }
+  if (F.flipCountdown) {
+    var fcd = document.getElementById('ab36-fcd'), fparts = [];
+    [['d', 'дней'], ['h', 'часов'], ['m', 'минут'], ['s', 'секунд']].forEach(function (u, gi) {
+      var g = document.createElement('div'), row = document.createElement('div'), n = u[0] === 'd' ? 2 : 2;
+      for (var k = 0; k < n; k++) { var f = flapEl('0'); row.appendChild(f); fparts.push(f); }
+      g.appendChild(row); var l = document.createElement('small'); l.textContent = u[1]; g.appendChild(l); fcd.appendChild(g);
+    });
+    var fTick = function () {
+      var d = Math.max(0, target - Date.now()), days = Math.min(99, Math.floor(d / 864e5));
+      var str = pad(days) + pad(d % 864e5 / 36e5) + pad(d % 36e5 / 6e4) + pad(d % 6e4 / 1e3);
+      for (var k = 0; k < 8; k++) flapSet(fparts[k], str[k]);
+    };
+    fTick(); setInterval(fTick, 1000);
+  }
+
   /* навбар и мобильная кнопка */
   var nav = document.getElementById('ab36-nav'), mcta = document.getElementById('ab36-mcta');
   var heroCta = document.getElementById('ab36-hero-cta'), regSec = document.getElementById('ab36-reg'), viewDone = document.getElementById('ab36-view-done');
   function inView(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; }
   var ticking = false;
   var tline = document.getElementById('ab36-tline'), tls = $$('.tl', tline);
+
+  /* 1. табло: данные берутся из ленты времени (один источник) */
+  var bdRows = [], bdCells = [], bdCur = -1, bdTitle = document.getElementById('ab36-bd-title');
+  if (F.board) {
+    var bdList = document.getElementById('ab36-bd-list'), bdClock = document.getElementById('ab36-bd-clock');
+    tls.forEach(function (li, i) {
+      var t = li.querySelector('.tl-time').textContent.trim(), h = li.querySelector('h3').textContent.trim();
+      var row = document.createElement('li');
+      row.innerHTML = '<time>' + t + '</time><span>' + h + '</span><em>' + (i < 9 ? '0' : '') + (i + 1) + '</em>';
+      row._t = t; row._h = h;
+      row.addEventListener('click', function () { window.scrollTo({ top: row.getBoundingClientRect().top + window.pageYOffset - window.innerHeight * 0.5 + 30, behavior: reduce ? 'auto' : 'smooth' }); });
+      bdList.appendChild(row); bdRows.push(row);
+    });
+    var t0 = bdRows[0]._t;
+    [0, 1].forEach(function (k) { var f = flapEl(t0[k]); bdClock.appendChild(f); bdCells.push(f); });
+    var sep = document.createElement('span'); sep.className = 'flap-sep'; sep.textContent = ':'; bdClock.appendChild(sep);
+    [3, 4].forEach(function (k) { var f = flapEl(t0[k]); bdClock.appendChild(f); bdCells.push(f); });
+  }
+  function bdSet(i) {
+    if (i === bdCur) return; bdCur = i;
+    var r = bdRows[i], t = r._t;
+    bdRows.forEach(function (x, k) { x.classList.toggle('on', k === i); x.classList.toggle('past', k < i); });
+    flapTo(bdCells[0], t[0]); flapTo(bdCells[1], t[1]); flapTo(bdCells[2], t[3]); flapTo(bdCells[3], t[4]);
+    document.getElementById('ab36-bd-no').textContent = (i < 9 ? '0' : '') + (i + 1) + ' / ' + bdRows.length;
+    document.getElementById('ab36-bd-sc').textContent = 'Сцена ' + (i < 9 ? '0' : '') + (i + 1);
+    bdTitle.textContent = r._h; bdTitle.classList.remove('in'); void bdTitle.offsetWidth; bdTitle.classList.add('in');
+  }
+
+  /* 2. титры: прокручиваются вместе со страницей */
+  var crSec = document.getElementById('ab36-credits'), crRoll = document.getElementById('ab36-cr-roll'), crT = 0;
+  function crLayout() {
+    if (!F.credits) return;
+    if (reduce) { root.classList.add('cr-static'); return; }
+    var vh = window.innerHeight, fin = document.getElementById('ab36-cr-fin');
+    crT = vh / 2 + crRoll.offsetHeight - fin.offsetHeight / 2;
+    crSec.style.height = (vh + crT) + 'px';
+  }
+  crLayout();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { crLayout(); update(); });
+  window.addEventListener('resize', crLayout);
+  /* «Контакты» в меню ведут к строке «Вопросы» в титрах */
+  if (F.credits) $$('a[href="#ab36-contacts"]').forEach(function (a) {
+    a.setAttribute('href', '#ab36-credits');
+    a.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (reduce) { scrollToEl(crSec); return; }
+      var q = document.getElementById('ab36-cr-q'), base = crSec.getBoundingClientRect().top + window.pageYOffset;
+      var off = window.innerHeight + q.offsetTop - window.innerHeight * 0.45;
+      window.scrollTo({ top: base + Math.min(crT, Math.max(0, off)), behavior: 'smooth' });
+    }, true);
+  });
+
+  /* 4. полёт пикселей «36» → ряд «36 лет» */
+  var fly = document.getElementById('ab36-fly'), fctx = null, flyMap = null, flyOn = F.pixelFly && !reduce;
+  var yearsEl = document.getElementById('ab36-years');
+  function flyFrame() {
+    if (!flyOn || !root.classList.contains('n-mosaic') || !window.ab36MosaicData) return false;
+    var md = window.ab36MosaicData(), cells = md.cells; if (!cells.length) return false;
+    var vh = window.innerHeight, vw = window.innerWidth, y = window.pageYOffset;
+    var yr = yearsEl.getBoundingClientRect(), endY = yr.top + y - vh * 0.6;
+    var p = endY > 0 ? Math.min(1, Math.max(0, y / endY)) : 1;
+    yearsEl.classList.toggle('on', p > 0.9);
+    if (p <= 0.003 || p >= 1) { md.cv.style.visibility = ''; if (fctx) fctx.clearRect(0, 0, fly.width, fly.height); return true; }
+    md.cv.style.visibility = 'hidden';
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (fly.width !== Math.round(vw * dpr) || fly.height !== Math.round(vh * dpr)) { fly.width = Math.round(vw * dpr); fly.height = Math.round(vh * dpr); fctx = null; }
+    if (!fctx) { fctx = fly.getContext('2d'); fctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    if (!flyMap || flyMap.n !== cells.length) {
+      flyMap = { n: cells.length, d: [] };
+      for (var i = 0; i < cells.length; i++) flyMap.d.push({ k: i % 36, jx: Math.random() - 0.5, jy: Math.random() - 0.5, del: Math.random() * 0.4, sw: (Math.random() - 0.5) * 260 });
+    }
+    var sq = yearsEl.querySelectorAll('.y-row i'), cr = md.cv.getBoundingClientRect(), cs = md.cs, g = cs - Math.max(1.5, cs * 0.16);
+    fctx.clearRect(0, 0, vw, vh);
+    for (var n = 0; n < cells.length; n++) {
+      var c = cells[n], m = flyMap.d[n], q = sq[m.k]; if (!q) continue;
+      var qr = q.getBoundingClientRect();
+      var t = Math.min(1, Math.max(0, (p - m.del) / 0.55)), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      var sx = cr.left + c.x + cs / 2, sy = cr.top + c.y + cs / 2, tx = qr.left + qr.width / 2 + m.jx * qr.width * 0.5, ty = qr.top + qr.height / 2 + m.jy * qr.height * 0.5;
+      var x = sx + (tx - sx) * e + Math.sin(Math.PI * e) * m.sw, yy = sy + (ty - sy) * e;
+      var size = g + (qr.width * 0.42 - g) * e;
+      fctx.globalAlpha = c.o * (1 - 0.25 * e);
+      fctx.fillStyle = e > 0.85 ? (q.style.getPropertyValue('--c') || c.c) : c.c;
+      fctx.fillRect(x - size / 2, yy - size / 2, size, size);
+    }
+    fctx.globalAlpha = 1;
+    return true;
+  }
+  if (flyOn) window.addEventListener('resize', function () { flyMap = null; });
+
   function update() {
     ticking = false; nav.classList.toggle('solid', window.pageYOffset > 30); mcta.classList.toggle('show', window.pageYOffset > 300 && !inView(heroCta) && !inView(regSec) && viewDone.hidden);
+    if (F.credits && crT) { var cp = Math.min(1, Math.max(0, -crSec.getBoundingClientRect().top / crT)); crRoll.style.setProperty('--cy', (-cp * crT).toFixed(1) + 'px'); }
+    if (flyOn) flyFrame();
+    if (F.board) {
+      var mid = window.innerHeight * (window.innerWidth <= 640 ? 0.62 : 0.55), ai = 0;
+      for (var bi = 0; bi < bdRows.length; bi++) if (bdRows[bi].getBoundingClientRect().top < mid) ai = bi;
+      bdSet(ai); return;
+    }
     var r = tline.getBoundingClientRect(), mark = window.innerHeight * 0.62, tp = reduce ? 1 : Math.min(1, Math.max(0, (mark - r.top) / r.height));
     tline.style.setProperty('--tp', tp.toFixed(4)); tline.style.setProperty('--th', tp > 0 && tp < 1 ? 1 : 0);
     var reach = r.top + tp * r.height;
@@ -739,10 +1097,75 @@ html, body { background: #080a14; color-scheme: dark; }
   function yshow(t) { $$('i', yrow).forEach(function (q) { q.classList.toggle('act', q === t); }); ycur.textContent = t ? t.getAttribute('data-y') : ydef; }
   yrow.addEventListener('pointerover', function (e) { if (e.target.tagName === 'I') yshow(e.target); });
   yrow.addEventListener('pointerleave', function () { yshow(null); });
-  if ('IntersectionObserver' in window && !reduce) {
+  if (flyOn) { /* зажигается в flyFrame */ } else if ('IntersectionObserver' in window && !reduce) {
     var yio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { years.classList.add('on'); yio.disconnect(); } }, { threshold: 0.5 });
     yio.observe(years);
   } else years.classList.add('on');
+
+  /* 3. плёнка */
+  if (F.film) (function () {
+    var strip = document.getElementById('ab36-filmstrip'), track = document.getElementById('ab36-ftrack'), list = CONFIG.film || [];
+    var html = '';
+    for (var rep = 0; rep < 2; rep++) list.forEach(function (f, i) {
+      var n = (i + 1 < 10 ? '0' : '') + (i + 1);
+      html += '<figure class="fr" style="--ar:' + (f.ar || '4/3') + '" data-i="' + i + '"' + (rep ? ' aria-hidden="true"' : '') + '><span class="fr-ed">AIESEC 36 ▸ ' + n + 'A</span><div class="fr-in"><img src="' + CONFIG.imageBase + f.src + '" alt="' + (f.cap ? f.cap : 'AIESEC in Almaty') + '" loading="lazy" decoding="async" draggable="false"></div>' + (f.cap ? '<figcaption class="fr-cap">' + f.cap + '</figcaption>' : '') + '</figure>';
+    });
+    track.innerHTML = html;
+    var off = 0, vel = 0, base = reduce ? 0 : -28, hover = false, drag = null, last = 0, live = false, half = 0;
+    function measure() { half = track.scrollWidth / 2; }
+    function wrap() { if (!half) measure(); if (half) { while (off <= -half) off += half; while (off > 0) off -= half; } }
+    function frame(now) {
+      var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+      if (!drag) { var goal = hover ? base * 0.25 : base; vel += (goal - vel) * Math.min(1, dt * 2.5); off += vel * dt; }
+      wrap(); track.style.transform = 'translate3d(' + off.toFixed(1) + 'px,0,0)';
+      if (live) requestAnimationFrame(frame); else last = 0;
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var was = live; live = es[0].isIntersecting; if (live && !was) requestAnimationFrame(frame); }).observe(strip);
+    else { live = true; requestAnimationFrame(frame); }
+    window.addEventListener('resize', measure);
+    strip.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+    strip.addEventListener('pointerleave', function () { hover = false; });
+    strip.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, o: off, t: performance.now(), moved: 0, id: e.pointerId, lx: e.clientX, lt: performance.now(), v: 0 }; });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x; drag.moved = Math.max(drag.moved, Math.abs(dx));
+      if (drag.moved > 6 && !strip.classList.contains('drag')) { strip.classList.add('drag'); try { strip.setPointerCapture(e.pointerId); } catch (er) {} }
+      var nt = performance.now(); drag.v = (e.clientX - drag.lx) / Math.max(1, nt - drag.lt) * 1000; drag.lx = e.clientX; drag.lt = nt;
+      off = drag.o + dx;
+    });
+    function endDrag(e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      var d = drag; drag = null; strip.classList.remove('drag');
+      if (d.moved > 6) vel = Math.max(-1600, Math.min(1600, d.v));
+      else if (e && e.type === 'pointerup') { var fr = e.target.closest ? e.target.closest('.fr') : null; if (fr) openBox(list[+fr.getAttribute('data-i')]); }
+    }
+    window.addEventListener('pointerup', endDrag); window.addEventListener('pointercancel', endDrag);
+    strip.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); off -= e.deltaX; } }, { passive: false });
+    function openBox(f) {
+      if (!f) return;
+      var b = document.createElement('div'); b.className = 'lbox'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Фото');
+      b.innerHTML = '<img src="' + CONFIG.imageBase + f.src + '" alt="">' + (f.cap ? '<p>' + f.cap + '</p>' : '');
+      function close() { b.remove(); document.removeEventListener('keydown', esc); }
+      function esc(ev) { if (ev.key === 'Escape') close(); }
+      b.addEventListener('click', close); document.addEventListener('keydown', esc); root.appendChild(b);
+    }
+  })();
+
+  /* 7. бегущая строка от прокрутки */
+  if (F.marqueeSpeed && !reduce) (function () {
+    var mqEl = $('.mq'), band = $('.marquee'), mx = 0, mv = -40, lastY = window.pageYOffset, lt = 0, on = false, boost = 0;
+    root.classList.add('mq-js');
+    window.addEventListener('scroll', function () { var y = window.pageYOffset; boost += (y - lastY); lastY = y; }, { passive: true });
+    function fr(now) {
+      var dt = Math.min(0.05, (now - (lt || now)) / 1000); lt = now;
+      var goal = -40 - boost * 6; boost *= 0.85; mv += (goal - mv) * Math.min(1, dt * 6);
+      var w = mqEl.scrollWidth / 2; mx += mv * dt; if (w) { while (mx <= -w) mx += w; while (mx > 0) mx -= w; }
+      mqEl.style.transform = 'translate3d(' + mx.toFixed(1) + 'px,0,0)';
+      if (on) requestAnimationFrame(fr); else lt = 0;
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var was = on; on = es[0].isIntersecting; if (on && !was) requestAnimationFrame(fr); }).observe(band);
+    else { on = true; requestAnimationFrame(fr); }
+  })();
 
   /* защитный узор на билете */
   (function () {
@@ -777,9 +1200,56 @@ html, body { background: #080a14; color-scheme: dark; }
     document.getElementById('ab36-p-no').textContent = '№ ' + g.no;
     document.getElementById('ab36-p-bars').innerHTML = bars(g.code);
     viewForm.hidden = true; viewDone.hidden = false;
-    if (fresh && !reduce) { pass.classList.remove('pop'); void pass.offsetWidth; pass.classList.add('pop'); }
+    if (fresh && !reduce) { pass.classList.remove('pop', 'torn'); void pass.offsetWidth; pass.classList.add('pop'); }
+    if (fresh && !reduce && F.ticketMoment) ticketMoment(g.code);
     if (fresh) setTimeout(function () { document.getElementById('ab36-done-title').focus({ preventScroll: true }); }, 50);
   }
+  function ticketMoment(code) {
+    var codeEl = document.getElementById('ab36-p-code'), seal = $('.p-seal'), stub = $('.p-stub'), A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    pass.classList.remove('torn');
+    var shown = code.split('').map(function (ch) { return ch === '-' ? '-' : '·'; });
+    codeEl.textContent = shown.join('');
+    code.split('').forEach(function (ch, i) {
+      if (ch === '-') return;
+      var k = 0, iv = setInterval(function () {
+        shown[i] = ++k > 7 ? ch : A[(Math.random() * A.length) | 0]; codeEl.textContent = shown.join('');
+        if (k > 7) clearInterval(iv);
+      }, 45 + i * 6);
+    });
+    setTimeout(function () { seal.classList.remove('stamp'); void seal.offsetWidth; seal.classList.add('stamp'); }, 900);
+    setTimeout(function () {
+      pass.style.setProperty('--sh', stub.offsetHeight + 'px'); pass.classList.add('torn');
+      var r = stub.getBoundingClientRect(), cols = ['#037ef3', '#2a4fd6', '#5b4bc4', '#8a6fd8', '#cbb07a', '#ead7a8', '#f1ede4'];
+      for (var n = 0; n < 46; n++) {
+        var b = document.createElement('i'); b.className = 'burst'; b.style.background = cols[n % cols.length];
+        var x0 = r.left + Math.random() * r.width, y0 = r.top; b.style.left = x0 + 'px'; b.style.top = y0 + 'px';
+        var dx = (Math.random() - 0.5) * 360, up = -80 - Math.random() * 220, rot = (Math.random() - 0.5) * 540, sz = 0.5 + Math.random();
+        root.appendChild(b);
+        var an = b.animate([
+          { transform: 'translate(0,0) rotate(0) scale(' + sz + ')', opacity: 1 },
+          { transform: 'translate(' + dx * 0.6 + 'px,' + up + 'px) rotate(' + rot / 2 + 'deg) scale(' + sz + ')', opacity: 1, offset: 0.45 },
+          { transform: 'translate(' + dx + 'px,' + (up + 320) + 'px) rotate(' + rot + 'deg) scale(' + sz * 0.6 + ')', opacity: 0 }
+        ], { duration: 1300 + Math.random() * 700, easing: 'cubic-bezier(.2,.7,.4,1)' });
+        an.onfinish = (function (el) { return function () { el.remove(); }; })(b);
+      }
+    }, 1500);
+  }
+
+  /* предпросмотр без Tilda: своё окно регистрации */
+  var pv = document.getElementById('ab36-pv'), pvForm = document.getElementById('ab36-pv-form');
+  function pvOpen() { pv.hidden = false; setTimeout(function () { pvForm.pvName.focus(); }, 30); }
+  function pvClose() { pv.hidden = true; }
+  document.getElementById('ab36-pv-x').addEventListener('click', pvClose);
+  pv.addEventListener('click', function (e) { if (e.target === pv) pvClose(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pv.hidden) pvClose(); });
+  pvForm.pvName.addEventListener('input', function () { setName(pvForm.pvName.value); });
+  pvForm.addEventListener('submit', function (e) {
+    e.preventDefault(); pvClose();
+    var g = { name: pvForm.pvName.value.trim() || 'Гость', code: pending.code, no: pending.no };
+    if (!inView(regSec)) scrollToEl(regSec);
+    setTimeout(function () { store.set('ab36-guest', g); showTicket(g, true); pending = newPending(); }, inView(regSec) ? 0 : 700);
+  });
+
   $$('.js-reg').forEach(function (a) {
     a.setAttribute('href', CONFIG.popup);
     a.addEventListener('click', function (e) {
@@ -790,7 +1260,7 @@ html, body { background: #080a14; color-scheme: dark; }
       }
       if (hasTildaPopup()) return; // Tilda откроет попап сама
       e.preventDefault();
-      if (!inView(regSec)) scrollToEl(regSec);
+      pvOpen();
     });
   });
   document.addEventListener('input', function (e) { var t = e.target; if (t && t.name === CONFIG.nameField && !root.contains(t)) setName(t.value); }, true);
