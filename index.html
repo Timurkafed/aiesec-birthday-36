@@ -790,8 +790,9 @@ html, body { background: #080a14; color-scheme: dark; }
       carpet:        true   // красная дорожка, ведущая к рамке регистрации
     },
 
-    /* Плёнка. На Tilda укажите полную ссылку на папку с фото (см. README). */
-    imageBase: 'images/film/',
+    /* Плёнка: фото берутся по ссылке из GitHub (через jsDelivr). Если ссылка не открылась, берутся из папки рядом со страницей. */
+    imageBase: 'https://cdn.jsdelivr.net/gh/Timurkafed/aiesec-birthday-36@main/images/film/',
+    imageFallback: 'images/film/',
     film: [
       { src: '01.webp', cap: '90-е' },
       { src: '02.webp', cap: '90-е' },
@@ -1123,6 +1124,9 @@ html, body { background: #080a14; color-scheme: dark; }
       html += '<figure class="fr" style="--ar:' + (f.ar || '4/3') + '" data-i="' + i + '"' + (rep ? ' aria-hidden="true"' : '') + '><span class="fr-ed">AIESEC 36 ▸ ' + n + 'A</span><div class="fr-in"><img src="' + CONFIG.imageBase + f.src + '" alt="' + (f.cap ? f.cap : 'AIESEC in Almaty') + '" loading="lazy" decoding="async" draggable="false"></div>' + (f.cap ? '<figcaption class="fr-cap">' + f.cap + '</figcaption>' : '') + '</figure>';
     });
     track.innerHTML = html;
+    $$('img', track).forEach(function (im) {
+      im.addEventListener('error', function () { if (CONFIG.imageFallback && im.src.indexOf(CONFIG.imageBase) === 0) im.src = CONFIG.imageFallback + im.src.slice(CONFIG.imageBase.length); });
+    });
     var off = 0, vel = 0, base = reduce ? 0 : -28, hover = false, drag = null, last = 0, live = false, half = 0;
     function measure() { half = track.scrollWidth / 2; }
     function wrap() { if (!half) measure(); if (half) { while (off <= -half) off += half; while (off > 0) off -= half; } }
@@ -1149,14 +1153,14 @@ html, body { background: #080a14; color-scheme: dark; }
       if (!drag || (e && e.pointerId !== drag.id)) return;
       var d = drag; drag = null; strip.classList.remove('drag');
       if (d.moved > 6) vel = Math.max(-1600, Math.min(1600, d.v));
-      else if (e && e.type === 'pointerup') { var fr = e.target.closest ? e.target.closest('.fr') : null; if (fr) openBox(list[+fr.getAttribute('data-i')]); }
+      else if (e && e.type === 'pointerup') { var fr = e.target.closest ? e.target.closest('.fr') : null; if (fr) openBox(list[+fr.getAttribute('data-i')], fr.querySelector('img').currentSrc); }
     }
     window.addEventListener('pointerup', endDrag); window.addEventListener('pointercancel', endDrag);
     strip.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); off -= e.deltaX; } }, { passive: false });
-    function openBox(f) {
+    function openBox(f, url) {
       if (!f) return;
       var b = document.createElement('div'); b.className = 'lbox'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Фото');
-      b.innerHTML = '<img src="' + CONFIG.imageBase + f.src + '" alt="">' + (f.cap ? '<p>' + f.cap + '</p>' : '');
+      b.innerHTML = '<img src="' + (url || CONFIG.imageBase + f.src) + '" alt="">' + (f.cap ? '<p>' + f.cap + '</p>' : '');
       function close() { b.remove(); document.removeEventListener('keydown', esc); }
       function esc(ev) { if (ev.key === 'Escape') close(); }
       b.addEventListener('click', close); document.addEventListener('keydown', esc); root.appendChild(b);

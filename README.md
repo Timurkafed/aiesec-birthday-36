@@ -41,12 +41,12 @@
 
 ## Фото для плёнки на Tilda
 
-Фото лежат в `images/film/`. В Tilda относительные пути не работают, поэтому:
+Фото лежат в `images/film/` этого репозитория, а в коде уже стоят ссылки на них через jsDelivr:
+`https://cdn.jsdelivr.net/gh/Timurkafed/aiesec-birthday-36@main/images/film/01.webp`
 
-1. Загрузите `01.webp … 17.webp` в Tilda (Настройки сайта → Ещё → Файлы) или на любой хостинг.
-2. В `CONFIG.imageBase` укажите общую часть ссылки (например `https://static.tildacdn.com/…/`), а в `CONFIG.film` — имена файлов и подписи.
+Ссылки работают, только пока репозиторий **публичный** (GitHub → Settings → General → Danger Zone → Change visibility → Public). Если ссылка не откроется, страница попробует взять фото из папки `images/film/` рядом с собой.
 
-Если репозиторий публичный, можно взять готовые ссылки: `https://cdn.jsdelivr.net/gh/Timurkafed/aiesec-birthday-36@main/images/film/`.
+Чтобы заменить фото, загрузите новый файл с тем же именем в `images/film/`. jsDelivr обновляет кэш в течение суток.
 
 ## Превью ссылки
 
