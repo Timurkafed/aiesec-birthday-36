@@ -83,6 +83,11 @@ html, body { background: #080a14; color-scheme: dark; }
 .ab36 .nav-links { display: flex; gap: 34px; list-style: none; }
 .ab36 .nav-links a { display: inline-block; padding: 12px 0; font-size: 13.5px; color: var(--ink-2); transition: color .2s; }
 .ab36 .nav-links a:hover { color: var(--ink); }
+.ab36 .burger { display: none; position: relative; width: 44px; height: 44px; margin-left: auto; margin-right: -10px; }
+.ab36 .burger i { position: absolute; left: 12px; right: 12px; height: 1.5px; background: var(--ink); transition: transform .3s var(--ease); }
+.ab36 .burger i:first-child { top: 18px; } .ab36 .burger i:last-child { top: 25px; }
+.ab36 .nav.open .burger i:first-child { transform: translateY(3.5px) rotate(45deg); }
+.ab36 .nav.open .burger i:last-child { transform: translateY(-3.5px) rotate(-45deg); }
 .ab36 .nav .btn { height: 42px; padding: 0 20px; font-size: 13px; }
 
 /* ═════ HERO ═════ */
@@ -314,7 +319,12 @@ html, body { background: #080a14; color-scheme: dark; }
 .ab36 .hand-note { margin-top: 26px; font-family: var(--f-h); font-size: 24px; color: var(--gold-hi); transform: rotate(-2deg); }
 
 @media (max-width: 1024px) {
-  .ab36 .nav-links { display: none; }
+  .ab36 .burger { display: block; }
+  .ab36 .nav .btn { margin-left: 8px; }
+  .ab36 .nav-links { position: fixed; left: 0; right: 0; top: 72px; flex-direction: column; gap: 0; padding: 8px var(--gut) 20px; background: rgba(8, 10, 20, 0.96); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .3s, transform .3s var(--ease), visibility .3s; }
+  .ab36 .nav.open .nav-links { opacity: 1; visibility: visible; transform: none; }
+  .ab36 .nav.open { background: rgba(8, 10, 20, 0.96); }
+  .ab36 .nav-links a { display: block; padding: 16px 0; font-size: 18px; color: var(--ink); border-bottom: 1px solid var(--line); }
     }
 @media (max-width: 860px) {
   .ab36 .about-grid, .ab36 .reg-grid, .ab36 .contacts-grid { grid-template-columns: 1fr; }
@@ -337,6 +347,7 @@ html, body { background: #080a14; color-scheme: dark; }
   .ab36 .reg-in .eyebrow, .ab36 .reg-in .reg-text { padding: 0 6px; }
   .ab36 .nav { height: 62px; }
   .ab36 .nav .btn { display: none; }
+  .ab36 .nav-links { top: 62px; }
   .ab36 .hero { align-items: stretch; padding-top: 140px; }
   .ab36 .hero .wrap { grid-template-columns: 1fr; align-content: end; }
   .ab36 .num { top: 136px; right: 50%; transform: translateX(50%); }
@@ -387,7 +398,8 @@ html, body { background: #080a14; color-scheme: dark; }
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="ab36-orn" width="48" height="20" patternUnits="userSpaceOnUse"><g fill="none" stroke="#cbb07a" stroke-width="1.1" stroke-linecap="round"><path d="M0 18.5 H48"/><path d="M24 18.5 V11 C24 6 27.5 3 32.5 3 C37.5 3 39.5 8 36.5 10.8 C34.5 12.6 31 11.8 31.8 9"/><path d="M24 11 C24 6 20.5 3 15.5 3 C10.5 3 8.5 8 11.5 10.8 C13.5 12.6 17 11.8 16.2 9"/><path d="M0 14 L2.5 16.5 L0 19 M48 14 L45.5 16.5 L48 19"/></g></pattern></defs></svg>
   <nav class="nav" id="ab36-nav" aria-label="Навигация">
     <a href="#ab36-top" class="logo" data-scroll data-logo aria-label="AIESEC Birthday, в начало">AIESEC</a>
-    <ul class="nav-links">
+    <button type="button" class="burger" id="ab36-burger" aria-label="Меню" aria-expanded="false" aria-controls="ab36-links"><i></i><i></i></button>
+    <ul class="nav-links" id="ab36-links">
       <li><a href="#ab36-about" data-scroll>О вечере</a></li>
       <li><a href="#ab36-program" data-scroll>Программа</a></li>
       <li><a href="#ab36-reg" data-scroll>Регистрация</a></li>
@@ -661,6 +673,13 @@ html, body { background: #080a14; color-scheme: dark; }
     var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('drawn'); io.unobserve(en.target); } }); }, { threshold: 0.6 });
     dds.forEach(function (d) { io.observe(d); });
   } else dds.forEach(function (d) { d.classList.add('drawn'); });
+
+  /* мобильное меню */
+  var burger = document.getElementById('ab36-burger'), navEl = document.getElementById('ab36-nav');
+  function menu(open) { navEl.classList.toggle('open', open); burger.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  burger.addEventListener('click', function () { menu(!navEl.classList.contains('open')); });
+  $$('#ab36-links a').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
 
   /* якоря */
   function scrollToEl(t) { window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - 40, behavior: reduce ? 'auto' : 'smooth' }); }
