@@ -466,6 +466,27 @@ html, body { background: #080a14; color-scheme: dark; }
 /* тень от рамки и тёплый свет лампочек на ткани */
 .ab36 .carpet::before { content: ""; position: absolute; z-index: 1; left: 50%; top: calc(var(--cv-tuck, 140px) - 30px); width: min(900px, 90%); height: 110px; transform: translateX(-50%); background: radial-gradient(50% 50% at 50% 30%, rgba(255, 196, 120, 0.22), transparent 70%); mix-blend-mode: screen; }
 .ab36 .carpet::after { content: ""; position: absolute; z-index: 1; left: 50%; top: calc(var(--cv-tuck, 140px) - 6px); width: min(760px, 80%); height: 34px; transform: translateX(-50%); background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, 0.65), transparent 75%); }
+/* ═════════ Попап регистрации Tilda в стиле страницы (CONFIG.features.tildaPopupStyle) ═════════ */
+html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] { background-color: rgba(4, 5, 10, 0.85) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-popup__container { background: radial-gradient(70% 40% at 100% 0%, rgba(124, 92, 230, 0.22), transparent 70%), #0d1024 !important; box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.4), 0 40px 80px rgba(0, 0, 0, 0.6) !important; border-radius: 0 !important; }
+html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-title, html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-descr, html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-text, html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-name, html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-heading { color: #f1ede4 !important; font-family: 'Montserrat', sans-serif !important; }
+html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-title, html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-heading { font-weight: 300 !important; }
+html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-descr { color: rgba(241, 237, 228, 0.7) !important; }
+html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-input-title, html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-input-subtitle { color: rgba(241, 237, 228, 0.55) !important; font-family: 'Montserrat', sans-serif !important; font-size: 13px !important; }
+html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-input, html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-select, html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] textarea.t-input { background: rgba(255, 255, 255, 0.04) !important; color: #f1ede4 !important; border: 0 !important; box-shadow: inset 0 0 0 1px rgba(241, 237, 228, 0.16) !important; border-radius: 0 !important; font-family: 'Montserrat', sans-serif !important; }
+html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-input:focus, html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-select:focus { outline: none !important; box-shadow: inset 0 0 0 1px #cbb07a !important; }
+html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-input::placeholder { color: rgba(241, 237, 228, 0.35) !important; }
+html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-select option { background: #0d1024; color: #f1ede4; }
+html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-submit { background: #c8ae78 !important; color: #0b0d18 !important; border: 0 !important; border-radius: 0 !important; font-family: 'Montserrat', sans-serif !important; font-weight: 500 !important; letter-spacing: 0.05em !important; box-shadow: none !important; }
+html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-submit:hover { background: #ead7a8 !important; }
+html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-checkbox__control, html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-radio__control { color: rgba(241, 237, 228, 0.8) !important; font-family: 'Montserrat', sans-serif !important; }
+html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-checkbox__indicator, html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-radio__indicator { border-color: #cbb07a !important; }
+html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-checkbox__indicator::after { border-color: #0b0d18 !important; }
+html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-checkbox:checked ~ .t-checkbox__indicator { background: #cbb07a !important; }
+html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-popup__close-icon g, html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-popup__close-icon path, html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-popup__close-icon rect { fill: #f1ede4 !important; stroke: #f1ede4 !important; }
+html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] .t-form__successbox { background: rgba(203, 176, 122, 0.12) !important; color: #f1ede4 !important; font-family: 'Montserrat', sans-serif !important; }
+html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] a { color: #ead7a8 !important; }
+
 @media (max-width: 1024px) {
   .ab36 .burger { display: block; }
   .ab36 .nav .btn { margin-left: 8px; }
@@ -777,6 +798,7 @@ html, body { background: #080a14; color-scheme: dark; }
     popup:    '#popup:reg',
     nameField: 'Name',     // переменная поля с именем в форме Tilda
     ticketField: 'Ticket', // необязательное скрытое поле Tilda для номера билета
+    successDelay: 1600,    // сколько мс показывать «Спасибо» Tilda перед тем, как закрыть попап и показать билет
 
     /* Новые блоки. Если что-то не понравилось — поставьте false, и вернётся прежний вид. */
     features: {
@@ -787,7 +809,8 @@ html, body { background: #080a14; color-scheme: dark; }
       ticketMoment:  true,  // 5. анимация билета после регистрации
       flipCountdown: false,  // 7. таймер перекидными цифрами (false — строка текста)
       marqueeSpeed:  true,  // 7. бегущая строка ускоряется и меняет направление от прокрутки
-      carpet:        true   // красная дорожка, ведущая к рамке регистрации
+      carpet:        true,  // красная дорожка, ведущая к рамке регистрации
+      tildaPopupStyle: true  // попап регистрации Tilda в цветах и шрифтах страницы (false — как настроен в Tilda)
     },
 
     /* Плёнка: фото берутся по ссылке из GitHub (через jsDelivr). Если ссылка не открылась, берутся из папки рядом со страницей. */
@@ -828,6 +851,7 @@ html, body { background: #080a14; color-scheme: dark; }
   root.classList.add('js');
   var F = CONFIG.features || {};
   Object.keys(F).forEach(function (k) { root.classList.toggle('f-' + k, !!F[k]); });
+  document.documentElement.classList.toggle('ab36-tp', !!F.tildaPopupStyle);
 
   /* даты */
   var MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
@@ -1285,7 +1309,15 @@ html, body { background: #080a14; color-scheme: dark; }
     var t = e.target, f = t && t.tagName === 'FORM' ? t : (t && t.querySelector ? t.querySelector('form') : null);
     var nameEl = field(f, CONFIG.nameField), tk = field(f, CONFIG.ticketField);
     var g = { name: nameEl && nameEl.value.trim() ? nameEl.value.trim() : 'Гость', code: tk && tk.value ? tk.value : pending.code, no: pending.no };
-    store.set('ab36-guest', g); showTicket(g, true); pending = newPending();
+    store.set('ab36-guest', g); pending = newPending();
+    /* Tilda пару секунд показывает своё «Спасибо», потом закрываем попап и показываем билет */
+    setTimeout(function () {
+      var pop = document.querySelector('[data-tooltip-hook="' + CONFIG.popup + '"]');
+      var close = pop && pop.querySelector('.t-popup__close');
+      if (close && getComputedStyle(pop).display !== 'none') close.click();
+      var far = !inView(regSec); if (far) scrollToEl(regSec);
+      setTimeout(function () { showTicket(g, true); }, far ? 750 : 150);
+    }, CONFIG.successDelay);
   }, true);
   var saved = store.get('ab36-guest');
   if (saved && saved.code) showTicket(saved, false);
