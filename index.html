@@ -800,18 +800,19 @@ html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] a { color: #ead7a8 !import
     ticketField: 'Ticket', // необязательное скрытое поле Tilda для номера билета
     successDelay: 1600,    // сколько мс показывать «Спасибо» Tilda перед тем, как закрыть попап и показать билет
 
-    /* Условные вопросы в форме Tilda.
-       field — переменная поля-выбора (радиокнопки, флажки или список).
+    /* Условные вопросы в форме Tilda. Каждое правило:
+       field — переменная поля-выбора (радиокнопки, флажки или список);
        groups — какой ответ какие поля показывает (переменные полей из Tilda).
-       Поля из всех групп скрыты, пока не выбран нужный ответ. Скрытые поля не обязательны и не отправляют значения.
+       Поля из групп скрыты, пока не выбран нужный ответ. Скрытые поля не обязательны и уходят пустыми.
        Чтобы выключить — поставьте formLogic: null. */
-    formLogic: {
-      field: 'Role',
-      groups: {
-        'Мембер/аламни': ['Years', 'Position'],
-        'Гость/партнёр': ['Company', 'Invited']
-      }
-    },
+    formLogic: [
+      { field: 'Role', groups: {
+        'Аламни':           ['AlumniYears', 'AlumniLC', 'AlumniPosition', 'AlumniNow'],
+        'Current AIESECer': ['MemberFunction', 'MemberPosition', 'MemberSince'],
+        'Партнёр':          ['Company', 'CompanyPosition', 'InvitedBy']
+      } },
+      { field: 'PlusOne', groups: { 'Да': ['GuestName'] } }
+    ],
 
     /* Новые блоки. Если что-то не понравилось — поставьте false, и вернётся прежний вид. */
     features: {
@@ -1319,10 +1320,11 @@ html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] a { color: #ead7a8 !import
   document.addEventListener('input', function (e) { var t = e.target; if (t && t.name === CONFIG.nameField && !root.contains(t)) setName(t.value); }, true);
   /* условные вопросы в форме Tilda */
   (function () {
-    var L = CONFIG.formLogic; if (!L || !L.field || !L.groups) return;
+    var rules = CONFIG.formLogic; if (!rules) return;
+    if (!Array.isArray(rules)) rules = [rules];
+    rules = rules.filter(function (L) { return L && L.field && L.groups; }); if (!rules.length) return;
     var norm = function (v) { return String(v || '').trim().toLowerCase(); };
-    var all = []; Object.keys(L.groups).forEach(function (k) { L.groups[k].forEach(function (n) { if (all.indexOf(n) < 0) all.push(n); }); });
-    function chosen(form) {
+    function chosen(form, L) {
       var out = [];
       Array.prototype.forEach.call(form.querySelectorAll('[name="' + L.field + '"]'), function (el) {
         if (el.tagName === 'SELECT') out.push(el.value);
@@ -1332,10 +1334,14 @@ html.ab36-tp .t-popup[data-tooltip-hook="#popup:reg"] a { color: #ead7a8 !import
       return out.map(norm);
     }
     function groupOf(el) { return el.closest('.t-input-group') || el.closest('.t-input-block') || el.parentNode; }
-    function apply(form) {
-      if (!form || !form.querySelector('[name="' + L.field + '"]')) return;
-      var sel = chosen(form), show = [];
-      Object.keys(L.groups).forEach(function (k) { if (sel.indexOf(norm(k)) >= 0) show = show.concat(L.groups[k]); });
+    function apply(form) { if (form) rules.forEach(function (L) { applyRule(form, L); }); }
+    function applyRule(form, L) {
+      if (!form.querySelector('[name="' + L.field + '"]')) return;
+      var sel = chosen(form, L), show = [], all = [];
+      Object.keys(L.groups).forEach(function (k) {
+        L.groups[k].forEach(function (n) { if (all.indexOf(n) < 0) all.push(n); });
+        if (sel.indexOf(norm(k)) >= 0) show = show.concat(L.groups[k]);
+      });
       all.forEach(function (n) {
         var els = form.querySelectorAll('[name="' + n + '"]'); if (!els.length) return;
         var on = show.indexOf(n) >= 0, g = groupOf(els[0]);
