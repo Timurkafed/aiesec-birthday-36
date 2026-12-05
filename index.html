@@ -143,7 +143,7 @@ html, body { background: #080a14; color-scheme: dark; }
 @keyframes ab36-draw { to { stroke-dashoffset: 0; } }
 .ab36 .title .s { position: relative; display: inline-block; }
 .ab36 .dd-star { right: -0.42em; top: 0.02em; width: 0.36em; height: 0.36em; }
-.ab36 .hand { position: relative; font-family: var(--f-h); font-weight: 500; font-size: 25px; line-height: 1.1; color: var(--gold-hi); transform: rotate(-3deg); margin-right: 64px; }
+.ab36 .hand { position: relative; font-family: var(--f-s); font-weight: 400; font-size: 36px; line-height: 1; color: var(--gold-hi); transform: rotate(-3deg); margin-right: 64px; }
 .ab36 .dd-arrow { right: -62px; top: 12px; width: 56px; height: 56px; }
 .ab36 .ul { position: relative; white-space: nowrap; color: var(--ink); }
 .ab36 .dd-ul { left: -4%; bottom: -0.5em; width: 108%; height: 0.6em; stroke-width: 1.6; }
@@ -347,26 +347,26 @@ html, body { background: #080a14; color-scheme: dark; }
 
 /* ── 1. программа-табло ── */
 .ab36 .board { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 32px clamp(40px, 6vw, 96px); align-items: start; margin-top: clamp(48px, 6vw, 80px); }
-.ab36 .bd-panel { position: sticky; top: calc(50vh - 170px); padding: clamp(28px, 3vw, 40px); background: radial-gradient(80% 70% at 50% 0%, rgba(3, 126, 243, 0.14), transparent 70%), #0b0e1e; box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.35), 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
+.ab36 .bd-panel { position: sticky; top: calc(50vh - 120px); justify-self: start; width: min(100%, 440px); padding: 26px 30px 28px; background: radial-gradient(80% 70% at 50% 0%, rgba(3, 126, 243, 0.14), transparent 70%), #0b0e1e; box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.35), 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
 .ab36 .bd-top { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-3); }
 .ab36 .bd-top b { font-weight: 500; color: var(--gold); }
 .ab36 .bd-live { display: inline-flex; align-items: center; gap: 8px; }
 .ab36 .bd-live::before { content: ""; width: 7px; height: 7px; background: #ff5a4f; box-shadow: 0 0 10px #ff5a4f; animation: ab36-rec 1.4s steps(1) infinite; }
 @keyframes ab36-rec { 50% { opacity: 0.2; } }
-.ab36 .bd-clock { margin: 26px 0 22px; font-size: clamp(64px, 7.4vw, 118px); white-space: nowrap; }
+.ab36 .bd-clock { margin: 18px 0 14px; font-size: clamp(52px, 5.4vw, 84px); white-space: nowrap; }
 .ab36 .bd-scene small { display: block; font-size: 11.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
-.ab36 .bd-scene span { display: block; margin-top: 8px; min-height: 1.25em; font-size: clamp(22px, 2.2vw, 30px); font-weight: 400; line-height: 1.25; }
+.ab36 .bd-scene span { display: block; margin-top: 0; min-height: 1.25em; font-size: clamp(20px, 1.9vw, 26px); font-weight: 400; line-height: 1.25; }
 .ab36 .bd-scene span.in { animation: ab36-bdt .5s var(--ease) both; }
 @keyframes ab36-bdt { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
 .ab36 .bd-list { list-style: none; border-top: 1px solid var(--line); }
-.ab36 .bd-list li { position: relative; display: grid; grid-template-columns: 82px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 22px 0 22px 22px; border-bottom: 1px solid var(--line); cursor: pointer; opacity: 0.5; transition: opacity .4s, background-color .4s; }
+.ab36 .bd-list li { position: relative; display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 16px 0 16px 22px; border-bottom: 1px solid var(--line); cursor: pointer; opacity: 0.5; transition: opacity .4s, background-color .4s; }
 .ab36 .bd-list li::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; background: var(--line); transition: background-color .3s, box-shadow .3s; }
 .ab36 .bd-list li.past { opacity: 0.32; }
 .ab36 .bd-list li.on { opacity: 1; background: linear-gradient(90deg, rgba(234, 215, 168, 0.07), transparent 75%); }
 .ab36 .bd-list li.on::before { background: var(--gold-hi); box-shadow: 0 0 12px rgba(234, 215, 168, 0.8); }
 .ab36 .bd-list li:hover { opacity: 1; }
-.ab36 .bd-list time { font-size: 18px; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--gold-hi); }
-.ab36 .bd-list span { font-size: 18px; font-weight: 500; }
+.ab36 .bd-list time { font-size: 17px; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--gold-hi); }
+.ab36 .bd-list span { font-size: 17px; font-weight: 500; }
 .ab36 .bd-list em { font-style: normal; font-size: 11px; letter-spacing: 0.2em; color: var(--ink-3); }
 
 /* ── 2. финал-титры ── */
@@ -468,11 +468,13 @@ html, body { background: #080a14; color-scheme: dark; }
       }
 @media (max-width: 640px) {
   .ab36 .board { grid-template-columns: 1fr; gap: 20px; }
-  .ab36 .bd-panel { top: 70px; z-index: 5; padding: 18px 18px 16px; }
-  .ab36 .bd-clock { margin: 14px 0 12px; font-size: 54px; }
-  .ab36 .bd-scene span { font-size: 20px; }
-  .ab36 .bd-list li { grid-template-columns: 64px minmax(0, 1fr) auto; padding: 18px 0 18px 20px; }
-  .ab36 .bd-list time, .ab36 .bd-list span { font-size: 16px; }
+  .ab36 .bd-panel { top: 70px; z-index: 5; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 14px; }
+  .ab36 .bd-clock { grid-column: 1; grid-row: 1 / 3; margin: 0; font-size: 36px; }
+  .ab36 .bd-top, .ab36 .bd-scene { grid-column: 2; }
+  .ab36 .bd-top { font-size: 9.5px; letter-spacing: 0.18em; align-self: end; }
+  .ab36 .bd-scene span { margin-top: 4px; font-size: 17px; align-self: start; }
+  .ab36 .bd-list li { grid-template-columns: 58px minmax(0, 1fr); gap: 12px; padding: 13px 0 13px 18px; }
+  .ab36 .bd-list time, .ab36 .bd-list span { font-size: 15.5px; }
   .ab36 .cr-list > div { grid-template-columns: 1fr; gap: 8px; }
   .ab36 .cr-list dt, .ab36 .cr-list dd { text-align: center; }
   .ab36 .cr-list dd a { margin: 0 auto; }
@@ -494,7 +496,7 @@ html, body { background: #080a14; color-scheme: dark; }
   .ab36 .num { top: 136px; right: 50%; transform: translateX(50%); }
   .ab36.n-script .num { transform: translateX(50%) rotate(-4deg); }
   .ab36.n-mosaic .num { font-size: 58vw; }
-  .ab36 .hand { margin-right: 0; align-self: flex-start; font-size: 23px; }
+  .ab36 .hand { margin-right: 0; align-self: flex-start; font-size: 32px; }
   .ab36 .dd-arrow { display: none; }
   .ab36 .p-seal { width: 74px; height: 74px; right: 20px; top: 96px; }
   .ab36 .p-grid { grid-template-columns: 1fr 1fr; }
@@ -581,7 +583,7 @@ html, body { background: #080a14; color-scheme: dark; }
     </div>
   </header>
 
-  <div class="marquee" aria-hidden="true"><div class="bulbs"></div><div class="mq"><span>Премьера вечера</span><span>AIESEC Birthday</span><span>36 лет AIESEC in Almaty</span><span>19 декабря · 17:30</span><span>Дресс-код Голливуд</span><span>Вход 2 500 ₸ · можно с +1</span><span>Премьера вечера</span><span>AIESEC Birthday</span><span>36 лет AIESEC in Almaty</span><span>19 декабря · 17:30</span><span>Дресс-код Голливуд</span><span>Вход 2 500 ₸ · можно с +1</span></div><div class="bulbs"></div></div>
+  <div class="marquee" aria-hidden="true"><div class="bulbs"></div><div class="mq"><span>Премьера вечера</span><span>AIESEC Birthday</span><span>36 лет AIESEC in Almaty</span><span>19 декабря · 17:30</span><span>Дресс-код Голливуд</span><span>Вход 2 500 ₸ · +1 гость</span><span>Премьера вечера</span><span>AIESEC Birthday</span><span>36 лет AIESEC in Almaty</span><span>19 декабря · 17:30</span><span>Дресс-код Голливуд</span><span>Вход 2 500 ₸ · +1 гость</span></div><div class="bulbs"></div></div>
 
   <section class="sec" id="ab36-about" aria-labelledby="ab36-about-h">
     <div class="wrap">
@@ -630,9 +632,9 @@ html, body { background: #080a14; color-scheme: dark; }
       </div>
       <div class="board" id="ab36-board">
         <div class="bd-panel" aria-live="polite">
-          <div class="bd-top"><span class="bd-live">Сейчас на сцене</span><b id="ab36-bd-no">01 / 12</b></div>
+          <div class="bd-top"><span class="bd-live">Сейчас на сцене</span></div>
           <div class="bd-clock" id="ab36-bd-clock" aria-hidden="true"></div>
-          <p class="bd-scene"><small id="ab36-bd-sc">Сцена 01</small><span id="ab36-bd-title">Сбор гостей</span></p>
+          <p class="bd-scene"><span id="ab36-bd-title">Сбор гостей</span></p>
         </div>
         <ol class="bd-list" id="ab36-bd-list"></ol>
       </div>
@@ -648,7 +650,6 @@ html, body { background: #080a14; color-scheme: dark; }
           <p class="lead">Заполните короткую форму. Пока вы вводите имя, оно появляется на билете, а после отправки билет получит номер — по нему мы отметим вас на входе.</p>
           <div class="reg-actions">
             <a href="#popup:reg" class="btn btn--fill js-reg" id="ab36-reg-cta">Зарегистрироваться</a>
-            <p class="reg-price">Вход <b data-ab="price">—</b>, <span class="plus"><span data-ab="plusOne">—</span><svg class="dd dd-circle" viewBox="0 0 200 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 30 C 6 14, 60 4, 120 5 C 182 6, 202 22, 180 36 C 150 50, 40 50, 12 36 C 2 28, 22 12, 62 8"/></svg></span></p>
           </div>
         </div>
         <div class="done" id="ab36-view-done" hidden>
@@ -746,7 +747,7 @@ html, body { background: #080a14; color-scheme: dark; }
     city:     'Алматы',
     dress:    'Голливуд',
     price:    '2 500 ₸',
-    plusOne:  'можно прийти с +1',
+    plusOne:  '+1 гость',
     numStyle: 'mosaic',    // вид цифр «36»: 'mosaic' | 'thin' | 'gold' | 'didone' | 'script'
     numPicker: false,      // временный переключатель вида «36» на первом экране — выключить после выбора
     logo:     '',          // ссылка на официальный логотип AIESEC (белый SVG/PNG). Пусто = надпись
@@ -757,9 +758,9 @@ html, body { background: #080a14; color-scheme: dark; }
     /* Новые блоки. Если что-то не понравилось — поставьте false, и вернётся прежний вид. */
     features: {
       board:         true,  // 1. программа-табло с перекидными цифрами (false — лента времени с линией)
-      credits:       true,  // 2. финал-титры (false — блок «Остались вопросы?» и «До встречи на премьере»)
+      credits:       false,  // 2. финал-титры (false — блок «Остались вопросы?» и «До встречи на премьере»)
       film:          true,  // 3. плёнка с фото (false — без неё)
-      pixelFly:      true,  // 4. пиксели «36» перелетают в ряд «36 лет» при прокрутке
+      pixelFly:      false,  // 4. пиксели «36» перелетают в ряд «36 лет» при прокрутке
       ticketMoment:  true,  // 5. анимация билета после регистрации
       flipCountdown: true,  // 7. таймер перекидными цифрами (false — строка текста)
       marqueeSpeed:  true   // 7. бегущая строка ускоряется и меняет направление от прокрутки
@@ -971,7 +972,7 @@ html, body { background: #080a14; color-scheme: dark; }
     tls.forEach(function (li, i) {
       var t = li.querySelector('.tl-time').textContent.trim(), h = li.querySelector('h3').textContent.trim();
       var row = document.createElement('li');
-      row.innerHTML = '<time>' + t + '</time><span>' + h + '</span><em>' + (i < 9 ? '0' : '') + (i + 1) + '</em>';
+      row.innerHTML = '<time>' + t + '</time><span>' + h + '</span>';
       row._t = t; row._h = h;
       row.addEventListener('click', function () { window.scrollTo({ top: row.getBoundingClientRect().top + window.pageYOffset - window.innerHeight * 0.5 + 30, behavior: reduce ? 'auto' : 'smooth' }); });
       bdList.appendChild(row); bdRows.push(row);
@@ -986,8 +987,6 @@ html, body { background: #080a14; color-scheme: dark; }
     var r = bdRows[i], t = r._t;
     bdRows.forEach(function (x, k) { x.classList.toggle('on', k === i); x.classList.toggle('past', k < i); });
     flapTo(bdCells[0], t[0]); flapTo(bdCells[1], t[1]); flapTo(bdCells[2], t[3]); flapTo(bdCells[3], t[4]);
-    document.getElementById('ab36-bd-no').textContent = (i < 9 ? '0' : '') + (i + 1) + ' / ' + bdRows.length;
-    document.getElementById('ab36-bd-sc').textContent = 'Сцена ' + (i < 9 ? '0' : '') + (i + 1);
     bdTitle.textContent = r._h; bdTitle.classList.remove('in'); void bdTitle.offsetWidth; bdTitle.classList.add('in');
   }
 
