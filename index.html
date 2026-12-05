@@ -932,17 +932,6 @@ html, body { background: #080a14; color-scheme: dark; }
     e.classList.remove('go'); void e.offsetWidth; e.classList.add('go');
     clearTimeout(e._t); e._t = setTimeout(function () { q[1].textContent = v; q[2].textContent = v; e.classList.remove('go'); }, 2 * (e._fd || 160) + 20);
   }
-  function flapTo(e, v) { /* табло: перещёлкивает через промежуточные цифры */
-    e._goal = v; if (e._run) return;
-    if (reduce) { flapSet(e, v); return; }
-    e._run = true; e._fd = 70; e.style.setProperty('--fd', '70ms');
-    (function step() {
-      if (e._v === e._goal) { e._run = false; return; }
-      var c = parseInt(e._v, 10), g = parseInt(e._goal, 10);
-      flapSet(e, isNaN(c) || isNaN(g) ? e._goal : String((c + 1) % 10));
-      setTimeout(step, 150);
-    })();
-  }
   if (F.flipCountdown) {
     var fcd = document.getElementById('ab36-fcd'), fparts = [];
     [['d', 'дней'], ['h', 'часов'], ['m', 'минут'], ['s', 'секунд']].forEach(function (u, gi) {
@@ -978,15 +967,15 @@ html, body { background: #080a14; color-scheme: dark; }
       bdList.appendChild(row); bdRows.push(row);
     });
     var t0 = bdRows[0]._t;
-    [0, 1].forEach(function (k) { var f = flapEl(t0[k]); bdClock.appendChild(f); bdCells.push(f); });
+    [0, 1].forEach(function (k) { var f = flapEl(t0[k]); f._fd = 130; f.style.setProperty('--fd', '130ms'); bdClock.appendChild(f); bdCells.push(f); });
     var sep = document.createElement('span'); sep.className = 'flap-sep'; sep.textContent = ':'; bdClock.appendChild(sep);
-    [3, 4].forEach(function (k) { var f = flapEl(t0[k]); bdClock.appendChild(f); bdCells.push(f); });
+    [3, 4].forEach(function (k) { var f = flapEl(t0[k]); f._fd = 130; f.style.setProperty('--fd', '130ms'); bdClock.appendChild(f); bdCells.push(f); });
   }
   function bdSet(i) {
     if (i === bdCur) return; bdCur = i;
     var r = bdRows[i], t = r._t;
     bdRows.forEach(function (x, k) { x.classList.toggle('on', k === i); x.classList.toggle('past', k < i); });
-    flapTo(bdCells[0], t[0]); flapTo(bdCells[1], t[1]); flapTo(bdCells[2], t[3]); flapTo(bdCells[3], t[4]);
+    [t[0], t[1], t[3], t[4]].forEach(function (d, k) { flapSet(bdCells[k], d); }); /* сразу нужная цифра — без промежуточных */
     bdTitle.textContent = r._h; bdTitle.classList.remove('in'); void bdTitle.offsetWidth; bdTitle.classList.add('in');
   }
 
