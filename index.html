@@ -185,7 +185,6 @@ html, body { background: #080a14; color-scheme: dark; }
 .ab36 .p-k { display: block; font-size: 12px; color: var(--ink-3); }
 .ab36 .p-v { display: block; margin-top: 4px; font-size: 15px; font-weight: 500; }
 .ab36 .p-name .p-v { font-size: 26px; font-weight: 400; line-height: 1.2; overflow-wrap: anywhere; min-height: 1.2em; transition: opacity .2s; }
-.ab36 .p-name .p-v.ph { opacity: 0.35; }
 .ab36 .p-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 14px; margin-top: 20px; }
 .ab36 .pass .orn { margin: -8px 0 18px; opacity: 0.75; }
 .ab36 .p-seal { position: absolute; right: 30px; top: 104px; width: 88px; height: 88px; border-radius: 50%; color: #17132e; background: conic-gradient(from var(--ang, 0deg), #ecd9a4, #b6cdfa, #cdb3ff, #f5e3b5, #a6e6d8, #ecd9a4); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.4); transform: rotate(-8deg); }
@@ -544,7 +543,7 @@ html.ab36-tp .ab36p.t-popup .t-popup__container { border-top: 3px solid transpar
     </div>
   </header>
 
-  <div class="marquee" aria-hidden="true"><div class="bulbs"></div><div class="mq"><span>Премьера вечера</span><span>AIESEC Birthday</span><span>36 лет AIESEC in Almaty</span><span>19 декабря · 17:30</span><span>Дресс-код Голливуд</span><span>Вход 2 500 ₸ · +1 гость</span><span>Премьера вечера</span><span>AIESEC Birthday</span><span>36 лет AIESEC in Almaty</span><span>19 декабря · 17:30</span><span>Дресс-код Голливуд</span><span>Вход 2 500 ₸ · +1 гость</span></div><div class="bulbs"></div></div>
+  <div class="marquee" aria-hidden="true"><div class="bulbs"></div><div class="mq"><span>Премьера вечера</span><span>AIESEC Birthday</span><span>36 лет AIESEC in Almaty</span><span>19 декабря · 17:30</span><span>Дресс-код Голливуд</span><span>Премьера вечера</span><span>AIESEC Birthday</span><span>36 лет AIESEC in Almaty</span><span>19 декабря · 17:30</span><span>Дресс-код Голливуд</span></div><div class="bulbs"></div></div>
 
   <section class="sec" id="ab36-about" aria-labelledby="ab36-about-h">
     <div class="wrap">
@@ -629,13 +628,12 @@ html.ab36-tp .ab36p.t-popup .t-popup__container { border-top: 3px solid transpar
           <div class="p-seal" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="ab36-ring" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width=".7"/><circle cx="50" cy="50" r="28" fill="none" stroke="currentColor" stroke-width=".7"/><text font-size="8" font-weight="600" fill="currentColor" style="font-family:Montserrat,sans-serif"><textPath href="#ab36-ring" textLength="236" lengthAdjust="spacing">AIESEC IN ALMATY · 1990 — 2026 ·</textPath></text><text x="50" y="60" text-anchor="middle" font-size="27" fill="currentColor" style="font-family:'Bodoni Moda',serif">36</text></svg></div>
           <div class="p-top"><span>Гостевой билет</span><span id="ab36-p-no">№ —</span></div>
           <p class="p-title"><b data-logo>AIESEC</b><i>Birthday</i></p>
-          <div class="p-name"><span class="p-k">Гость</span><span class="p-v ph" id="ab36-p-name">Ваше имя</span></div>
+          <div class="p-name"><span class="p-k">Имя</span><span class="p-v" id="ab36-p-name">Гость</span></div>
           <div class="p-grid">
             <div><span class="p-k">Дата</span><span class="p-v" data-ab="date">—</span></div>
             <div><span class="p-k">Время</span><span class="p-v" data-ab="time">—</span></div>
             <div><span class="p-k">Место</span><span class="p-v" data-ab="place">—</span></div>
             <div><span class="p-k">Дресс-код</span><span class="p-v" data-ab="dress">—</span></div>
-            <div><span class="p-k">Вход</span><span class="p-v" data-ab="price">—</span></div>
             <div><span class="p-k">С собой</span><span class="p-v">+1 гость</span></div>
           </div>
           <div class="p-micro" aria-hidden="true">AIESEC IN ALMATY · 36 ЛЕТ · AIESEC BIRTHDAY · ПРЕМЬЕРА ВЕЧЕРА · AIESEC IN ALMATY · 36 ЛЕТ · AIESEC BIRTHDAY</div>
@@ -677,7 +675,6 @@ html.ab36-tp .ab36p.t-popup .t-popup__container { border-top: 3px solid transpar
     place:    'Алматы',
     city:     'Алматы',
     dress:    'Голливуд',
-    price:    '2 500 ₸',
     plusOne:  '+1 гость',
     logo:     '',          // ссылка на официальный логотип AIESEC (белый SVG/PNG). Пусто = надпись
     popup:    '#popup:myform', // ссылка попапа Tilda; её открывает только кнопка в блоке регистрации
@@ -918,7 +915,7 @@ html.ab36-tp .ab36p.t-popup .t-popup__container { border-top: 3px solid transpar
 
   /* гостевой билет */
   var pass = document.getElementById('ab36-pass'), passTilt = document.getElementById('ab36-pass-tilt'), passName = document.getElementById('ab36-p-name');
-  function setName(n) { n = (n || '').trim(); passName.textContent = n || 'Ваше имя'; passName.classList.toggle('ph', !n); }
+  function setName(n) { n = (n || '').trim(); passName.textContent = n || 'Гость'; }
   function bars(code) {
     var x = 0, out = '', s = code.replace(/\W/g, '');
     for (var i = 0; i < s.length * 3 && x < 110; i++) { var c = s.charCodeAt(i % s.length) + i * 7, w = 1 + (c % 3), gap = 1 + ((c >> 2) % 3); if (x + w > 110) break; out += '<rect x="' + x + '" y="0" width="' + w + '" height="34" fill="currentColor"/>'; x += w + gap; }
@@ -1136,7 +1133,7 @@ html.ab36-tp .ab36p.t-popup .t-popup__container { border-top: 3px solid transpar
       x.strokeStyle = 'rgba(203,176,122,.45)'; x.lineWidth = 2; x.strokeRect(tx, ty, tw, th);
       x.fillStyle = 'rgba(241,237,228,.5)'; x.font = '400 26px ' + B; x.fillText('Гостевой билет', tx + 50, ty + 70);
       x.textAlign = 'right'; x.fillText('№ ' + (g.no || ''), tx + tw - 50, ty + 70); x.textAlign = 'left';
-      x.fillText('Гость', tx + 50, ty + 150);
+      x.fillText('Имя', tx + 50, ty + 150);
       var nm = g.name || 'Гость', fs = 60; x.font = '400 ' + fs + 'px ' + B;
       while (x.measureText(nm).width > tw - 100 && fs > 30) { fs -= 2; x.font = '400 ' + fs + 'px ' + B; }
       x.fillStyle = '#f1ede4'; x.fillText(nm, tx + 50, ty + 150 + fs + 10);

@@ -7,7 +7,7 @@
 В объекте `CONFIG` (в `index.html` внизу; в `tilda.html` — `AB36_CONFIG`, он оставлен читаемым):
 
 - `eventStart` — дата и время начала (по ним же считается таймер);
-- `place`, `dress`, `price`, `plusOne` — место, дресс-код, цена, приписка про +1;
+- `place`, `dress`, `plusOne` — место, дресс-код, приписка про +1;
 - `logo` — ссылка на официальный логотип AIESEC (белый SVG/PNG); пусто = надпись.
 
 Контакты (Telegram, WhatsApp) и Instagram — в HTML, секция «Вопросы» и подвал.
