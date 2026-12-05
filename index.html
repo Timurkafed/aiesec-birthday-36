@@ -370,9 +370,9 @@ html, body { background: #080a14; color-scheme: dark; }
 
 /* ── красная дорожка к рамке регистрации ── */
 .ab36:not(.f-carpet) .carpet { display: none; }
-/* на широком экране рамка горизонтальная и дорожка под ней выглядит как подставка — показываем её только там, где рамка высокая, как дверь */
-@media (min-width: 861px) { .ab36 .carpet { display: none; } }
-@media (max-width: 860px) { .ab36.f-carpet #ab36-reg { padding-bottom: 0; } }
+.ab36.f-carpet #ab36-reg { padding-bottom: 0; }
+/* на широком экране дорожка шире и длиннее — уходит от рамки к зрителю */
+@media (min-width: 861px) { .ab36 .carpet { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); --cv-w: min(1180px, 82vw); --cv-h: 330px; --cv-tuck: 120px; --cv-p: 300px; --cv-a: 74deg; } }
 .ab36.f-carpet #ab36-reg .bill { z-index: 1; background-color: var(--bg); }
 /* дорожка уходит под рамку: рамка стоит на ней, а не висит над ней */
 .ab36 .carpet { position: relative; z-index: 0; height: var(--cv-h, 300px); margin-top: calc(-1 * var(--cv-tuck, 120px)); perspective: var(--cv-p, 190px); perspective-origin: 50% 0; pointer-events: none;
