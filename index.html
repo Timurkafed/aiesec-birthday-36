@@ -35,6 +35,8 @@ html, body { background: #080a14; color-scheme: dark; }
   --line: rgba(241, 237, 228, 0.12);
   --gold: #cbb07a;
   --gold-hi: #ead7a8;
+  --carpet: #7d1020;
+  --carpet-hi: #c41e34;
   --blue: #037ef3;
   --f-b: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-s: 'Great Vibes', 'Segoe Script', cursive;
@@ -143,7 +145,9 @@ html, body { background: #080a14; color-scheme: dark; }
 @keyframes ab36-draw { to { stroke-dashoffset: 0; } }
 .ab36 .title .s { position: relative; display: inline-block; }
 .ab36 .dd-star { right: -0.42em; top: 0.02em; width: 0.36em; height: 0.36em; }
-.ab36 .hand { position: relative; font-family: var(--f-s); font-weight: 400; font-size: 36px; line-height: 1; color: var(--gold-hi); transform: rotate(-3deg); margin-right: 64px; }
+.ab36 .hand { position: relative; display: flex; align-items: center; gap: 14px; font-family: var(--f-b); font-weight: 500; font-size: 12px; letter-spacing: 0.26em; text-transform: uppercase; line-height: 1; color: var(--gold-hi); margin-right: 0; }
+.ab36 .hand::before { content: ""; width: 34px; height: 2px; background: var(--carpet-hi); box-shadow: 0 0 10px rgba(196, 30, 52, 0.6); }
+.ab36 .hand .dd-arrow { display: none; }
 .ab36 .dd-arrow { right: -62px; top: 12px; width: 56px; height: 56px; }
 .ab36 .ul { position: relative; white-space: nowrap; color: var(--ink); }
 .ab36 .dd-ul { left: -4%; bottom: -0.5em; width: 108%; height: 0.6em; stroke-width: 1.6; }
@@ -351,7 +355,7 @@ html, body { background: #080a14; color-scheme: dark; }
 .ab36 .bd-top { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-3); }
 .ab36 .bd-top b { font-weight: 500; color: var(--gold); }
 .ab36 .bd-live { display: inline-flex; align-items: center; gap: 8px; }
-.ab36 .bd-live::before { content: ""; width: 7px; height: 7px; background: #ff5a4f; box-shadow: 0 0 10px #ff5a4f; animation: ab36-rec 1.4s steps(1) infinite; }
+.ab36 .bd-live::before { content: ""; width: 6px; height: 6px; background: var(--gold); }
 @keyframes ab36-rec { 50% { opacity: 0.2; } }
 .ab36 .bd-clock { margin: 18px 0 14px; font-size: clamp(52px, 5.4vw, 84px); white-space: nowrap; }
 .ab36 .bd-scene small { display: block; font-size: 11.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
@@ -444,6 +448,18 @@ html, body { background: #080a14; color-scheme: dark; }
 .ab36 .fcd-cap { font-size: 12px; color: var(--ink-3); }
 .ab36.mq-js .mq { animation: none !important; }
 
+/* ── красная дорожка к рамке регистрации ── */
+.ab36:not(.f-carpet) .carpet { display: none; }
+.ab36.f-carpet #ab36-reg { padding-bottom: 0; }
+.ab36 .carpet { position: relative; height: clamp(150px, 16vw, 230px); margin-top: -1px; -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent); }
+.ab36 .carpet::before, .ab36 .carpet::after { content: ""; position: absolute; inset: 0; }
+.ab36 .carpet::before { clip-path: polygon(33.4% 0, 66.6% 0, 86.4% 100%, 13.6% 100%); background: linear-gradient(rgba(203, 176, 122, 0.75), rgba(203, 176, 122, 0.25)); }
+.ab36 .carpet::after { clip-path: polygon(33.9% 0, 66.1% 0, 85.6% 100%, 14.4% 100%);
+  background:
+    radial-gradient(40% 70% at 50% 0%, rgba(255, 120, 130, 0.28), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 7px),
+    linear-gradient(#4a0912, var(--carpet) 45%, #9e1528); }
+
 @media (max-width: 1024px) {
   .ab36 .burger { display: block; }
   .ab36 .nav .btn { margin-left: 8px; }
@@ -467,6 +483,9 @@ html, body { background: #080a14; color-scheme: dark; }
   .ab36 .reg-in::before { right: -10%; width: 120%; top: 30%; }
       }
 @media (max-width: 640px) {
+  .ab36 .carpet { height: 120px; }
+  .ab36 .carpet::before { clip-path: polygon(27.5% 0, 72.5% 0, 99% 100%, 1% 100%); }
+  .ab36 .carpet::after { clip-path: polygon(28.3% 0, 71.7% 0, 97.6% 100%, 2.4% 100%); }
   .ab36 .board { grid-template-columns: 1fr; gap: 20px; }
   .ab36 .bd-panel { top: 70px; z-index: 5; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 14px; }
   .ab36 .bd-clock { grid-column: 1; grid-row: 1 / 3; margin: 0; font-size: 36px; }
@@ -496,7 +515,7 @@ html, body { background: #080a14; color-scheme: dark; }
   .ab36 .num { top: 136px; right: 50%; transform: translateX(50%); }
   .ab36.n-script .num { transform: translateX(50%) rotate(-4deg); }
   .ab36.n-mosaic .num { font-size: 58vw; }
-  .ab36 .hand { margin-right: 0; align-self: flex-start; font-size: 32px; }
+  .ab36 .hand { margin-right: 0; align-self: flex-start; font-size: 11px; letter-spacing: 0.22em; }
   .ab36 .dd-arrow { display: none; }
   .ab36 .p-seal { width: 74px; height: 74px; right: 20px; top: 96px; }
   .ab36 .p-grid { grid-template-columns: 1fr 1fr; }
@@ -530,7 +549,6 @@ html, body { background: #080a14; color-scheme: dark; }
   .ab36 .foot { padding-bottom: calc(96px + env(safe-area-inset-bottom)); flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ab36 .bd-live::before { animation: none; }
   .ab36.js .hero [data-in], .ab36.js .hero .num { opacity: 1 !important; animation: none !important; }
   .ab36.js .hero [data-in] { transform: none; }
   .ab36 .pass { transform: none !important; }
@@ -632,7 +650,7 @@ html, body { background: #080a14; color-scheme: dark; }
       </div>
       <div class="board" id="ab36-board">
         <div class="bd-panel" aria-live="polite">
-          <div class="bd-top"><span class="bd-live">Сейчас на сцене</span></div>
+          <div class="bd-top"><span class="bd-live" data-ab="date">19 декабря</span></div>
           <div class="bd-clock" id="ab36-bd-clock" aria-hidden="true"></div>
           <p class="bd-scene"><span id="ab36-bd-title">Сбор гостей</span></p>
         </div>
@@ -684,7 +702,8 @@ html, body { background: #080a14; color-scheme: dark; }
           </div>
         </article>
       </div>
-    </div></div></div></div>
+    </div></div></div>
+    <div class="carpet" aria-hidden="true"></div></div>
   </section>
 
   <section class="credits" id="ab36-credits" aria-labelledby="ab36-cr-h">
@@ -762,8 +781,9 @@ html, body { background: #080a14; color-scheme: dark; }
       film:          true,  // 3. плёнка с фото (false — без неё)
       pixelFly:      false,  // 4. пиксели «36» перелетают в ряд «36 лет» при прокрутке
       ticketMoment:  true,  // 5. анимация билета после регистрации
-      flipCountdown: true,  // 7. таймер перекидными цифрами (false — строка текста)
-      marqueeSpeed:  true   // 7. бегущая строка ускоряется и меняет направление от прокрутки
+      flipCountdown: false,  // 7. таймер перекидными цифрами (false — строка текста)
+      marqueeSpeed:  true,  // 7. бегущая строка ускоряется и меняет направление от прокрутки
+      carpet:        true   // красная дорожка, ведущая к рамке регистрации
     },
 
     /* Плёнка. На Tilda укажите полную ссылку на папку с фото (см. README). */
