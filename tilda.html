@@ -360,6 +360,18 @@ html.ab36-tp .ab36p.t-popup .t-submit { position: relative; height: 62px !import
   background-image: linear-gradient(100deg, transparent 40%, rgba(255, 255, 255, 0.45) 50%, transparent 60%) !important; background-size: 300% 100% !important; background-position: 120% 0 !important; background-repeat: no-repeat !important; transition: background-position .8s ease, background-color .2s; }
 html.ab36-tp .ab36p.t-popup .t-submit:hover { background-position: -20% 0 !important; }
 html.ab36-tp .ab36p.t-popup .t-popup__container { border-top: 3px solid transparent; border-image: linear-gradient(90deg, #037ef3 0 33.3%, #5b4bc4 33.3% 66.6%, #cbb07a 66.6%) 1 !important; }
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .ab36.f-glass .nav.solid { background: rgba(8, 10, 20, 0.58); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); box-shadow: 0 1px 0 rgba(241, 237, 228, 0.1), inset 0 -1px 0 rgba(255, 255, 255, 0.03); }
+  .ab36.f-glass .bd-panel { background: radial-gradient(80% 70% at 50% 0%, rgba(3, 126, 243, 0.16), transparent 70%), rgba(13, 16, 36, 0.62); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
+  .ab36.f-glass .m-cta { padding: 8px; background: rgba(13, 16, 36, 0.5); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); box-shadow: inset 0 0 0 1px rgba(241, 237, 228, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 14px 34px rgba(0, 0, 0, 0.55); }
+  .ab36.f-glass .m-cta .btn { box-shadow: none; }
+  html.ab36-glass.ab36-tp .ab36p.t-popup { background-color: rgba(4, 5, 10, 0.55) !important; -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%); }
+  html.ab36-glass.ab36-tp .ab36p.t-popup .t-popup__container { background: radial-gradient(70% 40% at 100% 0%, rgba(124, 92, 230, 0.22), transparent 70%), rgba(13, 16, 36, 0.8) !important; -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 40px 80px rgba(0, 0, 0, 0.6) !important; }
+  html.ab36-glass.ab36-tp .ab36p.t-popup .t-input, html.ab36-glass.ab36-tp .ab36p.t-popup .t-select, html.ab36-glass.ab36-tp .ab36p.t-popup .t-input-phonemask__wrap { box-shadow: inset 0 0 0 1px rgba(241, 237, 228, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important; }
+  @media (max-width: 1024px) {
+    .ab36.f-glass .nav-links, .ab36.f-glass .nav.open { background: rgba(8, 10, 20, 0.72); -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%); }
+  }
+}
 @media (max-width: 1024px) {
   .ab36 .burger { display: block; }
   .ab36 .nav .btn { margin-left: 8px; }
@@ -600,7 +612,8 @@ window.AB36_CONFIG = {
     ticketMoment:  true,  // 5. анимация билета после регистрации
     marqueeSpeed:  true,  // 7. бегущая строка ускоряется и меняет направление от прокрутки
     carpet:        true,  // красная дорожка, ведущая к рамке регистрации
-    tildaPopupStyle: true  // попап регистрации Tilda в цветах и шрифтах страницы (false — как настроен в Tilda)
+    tildaPopupStyle: true, // попап регистрации Tilda в цветах и шрифтах страницы (false — как настроен в Tilda)
+    glass:         true   // лёгкое стекло: меню, табло программы, нижняя кнопка на телефоне, попап (false — без него)
   },
 
   /* Плёнка: фото берутся по ссылке из GitHub (через jsDelivr). Если ссылка не открылась, берутся из папки рядом со страницей. */
@@ -652,6 +665,7 @@ window.AB36_CONFIG = {
   var F = CONFIG.features || {};
   Object.keys(F).forEach(function (k) { root.classList.toggle('f-' + k, !!F[k]); });
   document.documentElement.classList.toggle('ab36-tp', !!F.tildaPopupStyle);
+  document.documentElement.classList.toggle('ab36-glass', !!F.glass);
   function markPop() { Array.prototype.forEach.call(document.querySelectorAll('[data-tooltip-hook="' + CONFIG.popup + '"], [data-tooltip-hook="' + CONFIG.tildaForm + '"]'), function (e) { if (e.querySelector('form.t-form, .t-form')) e.classList.add('ab36p'); }); }
   markPop(); document.addEventListener('DOMContentLoaded', markPop); window.addEventListener('load', markPop);
   document.addEventListener('click', markPop, true);
