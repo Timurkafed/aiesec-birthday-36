@@ -22,7 +22,8 @@ window.AB36_CONFIG = {
     marqueeSpeed:  true,  // 7. бегущая строка ускоряется и меняет направление от прокрутки
     carpet:        true,  // красная дорожка, ведущая к рамке регистрации
     tildaPopupStyle: true, // попап регистрации Tilda в цветах и шрифтах страницы (false — как настроен в Tilda)
-    glass:         true   // лёгкое стекло: меню, табло программы, нижняя кнопка на телефоне, попап (false — без него)
+    glass:         true,  // лёгкое стекло: меню, дата/время/место, табло программы, нижняя кнопка на телефоне, попап (false — без него)
+    soft:          true   // мягко скруглённые углы у кнопок, карточек, билета и формы (false — прямые углы)
   },
 
   /* Плёнка: фото берутся по ссылке из GitHub (через jsDelivr). Если ссылка не открылась, берутся из папки рядом со страницей. */
@@ -75,6 +76,7 @@ window.AB36_CONFIG = {
   Object.keys(F).forEach(function (k) { root.classList.toggle('f-' + k, !!F[k]); });
   document.documentElement.classList.toggle('ab36-tp', !!F.tildaPopupStyle);
   document.documentElement.classList.toggle('ab36-glass', !!F.glass);
+  document.documentElement.classList.toggle('ab36-soft', !!F.soft);
   function markPop() { Array.prototype.forEach.call(document.querySelectorAll('[data-tooltip-hook="' + CONFIG.popup + '"], [data-tooltip-hook="' + CONFIG.tildaForm + '"]'), function (e) { if (e.querySelector('form.t-form, .t-form')) e.classList.add('ab36p'); }); }
   markPop(); document.addEventListener('DOMContentLoaded', markPop); window.addEventListener('load', markPop);
   document.addEventListener('click', markPop, true);

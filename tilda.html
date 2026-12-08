@@ -361,17 +361,35 @@ html.ab36-tp .ab36p.t-popup .t-submit { position: relative; height: 62px !import
 html.ab36-tp .ab36p.t-popup .t-submit:hover { background-position: -20% 0 !important; }
 html.ab36-tp .ab36p.t-popup .t-popup__container { border-top: 3px solid transparent; border-image: linear-gradient(90deg, #037ef3 0 33.3%, #5b4bc4 33.3% 66.6%, #cbb07a 66.6%) 1 !important; }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .ab36.f-glass .nav.solid { background: rgba(8, 10, 20, 0.58); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); box-shadow: 0 1px 0 rgba(241, 237, 228, 0.1), inset 0 -1px 0 rgba(255, 255, 255, 0.03); }
-  .ab36.f-glass .bd-panel { background: radial-gradient(80% 70% at 50% 0%, rgba(3, 126, 243, 0.16), transparent 70%), rgba(13, 16, 36, 0.62); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
-  .ab36.f-glass .m-cta { padding: 8px; background: rgba(13, 16, 36, 0.5); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); box-shadow: inset 0 0 0 1px rgba(241, 237, 228, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 14px 34px rgba(0, 0, 0, 0.55); }
+  .ab36.f-glass { --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.07); --glass-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.015) 45%, transparent 70%); }
+  .ab36.f-glass .nav.solid { background: var(--glass-sheen), rgba(8, 10, 20, 0.42); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); box-shadow: 0 1px 0 rgba(241, 237, 228, 0.12); }
+  .ab36.f-glass .hero .meta { align-self: start; padding: 16px 24px; background: var(--glass-sheen), rgba(20, 24, 50, 0.28); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: var(--glass-edge), 0 20px 40px -24px rgba(0, 0, 0, 0.7); border-radius: var(--r, 0); width: fit-content; }
+  .ab36.f-glass .bd-panel { background: var(--glass-sheen), radial-gradient(80% 70% at 50% 0%, rgba(3, 126, 243, 0.18), transparent 70%), rgba(13, 16, 36, 0.45); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
+  .ab36.f-glass .m-cta { padding: 8px; background: var(--glass-sheen), rgba(20, 24, 50, 0.38); -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); box-shadow: var(--glass-edge), 0 14px 34px rgba(0, 0, 0, 0.55); }
   .ab36.f-glass .m-cta .btn { box-shadow: none; }
-  html.ab36-glass.ab36-tp .ab36p.t-popup { background-color: rgba(4, 5, 10, 0.55) !important; -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%); }
-  html.ab36-glass.ab36-tp .ab36p.t-popup .t-popup__container { background: radial-gradient(70% 40% at 100% 0%, rgba(124, 92, 230, 0.22), transparent 70%), rgba(13, 16, 36, 0.8) !important; -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 40px 80px rgba(0, 0, 0, 0.6) !important; }
-  html.ab36-glass.ab36-tp .ab36p.t-popup .t-input, html.ab36-glass.ab36-tp .ab36p.t-popup .t-select, html.ab36-glass.ab36-tp .ab36p.t-popup .t-input-phonemask__wrap { box-shadow: inset 0 0 0 1px rgba(241, 237, 228, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important; }
+  html.ab36-glass.ab36-tp .ab36p.t-popup { background-color: rgba(4, 5, 10, 0.45) !important; -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
+  html.ab36-glass.ab36-tp .ab36p.t-popup .t-popup__container { background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), transparent 40%), radial-gradient(70% 40% at 100% 0%, rgba(124, 92, 230, 0.26), transparent 70%), rgba(13, 16, 36, 0.7) !important; -webkit-backdrop-filter: blur(28px) saturate(150%); backdrop-filter: blur(28px) saturate(150%); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 40px 80px rgba(0, 0, 0, 0.6) !important; }
+  html.ab36-glass.ab36-tp .ab36p.t-popup .t-input, html.ab36-glass.ab36-tp .ab36p.t-popup .t-select, html.ab36-glass.ab36-tp .ab36p.t-popup .t-input-phonemask__wrap { background: rgba(255, 255, 255, 0.07) !important; box-shadow: inset 0 0 0 1px rgba(241, 237, 228, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important; }
   @media (max-width: 1024px) {
-    .ab36.f-glass .nav-links, .ab36.f-glass .nav.open { background: rgba(8, 10, 20, 0.72); -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%); }
+    .ab36.f-glass .nav-links, .ab36.f-glass .nav.open { background: rgba(8, 10, 20, 0.66); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); }
   }
 }
+.ab36.f-soft { --r: 16px; --r-s: 10px; }
+.ab36.f-soft .btn, .ab36.f-soft .m-cta .btn { border-radius: var(--r-s); }
+.ab36.f-soft .bd-panel, .ab36.f-soft .pass, .ab36.f-soft .pass::after, .ab36.f-soft .pass.torn::before { border-radius: var(--r); }
+.ab36.f-soft .pass.torn .p-stub { border-radius: 0 0 var(--r) var(--r); }
+.ab36.f-soft .bill { border-radius: 20px; }
+.ab36.f-soft .bill::before { border-radius: inherit; }
+.ab36.f-soft .bill-in { border-radius: 6px; }
+.ab36.f-soft .bd-list li.on { border-radius: var(--r-s); }
+.ab36.f-soft .m-cta { border-radius: 18px; }
+.ab36.f-soft .lbox img { border-radius: 12px; }
+html.ab36-soft.ab36-tp .ab36p.t-popup .t-popup__container { position: relative; border-radius: 20px !important; overflow: hidden; border-top: 0 !important; border-image: none !important; }
+html.ab36-soft.ab36-tp .ab36p.t-popup .t-popup__container::before { content: ""; position: absolute; top: 0; left: 0; right: 0; z-index: 3; height: 3px; pointer-events: none; background: linear-gradient(90deg, #037ef3 0 33.3%, #5b4bc4 33.3% 66.6%, #cbb07a 66.6%); }
+html.ab36-soft.ab36-tp .ab36p.t-popup .t-input, html.ab36-soft.ab36-tp .ab36p.t-popup .t-select, html.ab36-soft.ab36-tp .ab36p.t-popup .t-input-phonemask__wrap, html.ab36-soft.ab36-tp .ab36p.t-popup .t-radio__control, html.ab36-soft.ab36-tp .ab36p.t-popup .t-form__successbox { border-radius: 10px !important; }
+html.ab36-soft.ab36-tp .ab36p.t-popup .t-submit { border-radius: 12px !important; }
+html.ab36-soft.ab36-tp .ab36p.t-popup .t-input-phonemask__options-wrap, html.ab36-soft.ab36-tp .ab36p.t-popup .t-input-phonemask__options-list { border-radius: 12px !important; }
+html.ab36-soft.ab36-tp .ab36p.t-popup .t-checkbox__indicator { border-radius: 4px !important; }
 @media (max-width: 1024px) {
   .ab36 .burger { display: block; }
   .ab36 .nav .btn { margin-left: 8px; }
@@ -613,7 +631,8 @@ window.AB36_CONFIG = {
     marqueeSpeed:  true,  // 7. бегущая строка ускоряется и меняет направление от прокрутки
     carpet:        true,  // красная дорожка, ведущая к рамке регистрации
     tildaPopupStyle: true, // попап регистрации Tilda в цветах и шрифтах страницы (false — как настроен в Tilda)
-    glass:         true   // лёгкое стекло: меню, табло программы, нижняя кнопка на телефоне, попап (false — без него)
+    glass:         true,  // лёгкое стекло: меню, дата/время/место, табло программы, нижняя кнопка на телефоне, попап (false — без него)
+    soft:          true   // мягко скруглённые углы у кнопок, карточек, билета и формы (false — прямые углы)
   },
 
   /* Плёнка: фото берутся по ссылке из GitHub (через jsDelivr). Если ссылка не открылась, берутся из папки рядом со страницей. */
@@ -666,6 +685,7 @@ window.AB36_CONFIG = {
   Object.keys(F).forEach(function (k) { root.classList.toggle('f-' + k, !!F[k]); });
   document.documentElement.classList.toggle('ab36-tp', !!F.tildaPopupStyle);
   document.documentElement.classList.toggle('ab36-glass', !!F.glass);
+  document.documentElement.classList.toggle('ab36-soft', !!F.soft);
   function markPop() { Array.prototype.forEach.call(document.querySelectorAll('[data-tooltip-hook="' + CONFIG.popup + '"], [data-tooltip-hook="' + CONFIG.tildaForm + '"]'), function (e) { if (e.querySelector('form.t-form, .t-form')) e.classList.add('ab36p'); }); }
   markPop(); document.addEventListener('DOMContentLoaded', markPop); window.addEventListener('load', markPop);
   document.addEventListener('click', markPop, true);
