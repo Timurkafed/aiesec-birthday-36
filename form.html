@@ -1,0 +1,330 @@
+<!-- AIESEC Birthday 36 — форма регистрации для попапа Tilda (блок T868 «Попап с HTML-кодом», ссылка #popup:embedcode).
+     Заявка уходит в CRM через обычную форму Tilda (#popup:myform), она остаётся на странице скрытой. Настройки — FORM в скрипте внизу. -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+.ab36f { --bg: #0d1024; --bg2: #141838; --ink: #f1ede4; --ink2: rgba(241, 237, 228, 0.82); --ink3: rgba(241, 237, 228, 0.6); --line: rgba(241, 237, 228, 0.22); --gold: #cbb07a; --gold-hi: #ead7a8; --red: #c41e34; --err: #ff8a95;
+  position: relative; max-width: 560px; margin: 0 auto; padding: 34px clamp(18px, 5vw, 40px) 30px; background: radial-gradient(80% 40% at 100% 0%, rgba(3, 126, 243, 0.16), transparent 70%), var(--bg); color: var(--ink); font: 400 15px/1.5 Montserrat, system-ui, sans-serif; text-align: left; box-sizing: border-box;
+  border-top: 3px solid transparent; border-image: linear-gradient(90deg, #037ef3 0 33.3%, #5b4bc4 33.3% 66.6%, #cbb07a 66.6%) 1; }
+.ab36f *, .ab36f *::before, .ab36f *::after { box-sizing: border-box; }
+.ab36f [hidden] { display: none !important; }
+.ab36f h2 { margin: 0; font-weight: 300; font-size: clamp(30px, 6vw, 40px); line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); }
+.ab36f h2 span { font-family: "Great Vibes", cursive; font-size: 1.15em; color: var(--gold-hi); letter-spacing: 0; }
+.ab36f .sub { margin: 8px 0 0; color: var(--ink3); font-size: 14px; }
+.ab36f form { margin: 0; }
+.ab36f .grp { margin-top: 22px; border: 0; padding: 0; min-width: 0; }
+.ab36f .lbl { display: block; margin-bottom: 8px; padding: 0; font-size: 14px; font-weight: 500; color: var(--ink2); }
+.ab36f .lbl i { font-style: normal; color: var(--gold); }
+.ab36f .hint { margin-top: 6px; font-size: 13px; color: var(--ink3); }
+.ab36f input[type=text], .ab36f input[type=tel], .ab36f textarea { display: block; width: 100%; height: 52px; margin: 0; padding: 0 16px; border: 0; border-radius: 0; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font: 400 16px Montserrat, system-ui, sans-serif; outline: none; transition: box-shadow .2s; -webkit-appearance: none; appearance: none; }
+.ab36f textarea { height: 84px; padding: 13px 16px; resize: vertical; line-height: 1.45; }
+.ab36f input::placeholder, .ab36f textarea::placeholder { color: rgba(241, 237, 228, 0.42); }
+.ab36f input:focus, .ab36f textarea:focus { box-shadow: inset 0 0 0 1px var(--gold), 0 0 0 4px rgba(203, 176, 122, 0.12); }
+.ab36f .bad input, .ab36f .bad textarea { box-shadow: inset 0 0 0 1px var(--err); }
+.ab36f .msg { display: none; margin-top: 6px; font-size: 13px; color: var(--err); }
+.ab36f .bad .msg { display: block; }
+.ab36f .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.ab36f .chip { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 16px; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 15px; cursor: pointer; transition: box-shadow .2s, background-color .2s, color .2s; user-select: none; }
+.ab36f .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.ab36f .chip::before { content: ""; width: 12px; height: 12px; border: 1px solid var(--gold); flex: none; transition: background-color .2s, box-shadow .2s; }
+.ab36f .chip:hover { box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.7); }
+.ab36f .chip:has(input:checked) { background: rgba(203, 176, 122, 0.14); box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold-hi); }
+.ab36f .chip:has(input:checked)::before { background: var(--gold); box-shadow: 0 0 10px rgba(234, 215, 168, 0.55); }
+.ab36f .chip:has(input:focus-visible) { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+.ab36f .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 14px; }
+.ab36f .row2 .grp { margin-top: 22px; }
+/* карточка оплаты — как корешок билета */
+.ab36f .pay { position: relative; margin-top: 26px; padding: 20px 20px 18px; background: linear-gradient(160deg, #1a1d45, #10132c); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.4);
+  -webkit-mask: radial-gradient(circle 10px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 10px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 10px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 10px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat; }
+.ab36f .pay-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.ab36f .pay-k { font-size: 13px; color: var(--ink3); }
+.ab36f .pay-sum { font-size: 30px; font-weight: 300; color: var(--gold-hi); white-space: nowrap; }
+.ab36f .pay-sum small { font-size: 13px; color: var(--ink3); margin-left: 6px; }
+.ab36f .pay-to { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(203, 176, 122, 0.4); flex-wrap: wrap; }
+.ab36f .pay-to b { display: block; font-size: 18px; font-weight: 500; letter-spacing: 0.02em; white-space: nowrap; }
+.ab36f .pay-to span { font-size: 13px; color: var(--ink3); }
+.ab36f .copy { height: 38px; padding: 0 14px; border: 1px solid var(--gold); background: transparent; color: var(--gold-hi); font: 500 13px Montserrat, system-ui, sans-serif; cursor: pointer; }
+.ab36f .copy:hover { background: rgba(203, 176, 122, 0.12); }
+.ab36f .pay-note { margin: 12px 0 0; font-size: 13.5px; color: var(--ink2); }
+.ab36f .pay-note a, .ab36f .done a { color: var(--gold-hi); }
+.ab36f .agree { display: flex; align-items: flex-start; gap: 12px; margin-top: 24px; font-size: 13.5px; color: var(--ink2); cursor: pointer; }
+.ab36f .agree input { appearance: none; -webkit-appearance: none; flex: none; width: 16px; height: 16px; margin: 2px 0 0; border: 1px solid var(--gold); background: transparent; cursor: pointer; }
+.ab36f .agree input:checked { background: var(--gold); box-shadow: 0 0 10px rgba(234, 215, 168, 0.55); }
+.ab36f .agree.bad input { border-color: var(--err); }
+.ab36f .send { position: relative; display: block; width: 100%; height: 62px; margin-top: 24px; border: 0; background: var(--gold); color: #14110a; font: 600 15px Montserrat, system-ui, sans-serif; letter-spacing: 0.02em; cursor: pointer; transition: background-color .2s;
+  -webkit-mask: radial-gradient(circle 10px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 10px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 10px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 10px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat; }
+.ab36f .send:hover { background: var(--gold-hi); }
+.ab36f .send:disabled { opacity: 0.6; cursor: wait; }
+.ab36f .err { margin-top: 12px; font-size: 14px; color: var(--err); text-align: center; }
+.ab36f .foot { margin-top: 14px; font-size: 13px; color: var(--ink3); text-align: center; }
+.ab36f .done { padding: 10px 0 4px; }
+.ab36f .done h2 { font-family: "Great Vibes", cursive; font-weight: 400; font-size: clamp(44px, 9vw, 60px); color: var(--gold-hi); letter-spacing: 0; }
+.ab36f .done p { margin: 12px 0 0; color: var(--ink2); }
+.ab36f .done .send { margin-top: 26px; }
+@media (max-width: 480px) { .ab36f .row2 { grid-template-columns: minmax(0, 1fr); } .ab36f .chip { flex: 1 1 auto; justify-content: center; } }
+</style>
+
+<div class="ab36f" id="ab36f">
+  <div id="ab36f-view">
+    <h2>Регистрация на <span>Birthday</span></h2>
+    <p class="sub" id="ab36f-sub">19 декабря · 18:00 · Алматы</p>
+
+    <form id="ab36f-form" novalidate>
+      <fieldset class="grp" data-f="role">
+        <legend class="lbl">Кто вы <i>*</i></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="role" value="Current AIESECer">Current AIESECer</label>
+          <label class="chip"><input type="radio" name="role" value="Alumni">Alumni</label>
+          <label class="chip"><input type="radio" name="role" value="Партнёр">Партнёр</label>
+        </div>
+        <div class="msg">Выберите вариант</div>
+      </fieldset>
+
+      <div class="grp" data-f="name">
+        <label class="lbl" for="ab36f-name">Имя и фамилия <i>*</i></label>
+        <input type="text" id="ab36f-name" autocomplete="name" placeholder="Айгерим Нурланова">
+        <div class="msg">Напишите имя и фамилию</div>
+      </div>
+
+      <div class="grp" data-f="company" hidden>
+        <label class="lbl" for="ab36f-company">Компания <i>*</i></label>
+        <input type="text" id="ab36f-company" autocomplete="organization" placeholder="Название компании">
+        <div class="msg">Напишите название компании</div>
+      </div>
+
+      <div class="row2">
+        <div class="grp" data-f="phone">
+          <label class="lbl" for="ab36f-phone">Телефон <i>*</i></label>
+          <input type="tel" id="ab36f-phone" autocomplete="tel" inputmode="tel" placeholder="+7 (700) 000-00-00">
+          <div class="msg">Номер из 11 цифр</div>
+        </div>
+        <div class="grp" data-f="telegram">
+          <label class="lbl" for="ab36f-tg">Telegram <i>*</i></label>
+          <input type="text" id="ab36f-tg" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@username">
+          <div class="msg">Напишите ник в Telegram</div>
+        </div>
+      </div>
+
+      <fieldset class="grp" data-f="plus" data-guest>
+        <legend class="lbl">Придёте с +1? <i>*</i></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="plus" value="Нет">Нет, один(одна)</label>
+          <label class="chip"><input type="radio" name="plus" value="Да">Да, с +1</label>
+        </div>
+        <div class="msg">Выберите вариант</div>
+      </fieldset>
+
+      <div class="grp" data-f="plusName" hidden>
+        <label class="lbl" for="ab36f-plusname">Имя и фамилия +1 <i>*</i></label>
+        <input type="text" id="ab36f-plusname" placeholder="Кто придёт с вами">
+        <div class="msg">Напишите имя и фамилию гостя</div>
+      </div>
+
+      <div class="grp" data-f="allergy">
+        <label class="lbl" for="ab36f-allergy">Аллергии или ограничения в еде</label>
+        <textarea id="ab36f-allergy" placeholder="Например: орехи, не ем мясо. Если нет — оставьте пустым"></textarea>
+      </div>
+
+      <div class="grp" data-f="photo" id="ab36f-photo-grp">
+        <label class="lbl" for="ab36f-photo" id="ab36f-photo-lbl">Ваше фото</label>
+        <input type="text" id="ab36f-photo" placeholder="Ссылка на фото: Google Диск, Telegram, Instagram">
+        <div class="hint" id="ab36f-photo-hint"></div>
+      </div>
+
+      <div data-guest id="ab36f-paybox">
+        <div class="pay">
+          <div class="pay-top"><span class="pay-k">Взнос</span><span class="pay-sum" id="ab36f-sum">—</span></div>
+          <div class="pay-to" id="ab36f-payto">
+            <div><span>Перевод на Kaspi Gold</span><b id="ab36f-kaspi">—</b><span id="ab36f-kaspi-name"></span></div>
+            <button type="button" class="copy" id="ab36f-copy">Скопировать номер</button>
+          </div>
+          <p class="pay-note" id="ab36f-paynote"></p>
+        </div>
+        <fieldset class="grp" data-f="paid">
+          <legend class="lbl">Оплата <i>*</i></legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="paid" value="Оплатил(а)">Уже оплатил(а)</label>
+            <label class="chip"><input type="radio" name="paid" value="Оплачу позже" id="ab36f-later">Оплачу позже</label>
+          </div>
+          <div class="msg">Выберите вариант</div>
+        </fieldset>
+      </div>
+
+      <label class="agree" data-f="agree"><input type="checkbox" id="ab36f-agree"><span>Согласен(на) на обработку персональных данных</span></label>
+
+      <button type="submit" class="send" id="ab36f-send">Зарегистрироваться</button>
+      <div class="err" id="ab36f-err" role="alert" hidden></div>
+      <p class="foot" id="ab36f-foot" hidden></p>
+    </form>
+  </div>
+
+  <div class="done" id="ab36f-done" hidden tabindex="-1">
+    <h2>Вы в списке</h2>
+    <p id="ab36f-done-text">До встречи на премьере.</p>
+    <p id="ab36f-done-pay" hidden></p>
+    <button type="button" class="send" id="ab36f-close">Готово</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  /* ═══ НАСТРОЙКИ ФОРМЫ ═══ */
+  var FORM = {
+    transport: '#popup:myform', // ссылка попапа с обычной формой Tilda: через неё заявка уходит в CRM (сам попап никто не открывает)
+    price: 2500,                // взнос за одного человека, ₸ (с +1 сумма удваивается). Партнёры не платят
+    kaspi: '',                  // номер Kaspi Gold для перевода, например '+7 700 000 00 00'. Пусто — «реквизиты пришлём после регистрации»
+    kaspiName: '',              // имя получателя, например 'Тимур Ф.'
+    payDeadline: '',            // до какого числа оплатить, например '15 декабря'
+    regDeadline: '',            // до какого числа регистрация, например '15 декабря'
+    receipt: '@Timkafed',       // куда прислать чек
+    receiptLink: 'https://t.me/Timkafed',
+    photo: { label: 'Ваше фото', hint: '' }, // подпись к полю фото; photo: false — убрать поле
+    /* переменные полей в форме Tilda (#popup:myform). Таких полей нет — скрипт добавит их сам, но в CRM лучше создать поля с этими именами */
+    fields: { role: 'Role', name: 'Name', company: 'Company', phone: 'Phone', telegram: 'Telegram', plus: 'PlusOne', plusName: 'PlusOneName', allergy: 'Allergies', photo: 'Photo', sum: 'Sum', paid: 'Payment' }
+  };
+  /* ═══════════════════════ */
+
+  var root = document.getElementById('ab36f'); if (!root) return;
+  var $ = function (id) { return document.getElementById('ab36f-' + id); };
+  var form = $('form'), PARTNER = 'Партнёр';
+  var money = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸'; };
+  var radio = function (n) { var r = form.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ''; };
+  var grp = function (f) { return form.querySelector('[data-f="' + f + '"]'); };
+
+  /* тексты из настроек */
+  if (FORM.photo === false) $('photo-grp').remove();
+  else { $('photo-lbl').textContent = FORM.photo.label || 'Ваше фото'; if (FORM.photo.hint) $('photo-hint').textContent = FORM.photo.hint; else $('photo-hint').remove(); }
+  if (FORM.regDeadline) { $('foot').textContent = 'Регистрация открыта до ' + FORM.regDeadline; $('foot').hidden = false; }
+  if (FORM.kaspi) { $('kaspi').textContent = FORM.kaspi; $('kaspi-name').textContent = FORM.kaspiName ? 'Получатель: ' + FORM.kaspiName : ''; }
+  else $('payto').remove();
+  var receiptHtml = FORM.receipt ? 'Чек пришлите в Telegram <a href="' + FORM.receiptLink + '" target="_blank" rel="noopener">' + FORM.receipt + '</a>.' : '';
+  function payText() {
+    if (!FORM.kaspi) return 'Реквизиты для оплаты пришлём после регистрации.';
+    return (FORM.payDeadline ? 'Оплатить до ' + FORM.payDeadline + '. ' : '') + receiptHtml;
+  }
+  $('paynote').innerHTML = payText();
+  if (FORM.payDeadline) $('later').parentNode.lastChild.textContent = 'Оплачу до ' + FORM.payDeadline;
+
+  /* показ полей: партнёрам без +1 и без оплаты */
+  function sum() { return FORM.price * (radio('plus') === 'Да' ? 2 : 1); }
+  function sync() {
+    var partner = radio('role') === PARTNER;
+    grp('company').hidden = !partner;
+    Array.prototype.forEach.call(form.querySelectorAll('[data-guest]'), function (el) { el.hidden = partner; });
+    grp('plusName').hidden = partner || radio('plus') !== 'Да';
+    $('sum').innerHTML = money(sum()) + (radio('plus') === 'Да' ? '<small>за двоих</small>' : '');
+  }
+  form.addEventListener('change', function (e) { sync(); var g = e.target.closest('.grp, .agree'); if (g) g.classList.remove('bad'); });
+  form.addEventListener('input', function (e) { var g = e.target.closest('.grp'); if (g) g.classList.remove('bad'); });
+  sync();
+
+  /* телефон: +7 (700) 000-00-00 */
+  var phone = $('phone');
+  phone.addEventListener('input', function () {
+    var v = phone.value, d = v.replace(/\D/g, ''); if (!d) { phone.value = /^\s*\+$/.test(v) ? '+' : ''; return; }
+    if (/^\s*\+7/.test(v) || (d.length >= 11 && /^[78]/.test(d))) d = d.slice(1); /* код страны: +7, 8 или 7 в начале номера из 11 цифр */
+    d = d.replace(/^8/, '').slice(0, 10);
+    if (!d) { phone.value = '+7'; return; }
+    var o = '+7'; if (d.length) o += ' (' + d.slice(0, 3); if (d.length >= 3) o += ')'; if (d.length > 3) o += ' ' + d.slice(3, 6); if (d.length > 6) o += '-' + d.slice(6, 8); if (d.length > 8) o += '-' + d.slice(8, 10);
+    phone.value = o;
+  });
+  var tg = $('tg');
+  tg.addEventListener('blur', function () { var v = tg.value.trim().replace(/^https?:\/\/t\.me\//i, '').replace(/^@+/, ''); tg.value = v ? '@' + v : ''; });
+
+  $('copy') && $('copy').addEventListener('click', function () {
+    var b = this, done = function (ok) { b.textContent = ok ? 'Скопировано' : FORM.kaspi; setTimeout(function () { b.textContent = 'Скопировать номер'; }, 2200); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(FORM.kaspi.replace(/\s/g, '')).then(function () { done(true); }, function () { done(false); });
+    else done(false);
+  });
+
+  /* проверка */
+  function check() {
+    var bad = [], partner = radio('role') === PARTNER, need = function (f, ok) { grp(f).classList.toggle('bad', !ok); if (!ok) bad.push(grp(f)); };
+    need('role', !!radio('role'));
+    need('name', $('name').value.trim().length >= 2);
+    if (partner) need('company', $('company').value.trim().length >= 2);
+    need('phone', phone.value.replace(/\D/g, '').length === 11);
+    need('telegram', tg.value.replace('@', '').trim().length >= 2);
+    if (!partner) {
+      need('plus', !!radio('plus'));
+      if (radio('plus') === 'Да') need('plusName', $('plusname').value.trim().length >= 2);
+      need('paid', !!radio('paid'));
+    }
+    need('agree', $('agree').checked);
+    if (bad[0]) { bad[0].scrollIntoView({ block: 'center', behavior: 'smooth' }); var i = bad[0].querySelector('input, textarea'); if (i) i.focus({ preventScroll: true }); }
+    return !bad.length;
+  }
+
+  /* отправка через форму Tilda → CRM */
+  function data() {
+    var partner = radio('role') === PARTNER, F = FORM.fields, d = {};
+    d[F.role] = radio('role'); d[F.name] = $('name').value.trim(); d[F.phone] = phone.value; d[F.telegram] = tg.value.trim();
+    d[F.company] = partner ? $('company').value.trim() : '';
+    d[F.plus] = partner ? '—' : radio('plus');
+    d[F.plusName] = !partner && radio('plus') === 'Да' ? $('plusname').value.trim() : '';
+    d[F.allergy] = $('allergy').value.trim() || 'нет';
+    if (FORM.photo !== false) d[F.photo] = $('photo').value.trim();
+    d[F.sum] = partner ? 'партнёр, без взноса' : money(sum());
+    d[F.paid] = partner ? '—' : radio('paid');
+    return d;
+  }
+  function tildaForm() {
+    var pop = document.querySelector('[data-tooltip-hook="' + FORM.transport + '"]');
+    return pop ? pop.querySelector('form') : null;
+  }
+  function put(tf, name, value) {
+    var els = tf.querySelectorAll('[name="' + name + '"]');
+    if (!els.length) { var h = document.createElement('input'); h.type = 'hidden'; h.name = name; (tf.querySelector('.t-form__inputsbox') || tf).appendChild(h); els = [h]; }
+    Array.prototype.forEach.call(els, function (el) {
+      if (el.type === 'radio' || el.type === 'checkbox') { el.checked = el.value === value; }
+      else if (el.tagName === 'SELECT') { if (!Array.prototype.some.call(el.options, function (o) { return o.value === value; })) el.add(new Option(value, value)); el.value = value; }
+      else el.value = value;
+      el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  }
+  var sending = false, timer = null;
+  function fail(text) {
+    sending = false; clearTimeout(timer); $('send').disabled = false; $('send').textContent = 'Зарегистрироваться';
+    $('err').innerHTML = text; $('err').hidden = false;
+  }
+  function success() {
+    if (!sending) return; sending = false; clearTimeout(timer);
+    var partner = radio('role') === PARTNER;
+    $('done-text').textContent = partner ? 'Спасибо, что будете с нами. До встречи на премьере!' : 'До встречи на премьере 19 декабря.';
+    if (!partner && radio('paid') !== 'Оплатил(а)') {
+      $('done-pay').innerHTML = 'Осталось оплатить взнос ' + money(sum()) + (FORM.kaspi ? ' на Kaspi Gold ' + FORM.kaspi + (FORM.kaspiName ? ' (' + FORM.kaspiName + ')' : '') + '. ' : '. ') + payText().replace('Реквизиты для оплаты пришлём после регистрации.', 'Реквизиты пришлём в ближайшее время.');
+      $('done-pay').hidden = false;
+    } else if (!partner && receiptHtml) { $('done-pay').innerHTML = 'Если ещё не прислали чек — ' + receiptHtml.charAt(0).toLowerCase() + receiptHtml.slice(1); $('done-pay').hidden = false; }
+    $('view').hidden = true; $('done').hidden = false; $('done').focus({ preventScroll: true });
+    root.scrollIntoView({ block: 'start' });
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); if (sending) return; $('err').hidden = true;
+    if (!check()) return;
+    var tf = tildaForm();
+    if (!tf) { console.warn('[ab36f] не найдена форма Tilda ' + FORM.transport); fail('Не получилось отправить. Напишите нам в Telegram <a href="' + FORM.receiptLink + '" target="_blank" rel="noopener">' + FORM.receipt + '</a>.'); return; }
+    var d = data(); Object.keys(d).forEach(function (k) { put(tf, k, d[k]); });
+    Array.prototype.forEach.call(tf.querySelectorAll('input[type=checkbox]'), function (c) { if (!c.checked && !c.name.match(/^(?:tildaspec|form-spec)/)) { c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); } }); /* согласие в форме Tilda */
+    sending = true; $('send').disabled = true; $('send').textContent = 'Отправляем…';
+    timer = setTimeout(function () {
+      var eb = tf.querySelector('.js-errorbox-all, .t-form__errorbox-wrapper');
+      var why = eb && getComputedStyle(eb).display !== 'none' && eb.textContent.trim() ? ' (' + eb.textContent.trim().slice(0, 120) + ')' : '';
+      fail('Заявка не ушла' + why + '. Попробуйте ещё раз или напишите в Telegram <a href="' + FORM.receiptLink + '" target="_blank" rel="noopener">' + FORM.receipt + '</a>.');
+    }, 15000);
+    var btn = tf.querySelector('[type=submit], .t-submit');
+    if (btn) btn.click(); else if (tf.requestSubmit) tf.requestSubmit(); else tf.submit();
+  });
+  document.addEventListener('tildaform:aftersuccess', function (e) { var t = e.target; if (t && (t === tildaForm() || (t.contains && t.contains(tildaForm())))) success(); }, true);
+  document.addEventListener('tildaform:aftererror', function () { if (sending) fail('Заявка не ушла. Проверьте поля и попробуйте ещё раз.'); }, true);
+
+  /* «Готово» закрывает попап Tilda */
+  $('close').addEventListener('click', function () {
+    var pop = root.closest('.t-popup'), x = pop && pop.querySelector('.t-popup__close');
+    if (x) x.click();
+  });
+  /* фон контейнера попапа Tilda — прозрачный, чтобы не было белой рамки вокруг формы */
+  var cont = root.closest('.t-popup__container'); if (cont) { cont.style.background = 'transparent'; cont.style.boxShadow = 'none'; }
+})();
+</script>

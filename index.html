@@ -677,7 +677,8 @@ html.ab36-tp .ab36p.t-popup .t-popup__container { border-top: 3px solid transpar
     dress:    'Голливуд',
     plusOne:  '+1 гость',
     logo:     '',          // ссылка на официальный логотип AIESEC (белый SVG/PNG). Пусто = надпись
-    popup:    '#popup:myform', // ссылка попапа Tilda; её открывает только кнопка в блоке регистрации
+    popup:    '#popup:embedcode', // попап, который открывает кнопка в блоке регистрации (форма из form.html в блоке T868)
+    tildaForm: '#popup:myform',  // попап с обычной формой Tilda — через неё заявка уходит в CRM
     nameField: 'Name',     // переменная поля с именем в форме Tilda
     ticketField: 'Ticket', // необязательное скрытое поле Tilda для номера билета
     successDelay: 1600,    // сколько мс показывать «Спасибо» Tilda перед тем, как закрыть попап и показать билет
@@ -741,7 +742,7 @@ html.ab36-tp .ab36p.t-popup .t-popup__container { border-top: 3px solid transpar
   Object.keys(F).forEach(function (k) { root.classList.toggle('f-' + k, !!F[k]); });
   document.documentElement.classList.toggle('ab36-tp', !!F.tildaPopupStyle);
   /* попапу Tilda с формой — короткий класс для стилей (попап может стоять ниже этого блока) */
-  function markPop() { Array.prototype.forEach.call(document.querySelectorAll('[data-tooltip-hook="' + CONFIG.popup + '"]'), function (e) { e.classList.add('ab36p'); }); }
+  function markPop() { Array.prototype.forEach.call(document.querySelectorAll('[data-tooltip-hook="' + CONFIG.popup + '"], [data-tooltip-hook="' + CONFIG.tildaForm + '"]'), function (e) { if (e.querySelector('form.t-form, .t-form')) e.classList.add('ab36p'); }); }
   markPop(); document.addEventListener('DOMContentLoaded', markPop); window.addEventListener('load', markPop);
   document.addEventListener('click', markPop, true);
 
@@ -1101,6 +1102,7 @@ html.ab36-tp .ab36p.t-popup .t-popup__container { border-top: 3px solid transpar
     /* Tilda пару секунд показывает своё «Спасибо», потом закрываем попап и показываем билет */
     setTimeout(function () {
       var pop = document.querySelector('[data-tooltip-hook="' + CONFIG.popup + '"]');
+      if (pop && pop.querySelector('.ab36f')) pop = null; /* своя форма сама показывает «Вы в списке» и закрывается кнопкой «Готово» */
       var close = pop && pop.querySelector('.t-popup__close');
       if (close && getComputedStyle(pop).display !== 'none') close.click();
       var far = !inView(regSec); if (far) scrollToEl(regSec);
