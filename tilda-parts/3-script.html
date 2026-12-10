@@ -17,6 +17,7 @@ window.AB36_CONFIG = {
   noTgFor:  'Partner',   // при каком ответе в форме (роль) в Телеграм НЕ вести; несколько — через |, например 'Partner|Партнёр'
   tgText:   'Сейчас вы будете перенаправлены в наш Телеграм-чат', // текст окошка после «Спасибо»
   tgCount:  5,           // через сколько секунд переход (в окошке идёт отсчёт)
+  tgWait:   10,          // окошко появляется, когда гость нажмёт на «Спасибо» (кнопку, крестик, сам текст); не нажал — появится само через столько секунд
 
   /* Новые блоки. Если что-то не понравилось — поставьте false, и вернётся прежний вид. */
   features: {
@@ -429,7 +430,15 @@ window.AB36_CONFIG = {
       if (old) old.remove();
       var b = document.createElement('a'); b.className = 'ab36-tg ab36-tgm-go'; b.href = CONFIG.tgLink; b.textContent = 'Перейти в чат гостей';
       b.style.marginTop = '16px'; box.appendChild(b);
-      setTimeout(tgWindow, 900);
+      var armed = true, t = setTimeout(fire, (CONFIG.tgWait || 10) * 1000);
+      function fire() {
+        if (!armed) return; armed = false; clearTimeout(t);
+        document.removeEventListener('click', onClk, true); document.removeEventListener('keydown', onKey, true);
+        setTimeout(tgWindow, 200);
+      }
+      function onClk(e) { if (!(e.target && e.target.closest && e.target.closest('.ab36-tg'))) fire(); }
+      function onKey(e) { if (e.key === 'Escape' || e.key === 'Enter') fire(); }
+      setTimeout(function () { document.addEventListener('click', onClk, true); document.addEventListener('keydown', onKey, true); }, 300);
     }
     function tgWindow() {
       if (document.querySelector('.ab36-tgm')) return;
