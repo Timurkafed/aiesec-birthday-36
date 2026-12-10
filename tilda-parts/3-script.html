@@ -13,6 +13,9 @@ window.AB36_CONFIG = {
   nameField: 'Name',     // переменная поля с именем в форме Tilda
   ticketField: 'Ticket', // необязательное скрытое поле Tilda для номера билета
   successDelay: 1600,    // сколько мс показывать «Спасибо» Tilda перед тем, как закрыть попап и показать билет
+  tgLink:   '',          // ссылка на Телеграм-чат гостей: после регистрации туда ведёт эта страница, а не Tilda. Пусто — никуда не ведём
+  noTgFor:  'Partner',   // при каком ответе в форме (роль) в Телеграм НЕ вести; несколько — через |, например 'Partner|Партнёр'
+  tgDelay:  1500,        // сколько мс показывать «Спасибо» перед переходом в Телеграм
 
   /* Новые блоки. Если что-то не понравилось — поставьте false, и вернётся прежний вид. */
   features: {
@@ -405,6 +408,38 @@ window.AB36_CONFIG = {
   var saved = store.get('ab36-guest');
   if (saved && saved.code) showTicket(saved, false);
   } else store.set('ab36-guest', null);
+  (function () {
+    if (!CONFIG.tgLink) return;
+    var skip = new RegExp('^\\s*(' + (CONFIG.noTgFor || 'Partner') + ')', 'i');
+    function formOf(t) { return t && t.tagName === 'FORM' ? t : (t && t.closest ? t.closest('form') : null) || (t && t.querySelector ? t.querySelector('form') : null); }
+    function isSkip(f) {
+      return [].some.call(f.querySelectorAll('select, input[type=radio]:checked, input[type=checkbox]:checked'), function (el) {
+        var v = [el.value]; if (el.tagName === 'SELECT' && el.selectedIndex > -1) v.push(el.options[el.selectedIndex].text);
+        return v.some(function (x) { return skip.test(x || ''); });
+      });
+    }
+    function remember(e) { var f = formOf(e.target); if (f && !root.contains(f)) f.ab36skip = isSkip(f); }
+    function go(f) {
+      if (!f || root.contains(f) || f.ab36go) return;
+      f.ab36go = true; setTimeout(function () { f.ab36go = false; }, 8000);
+      var s = typeof f.ab36skip === 'boolean' ? f.ab36skip : isSkip(f);
+      if (!s) setTimeout(function () { location.href = CONFIG.tgLink; }, CONFIG.tgDelay || 0);
+    }
+    document.addEventListener('change', remember, true);
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest && e.target.closest('.t-submit, [type=submit]'), f = b && formOf(b);
+      if (!f || root.contains(f)) return;
+      f.ab36skip = isSkip(f);
+      var n = 0, iv = setInterval(function () {
+        var ok = f.querySelector('.t-form__successbox, .js-successbox');
+        if (ok && ok.offsetParent !== null && getComputedStyle(ok).display !== 'none') { clearInterval(iv); go(f); }
+        else if (++n > 100) clearInterval(iv);
+      }, 300);
+    }, true);
+    document.addEventListener('tildaform:aftersuccess', function (e) { go(formOf(e.target)); }, true);
+    function jq() { if (window.jQuery && !jq.done) { jq.done = 1; window.jQuery(document).on('tildaform:aftersuccess', function (e) { go(formOf(e.target)); }); } }
+    jq(); document.addEventListener('DOMContentLoaded', jq); window.addEventListener('load', jq);
+  })();
   document.getElementById('ab36-save').addEventListener('click', function () {
     var g = store.get('ab36-guest') || { name: passName.textContent, code: document.getElementById('ab36-p-code').textContent, no: '' };
     var ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('100px "Great Vibes"'), document.fonts.load('500 40px Montserrat'), document.fonts.load('300 40px Montserrat'), document.fonts.load('200 200px Montserrat')]).catch(function () {}) : Promise.resolve();
