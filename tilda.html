@@ -2,9 +2,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AIESEC Birthday 36</title>
-<meta name="description" content="AIESEC in Almaty празднует 36 лет. 19 декабря, 17:30, Алматы. Регистрация открыта.">
+<meta name="description" content="AIESEC in Almaty празднует 36 лет. 19 декабря, 17:30, Coventry University, Алматы. Регистрация открыта.">
 <meta property="og:title" content="AIESEC Birthday · 36">
-<meta property="og:description" content="19 декабря, 17:30, Алматы. Дресс-код: Голливуд. Регистрация открыта.">
+<meta property="og:description" content="19 декабря, 17:30, Coventry University, Алматы. Дресс-код: Голливуд. Регистрация открыта.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#080a14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,6 +57,8 @@ html, body { background: #080a14; color-scheme: dark; }
 .ab36 .btn--fill:hover { background: var(--gold-hi); }
 .ab36 .link { font-size: 14px; color: var(--ink-2); border-bottom: 1px solid var(--line); padding: 14px 0 4px; transition: color .2s, border-color .2s; }
 .ab36 .link:hover { color: var(--ink); border-color: var(--ink-3); }
+.ab36 a.plink { text-decoration: underline; text-decoration-color: rgba(203, 176, 122, 0.55); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
+.ab36 a.plink[href]:hover { color: var(--gold-hi); text-decoration-color: var(--gold-hi); }
 .ab36 .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; padding: 0 max(var(--gut), calc((100% - var(--max)) / 2 + var(--gut))); transition: background-color .4s, box-shadow .4s; }
 .ab36 .nav.solid { background: rgba(8, 10, 20, 0.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
 .ab36 .logo { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 15px; letter-spacing: 0.12em; }
@@ -490,7 +492,7 @@ html.ab36-soft.ab36-tp .ab36p.t-popup .t-checkbox__indicator { border-radius: 4p
         <dl class="meta" data-in style="--d:.7s">
           <div><dt><small>Дата</small></dt><dd><span data-ab="date">—</span></dd></div>
           <div><dt><small>Время</small></dt><dd><span data-ab="time">—</span></dd></div>
-          <div><dt><small>Место</small></dt><dd><span data-ab="place">—</span></dd></div>
+          <div><dt><small>Место</small></dt><dd><a class="plink" data-ab="place" data-place-link>—</a></dd></div>
         </dl>
       </div>
       <div class="h-side" data-in style="--d:.85s">
@@ -585,7 +587,7 @@ html.ab36-soft.ab36-tp .ab36p.t-popup .t-checkbox__indicator { border-radius: 4p
           <div class="p-grid">
             <div><span class="p-k">Дата</span><span class="p-v" data-ab="date">—</span></div>
             <div><span class="p-k">Время</span><span class="p-v" data-ab="time">—</span></div>
-            <div><span class="p-k">Место</span><span class="p-v" data-ab="place">—</span></div>
+            <div><span class="p-k">Место</span><a class="p-v plink" data-ab="place" data-place-link>—</a></div>
             <div><span class="p-k">Дресс-код</span><span class="p-v" data-ab="dress">—</span></div>
             <div><span class="p-k">С собой</span><span class="p-v">+1 гость</span></div>
           </div>
@@ -603,13 +605,14 @@ html.ab36-soft.ab36-tp .ab36p.t-popup .t-checkbox__indicator { border-radius: 4p
     <div class="wrap contacts-grid">
       <div><p class="eyebrow"><i></i>Контакты</p><h2 class="h2" id="ab36-contacts-h">Остались вопросы?</h2><p class="lead" style="margin-top:16px">Напишите организаторам, ответим быстро.</p><p class="hand-note">пишите, не стесняйтесь )</p></div>
       <ul class="clist">
+        <li><a data-place-link><span><small>Место · открыть в 2ГИС</small><b data-ab="place">Coventry University</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
         <li><a href="https://t.me/Timkafed" target="_blank" rel="noopener"><span><small>Telegram</small><b>@Timkafed</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
         <li><a href="https://t.me/zeretb" target="_blank" rel="noopener"><span><small>Telegram</small><b>@zeretb</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
         <li><a href="https://wa.me/77054828938" target="_blank" rel="noopener"><span><small>WhatsApp</small><b>+7 705 482 89 38</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
       </ul>
     </div>
   </section>
-  <div class="finale"><p>19 декабря · 17:30 · Алматы</p><h2>До встречи на премьере</h2></div>
+  <div class="finale"><p>19 декабря · 17:30 · <a class="plink" data-ab="place" data-place-link>Coventry University</a>, Алматы</p><h2>До встречи на премьере</h2></div>
   <svg class="orn" aria-hidden="true" style="opacity:.35"><rect width="100%" height="20" fill="url(#ab36-orn)"/></svg>
   <footer class="foot"><span>AIESEC in Almaty, 36 лет</span><a href="https://instagram.com/aieseckz" target="_blank" rel="noopener">Наш Instagram: @aieseckz</a><span>© 2026 AIESEC in Kazakhstan</span></footer>
   <div class="m-cta" id="ab36-mcta"><a href="#ab36-reg" class="btn btn--fill" data-scroll tabindex="-1">Зарегистрироваться</a></div>
@@ -619,7 +622,8 @@ html.ab36-soft.ab36-tp .ab36p.t-popup .t-checkbox__indicator { border-radius: 4p
 /* ═══ НАСТРОЙКИ ═══ */
 window.AB36_CONFIG = {
   eventStart: '2026-12-19T17:30:00+05:00', // начало (Алматы, UTC+5): дата, время, таймер
-  place:    'Алматы',
+  place:    'Coventry University',
+  placeLink: 'https://2gis.kz/almaty/firm/70000001100908008', // 2ГИС: на телефоне с приложением открывается в 2ГИС
   city:     'Алматы',
   dress:    'Голливуд',
   plusOne:  '+1 гость',
@@ -710,6 +714,7 @@ window.AB36_CONFIG = {
   CONFIG.date = (+p[3]) + ' ' + MONTHS[+p[2] - 1];
   CONFIG.time = p[4] + ':' + p[5];
   $$('[data-ab]').forEach(function (el) { var v = CONFIG[el.getAttribute('data-ab')]; if (v) el.textContent = v; });
+  $$('[data-place-link]').forEach(function (a) { if (!CONFIG.placeLink) return; a.href = CONFIG.placeLink; a.target = '_blank'; a.rel = 'noopener'; a.title = 'Открыть в 2ГИС'; });
   if (CONFIG.logo) $$('[data-logo]').forEach(function (el) { el.innerHTML = '<img src="' + CONFIG.logo + '" alt="AIESEC">'; });
   root.classList.add('n-mosaic');
   var started = false; function go() { if (started) return; started = true; requestAnimationFrame(function () { root.classList.add('play'); }); }

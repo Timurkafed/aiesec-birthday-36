@@ -3,7 +3,8 @@
 /* ═══ НАСТРОЙКИ ═══ */
 window.AB36_CONFIG = {
   eventStart: '2026-12-19T17:30:00+05:00', // начало (Алматы, UTC+5): дата, время, таймер
-  place:    'Алматы',
+  place:    'Coventry University',
+  placeLink: 'https://2gis.kz/almaty/firm/70000001100908008', // 2ГИС: на телефоне с приложением открывается в 2ГИС
   city:     'Алматы',
   dress:    'Голливуд',
   plusOne:  '+1 гость',
@@ -94,6 +95,7 @@ window.AB36_CONFIG = {
   CONFIG.date = (+p[3]) + ' ' + MONTHS[+p[2] - 1];
   CONFIG.time = p[4] + ':' + p[5];
   $$('[data-ab]').forEach(function (el) { var v = CONFIG[el.getAttribute('data-ab')]; if (v) el.textContent = v; });
+  $$('[data-place-link]').forEach(function (a) { if (!CONFIG.placeLink) return; a.href = CONFIG.placeLink; a.target = '_blank'; a.rel = 'noopener'; a.title = 'Открыть в 2ГИС'; });
   if (CONFIG.logo) $$('[data-logo]').forEach(function (el) { el.innerHTML = '<img src="' + CONFIG.logo + '" alt="AIESEC">'; });
   root.classList.add('n-mosaic');
   var started = false; function go() { if (started) return; started = true; requestAnimationFrame(function () { root.classList.add('play'); }); }
