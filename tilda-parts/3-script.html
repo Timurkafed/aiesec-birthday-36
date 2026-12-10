@@ -15,7 +15,8 @@ window.AB36_CONFIG = {
   successDelay: 1600,    // сколько мс показывать «Спасибо» Tilda перед тем, как закрыть попап и показать билет
   tgLink:   'https://t.me/+0wtNbKxlW9RkMmMy',          // ссылка на Телеграм-чат гостей: после регистрации туда ведёт эта страница, а не Tilda. Пусто — никуда не ведём
   noTgFor:  'Partner',   // при каком ответе в форме (роль) в Телеграм НЕ вести; несколько — через |, например 'Partner|Партнёр'
-  tgDelay:  1500,        // сколько мс показывать «Спасибо» перед переходом в Телеграм
+  tgText:   'Сейчас вы будете перенаправлены в наш Телеграм-чат', // текст окошка после «Спасибо»
+  tgCount:  5,           // через сколько секунд переход (в окошке идёт отсчёт)
 
   /* Новые блоки. Если что-то не понравилось — поставьте false, и вернётся прежний вид. */
   features: {
@@ -423,7 +424,29 @@ window.AB36_CONFIG = {
       if (!f || root.contains(f) || f.ab36go) return;
       f.ab36go = true; setTimeout(function () { f.ab36go = false; }, 8000);
       var s = typeof f.ab36skip === 'boolean' ? f.ab36skip : isSkip(f);
-      if (!s) setTimeout(function () { location.href = CONFIG.tgLink; }, CONFIG.tgDelay || 0);
+      if (s) return;
+      var box = f.querySelector('.t-form__successbox, .js-successbox') || f, old = box.querySelector('.ab36-tg');
+      if (old) old.remove();
+      var b = document.createElement('a'); b.className = 'ab36-tg ab36-tgm-go'; b.href = CONFIG.tgLink; b.textContent = 'Перейти в чат гостей';
+      b.style.marginTop = '16px'; box.appendChild(b);
+      setTimeout(tgWindow, 900);
+    }
+    function tgWindow() {
+      if (document.querySelector('.ab36-tgm')) return;
+      var n = Math.max(1, CONFIG.tgCount || 5), m = document.createElement('div');
+      m.className = 'ab36-tgm'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+      m.innerHTML = '<div class="ab36-tgm-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.6 2.9 11.8c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.4c.3.8 1.2 1 1.8.5l2.6-2.3 4.8 3.5c.7.5 1.6.1 1.8-.7l3.2-15.6c.2-1-.8-1.8-1.9-1.4Z" fill="currentColor"/></svg>'
+        + '<p class="ab36-tgm-t"></p><div class="ab36-tgm-n" aria-live="polite"></div>'
+        + '<a class="ab36-tgm-go">Перейти сейчас</a></div>';
+      m.querySelector('.ab36-tgm-t').textContent = CONFIG.tgText;
+      var num = m.querySelector('.ab36-tgm-n'), go = m.querySelector('.ab36-tgm-go');
+      go.href = CONFIG.tgLink; num.textContent = n;
+      document.body.appendChild(m); go.focus({ preventScroll: true });
+      var iv = setInterval(function () {
+        if (--n <= 0) { clearInterval(iv); num.textContent = '0'; location.href = CONFIG.tgLink; return; }
+        num.textContent = n;
+      }, 1000);
+      go.onclick = function () { clearInterval(iv); };
     }
     document.addEventListener('change', remember, true);
     document.addEventListener('click', function (e) {

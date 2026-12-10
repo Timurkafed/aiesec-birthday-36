@@ -360,6 +360,13 @@ html.ab36-tp .ab36p.t-popup .t-submit { position: relative; height: 62px !import
   background-image: linear-gradient(100deg, transparent 40%, rgba(255, 255, 255, 0.45) 50%, transparent 60%) !important; background-size: 300% 100% !important; background-position: 120% 0 !important; background-repeat: no-repeat !important; transition: background-position .8s ease, background-color .2s; }
 html.ab36-tp .ab36p.t-popup .t-submit:hover { background-position: -20% 0 !important; }
 html.ab36-tp .ab36p.t-popup .t-popup__container { border-top: 3px solid transparent; border-image: linear-gradient(90deg, #037ef3 0 33.3%, #5b4bc4 33.3% 66.6%, #cbb07a 66.6%) 1 !important; }
+.ab36-tgm { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(4, 5, 10, 0.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: ab36-fade .3s ease both; font-family: 'Montserrat', system-ui, sans-serif; }
+.ab36-tgm-box { width: min(360px, 100%); padding: 30px 26px 26px; text-align: center; color: #f1ede4; border-radius: 20px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), transparent 45%), radial-gradient(80% 60% at 50% 0%, rgba(3, 126, 243, 0.2), transparent 70%), rgba(13, 16, 36, 0.86); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 40px 80px rgba(0, 0, 0, 0.6); }
+.ab36-tgm-box svg { width: 34px; height: 34px; margin: 0 auto; color: #cbb07a; display: block; }
+.ab36-tgm-t { margin: 14px 0 0; font-size: 16px; line-height: 1.5; }
+.ab36-tgm-n { margin: 12px 0 18px; font-size: 54px; font-weight: 200; line-height: 1; color: #ead7a8; font-variant-numeric: tabular-nums; }
+.ab36-tgm-go { display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 12px; background: #c8ae78; color: #0b0d18 !important; font-size: 14px; font-weight: 500; letter-spacing: 0.06em; text-decoration: none !important; }
+.ab36-tgm-go:hover { background: #ead7a8; }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .ab36.f-glass { --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.07); --glass-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.015) 45%, transparent 70%); }
   .ab36.f-glass .nav.solid { background: var(--glass-sheen), rgba(8, 10, 20, 0.42); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); box-shadow: 0 1px 0 rgba(241, 237, 228, 0.12); }
