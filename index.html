@@ -726,7 +726,8 @@ html.ab36-soft.ab36-tp .ab36p.t-popup .t-checkbox__indicator { border-radius: 4p
       carpet:        true,  // красная дорожка, ведущая к рамке регистрации
       tildaPopupStyle: true, // попап регистрации Tilda в цветах и шрифтах страницы (false — как настроен в Tilda)
       glass:         true,  // лёгкое стекло: меню, дата/время/место, табло программы, нижняя кнопка на телефоне, попап (false — без него)
-      soft:          true   // мягко скруглённые углы у кнопок, карточек, билета и формы (false — прямые углы)
+      soft:          true,  // мягко скруглённые углы у кнопок, карточек, билета и формы (false — прямые углы)
+      ticketAfterReg: false  // true — после отправки формы билет получает имя гостя, появляются «До встречи на вечере» и кнопка «Сохранить билет»; false — страница не меняется, билет остаётся «Гость»
     },
 
     /* Плёнка: фото берутся по ссылке из GitHub (через jsDelivr). Если ссылка не открылась, берутся из папки рядом со страницей. */
@@ -1129,6 +1130,7 @@ html.ab36-soft.ab36-tp .ab36p.t-popup .t-checkbox__indicator { border-radius: 4p
       /* попап открывает сама Tilda по ссылке CONFIG.popup */
     });
   });
+  if (F.ticketAfterReg) {
   document.addEventListener('input', function (e) { var t = e.target; if (t && t.name === CONFIG.nameField && !root.contains(t)) setName(t.value); }, true);
 
   document.addEventListener('focusin', function (e) { var tk = field(e.target && e.target.form, CONFIG.ticketField); if (tk && !tk.value) tk.value = pending.code; }, true);
@@ -1149,6 +1151,7 @@ html.ab36-soft.ab36-tp .ab36p.t-popup .t-checkbox__indicator { border-radius: 4p
   }, true);
   var saved = store.get('ab36-guest');
   if (saved && saved.code) showTicket(saved, false);
+  } else store.set('ab36-guest', null); /* без билета после регистрации: страница не меняется, Tilda сама ведёт гостя дальше */
 
   /* билет картинкой 1080×1920 для сторис */
   document.getElementById('ab36-save').addEventListener('click', function () {
