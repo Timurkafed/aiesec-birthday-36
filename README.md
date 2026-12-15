@@ -140,3 +140,14 @@ npm i esbuild && node tools/build-tilda.js
 Бесплатный проект Supabase засыпает после недели без запросов — перед вечером откройте страницу или зайдите в панель Supabase, чтобы он был активен.
 
 Посмотреть страницу без базы: `awards.html?demo` — голоса хранятся только в этом браузере, пароль организатора `demo`.
+
+### Размещение на InfinityFree
+
+Готовый архив — `deploy/aiesec-awards-infinityfree.zip` (`index.html` = `awards.html` + `images/og.jpg`).
+
+1. Панель InfinityFree → **Online File Manager** (или FTP) → папка **`htdocs`**.
+2. Удалите оттуда стандартную заглушку `index2.html` (если есть).
+3. Загрузите `index.html` и папку `images` из архива (или загрузите zip и распакуйте его в `htdocs`).
+4. Откройте свой адрес: `https://ваш-сайт.infinityfreeapp.com` — голосование, `…/#admin` — итоги, `…/#show` — церемония.
+
+После правок в `awards.html` скопируйте его заново как `index.html`.
