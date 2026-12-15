@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIESEC Awards · 36 — голосование за номинации</title>
+<meta name="description" content="Выберите, кто из команды AIESEC in Almaty заслуживает статуэтку. Итоги объявим на AIESEC Birthday 19 декабря.">
+<meta property="og:title" content="AIESEC Awards · 36 — голосование">
+<meta property="og:description" content="Кто заслуживает статуэтку? Голосуйте за номинации вечера.">
+<meta property="og:image" content="images/og.jpg">
+<meta name="theme-color" content="#080a14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&family=Great+Vibes&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- ═══════════ AIESEC Awards · 36 — начало блока (для Tilda: всё от этой строки до конца блока — в T123) ═══════════ -->
+<style>
+html, body { background: #080a14; color-scheme: dark; margin: 0; }
+.aw {
+  --bg: #080a14; --bg-2: #0c0f1d; --panel: rgba(18, 22, 46, 0.55);
+  --ink: #f1ede4; --ink-2: rgba(241, 237, 228, 0.74); --ink-3: rgba(241, 237, 228, 0.5); --ink-4: rgba(241, 237, 228, 0.3);
+  --line: rgba(241, 237, 228, 0.12); --line-2: rgba(241, 237, 228, 0.22);
+  --gold: #cbb07a; --gold-hi: #ead7a8; --gold-lo: rgba(203, 176, 122, 0.16);
+  --red: #c41e34; --blue: #037ef3; --violet: #5b4bc4; --ok: #8fd3b4;
+  --f-b: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-s: 'Great Vibes', 'Segoe Script', cursive;
+  --f-d: 'Bodoni Moda', Didot, 'Bodoni 72', Georgia, serif;
+  --f-h: 'Caveat', 'Segoe Print', cursive;
+  --gut: clamp(20px, 5vw, 80px); --max: 1240px; --r: 18px; --r-s: 12px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --glass: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.015) 45%, transparent 70%);
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  position: relative; min-height: 100vh; background: var(--bg); color: var(--ink);
+  font-family: var(--f-b); font-size: 16px; line-height: 1.6; overflow-x: clip;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+.aw *, .aw *::before, .aw *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.aw [hidden] { display: none !important; }
+.aw a { color: inherit; text-decoration: none; }
+.aw svg { display: block; }
+.aw button, .aw input, .aw textarea { font: inherit; color: inherit; }
+.aw button { background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.aw button:disabled { cursor: default; }
+.aw :focus-visible { outline: 1.5px solid var(--gold-hi); outline-offset: 3px; }
+.aw p { text-wrap: pretty; }
+.aw .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.aw::after { content: ""; position: fixed; inset: 0; z-index: 990; pointer-events: none; opacity: 0.055; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.aw .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); position: relative; }
+
+/* кнопки */
+.aw .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 54px; padding: 0 30px; border-radius: var(--r-s); white-space: nowrap; font-size: 14px; font-weight: 500; letter-spacing: 0.06em; color: var(--ink); box-shadow: inset 0 0 0 1px var(--gold); transition: background-color .3s var(--ease), color .3s var(--ease), transform .15s, opacity .3s, box-shadow .3s; }
+.aw .btn:hover { background: var(--gold); color: var(--bg); }
+.aw .btn:active { transform: scale(0.97); }
+.aw .btn--fill { background: var(--gold); color: var(--bg); }
+.aw .btn--fill:hover { background: var(--gold-hi); }
+.aw .btn--ghost { box-shadow: inset 0 0 0 1px var(--line-2); }
+.aw .btn--ghost:hover { background: rgba(241, 237, 228, 0.08); color: var(--ink); }
+.aw .btn--sm { height: 42px; padding: 0 18px; font-size: 13px; }
+.aw .btn:disabled { opacity: 0.38; pointer-events: none; }
+.aw .btn .arr { transition: transform .3s var(--ease); }
+.aw .btn:hover .arr { transform: translateX(4px); }
+.aw .txt-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 13.5px; color: var(--ink-2); transition: color .2s; }
+.aw .txt-btn:hover { color: var(--ink); }
+
+/* навигация */
+.aw .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 800; display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 68px; padding: 0 max(var(--gut), calc((100% - var(--max)) / 2 + var(--gut))); transition: background-color .4s, box-shadow .4s; }
+.aw .nav.solid { background: var(--glass), rgba(8, 10, 20, 0.5); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); box-shadow: 0 1px 0 var(--line); }
+.aw .logo { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 600; font-size: 14px; letter-spacing: 0.14em; }
+.aw .logo b { font-family: var(--f-d); font-weight: 400; font-size: 20px; letter-spacing: 0; color: var(--gold-hi); }
+.aw .logo i { width: 1px; height: 18px; background: var(--line-2); }
+.aw .nav-r { display: flex; align-items: center; gap: 18px; }
+.aw .nav-r a { font-size: 13px; color: var(--ink-2); padding: 10px 0; transition: color .2s; }
+.aw .nav-r a:hover { color: var(--ink); }
+
+/* ═════ HERO ═════ */
+.aw .hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(130px, 18vh, 190px) 0 clamp(56px, 8vw, 96px); background: radial-gradient(45% 55% at 80% 30%, rgba(3, 126, 243, 0.2), transparent 70%), radial-gradient(50% 60% at 5% 100%, rgba(91, 75, 196, 0.28), transparent 70%), radial-gradient(70% 80% at 72% 38%, #121838 0%, #0b0e1e 45%, var(--bg) 80%); }
+.aw .light { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle 42vmax at var(--lx, 70%) var(--ly, 30%), rgba(234, 215, 168, 0.1), transparent 60%); }
+.aw .beam { position: absolute; z-index: -1; top: -20%; left: 58%; width: 46vw; height: 140%; pointer-events: none; background: conic-gradient(from 180deg at 50% 0%, transparent 168deg, rgba(234, 215, 168, 0.12) 180deg, transparent 192deg); filter: blur(6px); transform-origin: 50% 0; animation: aw-beam 9s ease-in-out infinite alternate; }
+@keyframes aw-beam { from { transform: rotate(-9deg); } to { transform: rotate(7deg); } }
+.aw .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
+.aw .kicker { display: inline-flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold-hi); }
+.aw .kicker::before { content: ""; width: 34px; height: 1px; background: currentColor; opacity: .7; }
+.aw .h-title { margin-top: 22px; line-height: 1; }
+.aw .h-title .w { display: block; font-weight: 500; font-size: clamp(26px, 3.6vw, 52px); letter-spacing: 0.2em; }
+.aw .h-title .s { display: block; margin-top: 0.02em; margin-left: -0.04em; font-family: var(--f-s); font-weight: 400; font-size: clamp(104px, 15vw, 230px); line-height: 0.9; background: linear-gradient(100deg, var(--gold) 0%, #fff4d6 28%, var(--gold-hi) 46%, var(--gold) 64%, #fff4d6 82%, var(--gold) 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: aw-shine 8s linear infinite; padding: 0.04em 0.12em 0.14em 0.02em; }
+@keyframes aw-shine { to { background-position: -220% 0; } }
+.aw .h-lead { margin-top: 22px; max-width: 34em; font-size: clamp(16px, 1.3vw, 18.5px); line-height: 1.7; color: var(--ink-2); }
+.aw .h-meta { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 34px; padding: 18px 26px; width: fit-content; max-width: 100%; border-radius: var(--r); background: var(--glass), rgba(20, 24, 50, 0.3); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: var(--glass-edge), 0 20px 40px -24px rgba(0, 0, 0, 0.7); }
+.aw .h-meta small { display: block; font-size: 11.5px; letter-spacing: 0.06em; color: var(--ink-3); }
+.aw .h-meta strong { display: block; margin-top: 2px; font-weight: 500; font-size: 16px; font-variant-numeric: tabular-nums; }
+.aw .h-meta .live::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; vertical-align: 2px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 rgba(143, 211, 180, 0.6); animation: aw-pulse 2s infinite; }
+.aw .h-meta .live.off::before { background: var(--red); animation: none; }
+@keyframes aw-pulse { 70% { box-shadow: 0 0 0 8px rgba(143, 211, 180, 0); } 100% { box-shadow: 0 0 0 0 rgba(143, 211, 180, 0); } }
+.aw .h-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 34px; }
+
+/* печать-медаль */
+.aw .medal { position: relative; width: clamp(170px, 20vw, 270px); aspect-ratio: 1; margin-bottom: 10px; }
+.aw .medal-ring { position: absolute; inset: 0; color: var(--gold-hi); animation: aw-spin 40s linear infinite; }
+.aw .medal-ring svg { width: 100%; height: 100%; }
+@keyframes aw-spin { to { transform: rotate(360deg); } }
+.aw .medal-core { position: absolute; inset: 21%; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(from var(--ang, 0deg), #ecd9a4, #b6cdfa, #cdb3ff, #f5e3b5, #a6e6d8, #ecd9a4); box-shadow: 0 18px 50px -10px rgba(234, 215, 168, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.45), inset 0 -10px 24px rgba(0, 0, 0, 0.18); color: #17132e; animation: aw-ang 10s linear infinite; }
+.aw .medal-core span { font-family: var(--f-d); font-size: clamp(46px, 5.6vw, 76px); line-height: 1; transform: translateY(-4%); }
+.aw .medal-core small { position: absolute; bottom: 22%; font-size: 9px; font-weight: 600; letter-spacing: 0.3em; }
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes aw-ang { to { --ang: 360deg; } }
+
+/* бегущая строка */
+.aw .marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 16px 0; background: rgba(12, 15, 29, 0.6); }
+.aw .mq-track { display: flex; width: max-content; animation: aw-mq 60s linear infinite; }
+.aw .mq-track span { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+.aw .mq-track span i { font-style: normal; color: var(--gold); }
+@keyframes aw-mq { to { transform: translateX(-50%); } }
+
+/* ═════ СЕКЦИИ ═════ */
+.aw .sec { padding: clamp(72px, 10vw, 140px) 0; }
+.aw .sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 40px; margin-bottom: clamp(36px, 5vw, 60px); }
+.aw .h2 { font-weight: 300; font-size: clamp(32px, 4.2vw, 56px); line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
+.aw .h2 em { font-style: normal; font-family: var(--f-s); font-size: 1.35em; line-height: 0.8; color: var(--gold-hi); }
+.aw .lead { font-size: clamp(15.5px, 1.2vw, 17.5px); line-height: 1.75; color: var(--ink-2); max-width: 34em; }
+
+.aw .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-bottom: clamp(40px, 6vw, 72px); border-radius: var(--r); overflow: hidden; background: var(--line); box-shadow: inset 0 0 0 1px var(--line); }
+.aw .step { padding: 24px 26px; background: var(--bg); }
+.aw .step b { font-family: var(--f-d); font-weight: 400; font-size: 34px; line-height: 1; color: var(--gold); }
+.aw .step h3 { margin-top: 12px; font-weight: 500; font-size: 15.5px; }
+.aw .step p { margin-top: 4px; font-size: 14px; color: var(--ink-3); line-height: 1.55; }
+
+.aw .notice { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: space-between; margin-bottom: 28px; padding: 16px 22px; border-radius: var(--r-s); background: var(--gold-lo); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.36); font-size: 14.5px; }
+.aw .notice.bad { background: rgba(196, 30, 52, 0.14); box-shadow: inset 0 0 0 1px rgba(196, 30, 52, 0.4); }
+
+/* ═════ КАРТОЧКИ НОМИНАЦИЙ ═════ */
+.aw .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; list-style: none; }
+.aw .card { position: relative; display: flex; flex-direction: column; width: 100%; min-height: 300px; padding: 26px 26px 22px; text-align: left; border-radius: var(--r); overflow: hidden; isolation: isolate; background: linear-gradient(170deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01) 50%), var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); transition: transform .45s var(--ease), box-shadow .35s, background-color .35s; opacity: 0; transform: translateY(26px); }
+.aw .card.in { opacity: 1; transform: none; transition: opacity .7s var(--ease) var(--d, 0s), transform .7s var(--ease) var(--d, 0s), box-shadow .35s; }
+.aw .card::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; background: radial-gradient(120% 70% at var(--mx, 50%) var(--my, 0%), rgba(234, 215, 168, 0.16), transparent 60%); transition: opacity .4s; }
+.aw .card:hover::before, .aw .card:focus-visible::before { opacity: 1; }
+.aw .card:hover { box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.5), 0 24px 50px -28px rgba(0, 0, 0, 0.9); }
+.aw .card.in:hover { transform: translateY(-4px); }
+.aw .card.done { box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.7); background: radial-gradient(90% 60% at 100% 0%, rgba(203, 176, 122, 0.14), transparent 70%), var(--bg-2); }
+.aw .c-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.aw .c-no { font-family: var(--f-d); font-size: 15px; letter-spacing: 0.04em; color: var(--gold); }
+.aw .c-tag { padding: 4px 10px; border-radius: 99px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-hi); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.4); }
+.aw .c-title { margin-top: 30px; font-weight: 300; font-size: clamp(24px, 2.1vw, 29px); line-height: 1.15; letter-spacing: -0.005em; text-wrap: balance; }
+.aw .c-desc { margin-top: 12px; font-size: 14.5px; line-height: 1.6; color: var(--ink-3); }
+.aw .c-foot { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 24px; }
+.aw .c-pick { min-width: 0; flex: 1; border-bottom: 1px dashed var(--line-2); padding-bottom: 4px; }
+.aw .c-pick small { display: block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-4); }
+.aw .c-pick span { display: block; min-height: 34px; font-family: var(--f-h); font-size: 27px; line-height: 1.25; color: var(--gold-hi); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aw .c-pick span:empty::before { content: "…"; color: var(--ink-4); }
+.aw .c-act { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold-hi); transition: background-color .3s, color .3s, transform .4s var(--ease); }
+.aw .card:hover .c-act { background: var(--gold); color: var(--bg); transform: rotate(90deg); }
+.aw .card.done .c-act { background: var(--gold); color: var(--bg); transform: none; }
+.aw .c-act svg { width: 18px; height: 18px; }
+.aw .grid.locked .card { pointer-events: none; }
+.aw .grid.locked .c-act { opacity: 0.3; }
+
+/* нижняя панель */
+.aw .dock { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 700; display: flex; align-items: center; gap: 22px; width: min(640px, calc(100% - 24px)); padding: 10px 10px 10px 24px; border-radius: 20px; background: var(--glass), rgba(16, 19, 40, 0.62); -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%); box-shadow: var(--glass-edge), 0 20px 50px rgba(0, 0, 0, 0.55); transform: translate(-50%, 140%); transition: transform .6s var(--ease); }
+.aw .dock.show { transform: translate(-50%, 0); }
+.aw .dock-p { flex: 1; min-width: 0; }
+.aw .dock-p div { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--ink-2); }
+.aw .dock-p b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.aw .bar { position: relative; height: 4px; margin-top: 9px; border-radius: 4px; background: rgba(241, 237, 228, 0.12); overflow: hidden; }
+.aw .bar i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--gold), var(--gold-hi)); transition: width .6s var(--ease); }
+.aw .dock .btn { height: 50px; padding: 0 24px; }
+
+/* ═════ ДИАЛОГИ ═════ */
+.aw-modal { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(4, 5, 10, 0.6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); animation: aw-fade .3s ease both; }
+.aw.aw-sub { display: contents; }
+.aw.aw-sub::after { content: none; }
+.aw-modal.out { animation: aw-fade .25s ease reverse both; }
+@keyframes aw-fade { from { opacity: 0; } }
+.aw .sheet { position: relative; width: min(620px, 100%); max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow: auto; overscroll-behavior: contain; padding: clamp(26px, 4vw, 40px); border-radius: 24px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), transparent 40%), radial-gradient(70% 40% at 100% 0%, rgba(124, 92, 230, 0.26), transparent 70%), rgba(13, 16, 36, 0.92); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 40px 80px rgba(0, 0, 0, 0.6); animation: aw-pop .45s var(--ease) both; }
+@keyframes aw-pop { from { opacity: 0; transform: translateY(24px) scale(0.98); } }
+.aw .x { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--ink-2); transition: background-color .2s, color .2s; }
+.aw .x:hover { background: rgba(241, 237, 228, 0.08); color: var(--ink); }
+.aw .x svg { width: 18px; height: 18px; }
+.aw .s-dots { display: flex; flex-wrap: wrap; gap: 5px; margin-right: 44px; }
+.aw .s-dots button { width: 22px; height: 22px; display: grid; place-items: center; }
+.aw .s-dots button::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(241, 237, 228, 0.16); transition: background-color .3s, transform .3s; }
+.aw .s-dots button.f::after { background: var(--gold); }
+.aw .s-dots button.cur::after { transform: scale(1.5); box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--gold-hi); }
+.aw .s-no { margin-top: 22px; font-family: var(--f-d); font-size: 15px; color: var(--gold); }
+.aw .s-title { margin-top: 6px; font-weight: 300; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; text-wrap: balance; }
+.aw .s-desc { margin-top: 10px; color: var(--ink-2); font-size: 15px; }
+.aw .field { display: block; margin-top: 24px; }
+.aw .field > span { display: block; margin-bottom: 8px; font-size: 13px; color: var(--ink-2); }
+.aw .field > span em { font-style: normal; color: var(--ink-4); }
+.aw .inp { display: block; width: 100%; height: 56px; padding: 0 18px; border: 0; border-radius: var(--r-s); background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(241, 237, 228, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.06); font-size: 17px; outline: none; transition: box-shadow .2s, background-color .2s; }
+.aw .inp::placeholder { color: var(--ink-4); }
+.aw .inp:focus { background: rgba(255, 255, 255, 0.09); box-shadow: inset 0 0 0 1.5px var(--gold-hi); }
+.aw .inp.err { box-shadow: inset 0 0 0 1.5px var(--red); animation: aw-shake .4s; }
+@keyframes aw-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.aw textarea.inp { height: 92px; padding: 14px 18px; resize: none; font-size: 15.5px; line-height: 1.5; }
+.aw .duo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
+.aw .duo b { font-family: var(--f-s); font-weight: 400; font-size: 34px; color: var(--gold-hi); line-height: 1; }
+.aw .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.aw .chips:empty { display: none; }
+.aw .chip { height: 34px; padding: 0 14px; border-radius: 99px; font-size: 13.5px; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); transition: background-color .2s, color .2s, box-shadow .2s; }
+.aw .chip:hover { background: var(--gold); color: var(--bg); box-shadow: none; }
+.aw .s-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 30px; }
+.aw .s-actions > div { display: flex; gap: 6px 18px; flex-wrap: wrap; }
+.aw .kbd { margin-top: 18px; font-size: 12px; color: var(--ink-4); }
+.aw .kbd kbd { padding: 1px 6px; border-radius: 4px; font: inherit; box-shadow: inset 0 0 0 1px var(--line-2); }
+
+.aw .sum { margin-top: 22px; list-style: none; border-top: 1px solid var(--line); }
+.aw .sum li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.aw .sum li span { color: var(--ink-3); }
+.aw .sum li b { font-family: var(--f-h); font-weight: 500; font-size: 21px; line-height: 1.2; color: var(--gold-hi); text-align: right; }
+.aw .err-msg { margin-top: 14px; font-size: 14px; color: #ff8c9b; }
+.aw .hint { margin-top: 8px; font-size: 12.5px; color: var(--ink-4); }
+
+/* успех: конверт */
+.aw .sent { text-align: center; }
+.aw .env { position: relative; width: min(260px, 70%); aspect-ratio: 1.5; margin: 6px auto 8px; perspective: 800px; }
+.aw .env-back, .aw .env-front, .aw .env-flap, .aw .env-card { position: absolute; }
+.aw .env-back { inset: 0; border-radius: 10px; background: linear-gradient(180deg, #2a2242, #1a1530); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.4); }
+.aw .env-card { left: 8%; right: 8%; top: 10%; height: 82%; border-radius: 6px; background: linear-gradient(160deg, #fbf3de, #eedcb0); display: grid; place-items: center; font-family: var(--f-s); font-size: 30px; color: #4a3820; animation: aw-card 1s var(--ease) .15s both; }
+@keyframes aw-card { from { transform: translateY(-60%); } }
+.aw .env-front { inset: 0; border-radius: 10px; background: linear-gradient(160deg, #2f2650 0%, #221b3c 100%); clip-path: polygon(0 28%, 50% 62%, 100% 28%, 100% 100%, 0 100%); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.4); }
+.aw .env-flap { left: 0; right: 0; top: 0; height: 64%; transform-origin: 50% 0; background: linear-gradient(180deg, #3a2f5e, #2a2245); clip-path: polygon(0 0, 100% 0, 50% 100%); transform: rotateX(180deg); animation: aw-flap .7s var(--ease) 1s both; z-index: 2; }
+@keyframes aw-flap { to { transform: rotateX(0); } }
+.aw .env-seal { position: absolute; left: 50%; top: 56%; z-index: 3; width: 64px; height: 64px; margin: -32px 0 0 -32px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e84a5f, #a3122a 60%, #6d0a1b); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), inset 0 0 0 4px rgba(0, 0, 0, 0.12); font-family: var(--f-d); font-size: 22px; color: rgba(255, 228, 228, 0.92); animation: aw-stamp .5s cubic-bezier(0.3, 1.6, 0.5, 1) 1.6s both; }
+@keyframes aw-stamp { from { opacity: 0; transform: scale(2.2) rotate(-25deg); } }
+.aw .sent h2 { margin-top: 10px; font-family: var(--f-s); font-weight: 400; font-size: clamp(54px, 9vw, 76px); line-height: 1.05; color: var(--gold-hi); }
+.aw .sent p { margin: 8px auto 0; max-width: 26em; color: var(--ink-2); }
+.aw .sent .s-actions { justify-content: center; }
+
+/* toast */
+.aw-toast { position: fixed; left: 50%; top: 84px; z-index: 3000; padding: 12px 20px; border-radius: 12px; transform: translateX(-50%); background: rgba(16, 19, 40, 0.92); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.4), 0 12px 30px rgba(0, 0, 0, 0.5); color: #f1ede4; font: 500 14px/1.4 'Montserrat', sans-serif; animation: aw-fade .3s both; }
+
+/* подвал */
+.aw .foot { padding: 50px 0 130px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+.aw .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 30px; }
+.aw .foot a:hover { color: var(--ink); }
+
+/* ═════ АДМИНКА ═════ */
+.aw .adm { padding: 110px 0 120px; }
+.aw .login { width: min(440px, 100%); margin: 10vh auto 0; padding: 36px; border-radius: 24px; background: var(--glass), var(--bg-2); box-shadow: inset 0 0 0 1px rgba(203, 176, 122, 0.35); }
+.aw .login h1 { font-family: var(--f-s); font-weight: 400; font-size: 56px; line-height: 1; color: var(--gold-hi); }
+.aw .login form { margin-top: 10px; }
+.aw .login .btn { width: 100%; margin-top: 16px; }
+.aw .a-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }
+.aw .a-head h1 { font-weight: 300; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; }
+.aw .a-head h1 em { font-style: normal; font-family: var(--f-s); color: var(--gold-hi); font-size: 1.3em; }
+.aw .a-tools { display: flex; flex-wrap: wrap; gap: 10px; }
+.aw .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 30px; }
+.aw .stat { padding: 18px 20px; border-radius: var(--r); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); }
+.aw .stat small { display: block; font-size: 12px; color: var(--ink-3); }
+.aw .stat b { display: block; margin-top: 4px; font-family: var(--f-d); font-weight: 400; font-size: 34px; line-height: 1.1; color: var(--gold-hi); font-variant-numeric: tabular-nums; }
+.aw .stat .row { display: flex; gap: 8px; margin-top: 8px; }
+.aw .stat .row .inp { height: 40px; font-size: 14px; padding: 0 12px; }
+.aw .stat .row .btn { height: 40px; padding: 0 14px; }
+.aw .res { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; margin-top: 30px; }
+.aw .rc { padding: 22px 22px 18px; border-radius: var(--r); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); }
+.aw .rc h3 { display: flex; align-items: baseline; gap: 10px; font-weight: 400; font-size: 19px; line-height: 1.25; }
+.aw .rc h3 small { font-family: var(--f-d); font-size: 14px; color: var(--gold); }
+.aw .rc .meta { margin-top: 2px; font-size: 12.5px; color: var(--ink-4); }
+.aw .rows { margin-top: 14px; list-style: none; }
+.aw .rows li { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 8px 0; }
+.aw .rows li + li { border-top: 1px solid var(--line); }
+.aw .rows .nm { font-size: 15px; min-width: 0; overflow-wrap: anywhere; }
+.aw .rows li.win .nm { color: var(--gold-hi); font-weight: 500; }
+.aw .rows li.win .nm::before { content: "★ "; color: var(--gold); }
+.aw .rows .vt { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--ink-2); }
+.aw .rows .bar { grid-column: 1 / -1; margin-top: 0; height: 3px; }
+.aw .rows details { grid-column: 1 / -1; font-size: 13px; color: var(--ink-3); }
+.aw .rows summary { cursor: pointer; width: fit-content; color: var(--ink-4); }
+.aw .rows details p { margin-top: 6px; padding-left: 12px; border-left: 2px solid var(--gold-lo); font-style: italic; }
+.aw .rc .more { margin-top: 6px; font-size: 12.5px; color: var(--ink-3); }
+.aw .rc .empty { margin-top: 14px; font-size: 14px; color: var(--ink-4); }
+.aw .voters { margin-top: 40px; }
+.aw .voters h2 { font-weight: 300; font-size: 26px; }
+.aw .vt-list { margin-top: 14px; list-style: none; columns: 2 320px; column-gap: 24px; }
+.aw .vt-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); break-inside: avoid; font-size: 14px; }
+.aw .vt-list li span { color: var(--ink-4); font-size: 12.5px; white-space: nowrap; }
+.aw .vt-list button { width: 32px; height: 32px; border-radius: 50%; color: var(--ink-4); }
+.aw .vt-list button:hover { background: rgba(196, 30, 52, 0.2); color: #ff8c9b; }
+.aw .vt-list .dup { color: #ffb36b; }
+
+/* ═════ ЦЕРЕМОНИЯ ═════ */
+.aw.show-mode { overflow: hidden; height: 100vh; height: 100dvh; }
+.aw .stage { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; isolation: isolate; cursor: pointer; user-select: none; background: radial-gradient(50% 60% at 50% 40%, #151b40 0%, #0b0e1e 55%, #05060d 100%); }
+.aw .stage .beam { left: 27%; width: 46vw; animation-duration: 7s; }
+.aw .stage .beam.b2 { left: auto; right: 27%; transform-origin: 50% 0; animation-delay: -3s; animation-direction: alternate-reverse; }
+.aw .curtain { position: absolute; top: 0; bottom: 0; z-index: 5; width: 51%; background: repeating-linear-gradient(90deg, #5c0a17 0 2%, #8a1326 4%, #6e0d1d 6%, #4a0812 8%), #6e0d1d; box-shadow: inset 0 -80px 120px rgba(0, 0, 0, 0.6); transition: transform 1.6s cubic-bezier(0.7, 0, 0.2, 1); }
+.aw .curtain::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 20%, transparent 80%, rgba(0, 0, 0, 0.5)); }
+.aw .curtain.l { left: 0; transform-origin: left; }
+.aw .curtain.r { right: 0; }
+.aw .stage.open .curtain.l { transform: translateX(-96%); }
+.aw .stage.open .curtain.r { transform: translateX(96%); }
+.aw .slide { position: relative; z-index: 2; width: min(1200px, 92vw); text-align: center; }
+.aw .slide > * { animation: aw-rise .9s var(--ease) both; }
+@keyframes aw-rise { from { opacity: 0; transform: translateY(30px); filter: blur(8px); } }
+.aw .sl-k { font-size: clamp(13px, 1.4vw, 18px); font-weight: 500; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold-hi); }
+.aw .sl-t { margin-top: 2vh; font-weight: 300; font-size: clamp(44px, 7.4vw, 120px); line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance; }
+.aw .sl-d { margin: 3vh auto 0; max-width: 32em; font-size: clamp(16px, 1.8vw, 26px); color: var(--ink-2); }
+.aw .sl-s { font-family: var(--f-s); font-weight: 400; font-size: clamp(110px, 17vw, 280px); line-height: 0.95; background: linear-gradient(100deg, var(--gold) 0%, #fff4d6 28%, var(--gold-hi) 46%, var(--gold) 64%, #fff4d6 82%, var(--gold) 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: aw-rise .9s var(--ease) both, aw-shine 6s linear infinite; padding: 0.05em 0.15em 0.15em; }
+.aw .noms { display: flex; flex-wrap: wrap; justify-content: center; gap: 2vh 4vw; margin-top: 5vh; list-style: none; }
+.aw .noms li { font-family: var(--f-h); font-size: clamp(30px, 3.8vw, 58px); line-height: 1.1; color: var(--ink); animation: aw-rise .9s var(--ease) both; }
+.aw .envelope-btn { position: relative; width: clamp(240px, 26vw, 380px); aspect-ratio: 1.5; margin: 5vh auto 0; }
+.aw .envelope-btn .env { width: 100%; margin: 0; }
+.aw .envelope-btn .env-flap { animation: none; transform: none; }
+.aw .envelope-btn .env-seal { animation: aw-breathe 2s ease-in-out infinite; width: 82px; height: 82px; margin: -41px 0 0 -41px; font-size: 28px; }
+@keyframes aw-breathe { 50% { transform: scale(1.08); box-shadow: 0 6px 30px rgba(232, 74, 95, 0.6); } }
+.aw .winner { margin-top: 2vh; font-family: var(--f-s); font-weight: 400; font-size: clamp(76px, 12vw, 210px); line-height: 1.05; color: var(--gold-hi); text-shadow: 0 0 60px rgba(234, 215, 168, 0.35); animation: aw-win 1.4s var(--ease) both !important; text-wrap: balance; }
+@keyframes aw-win { from { opacity: 0; transform: scale(0.6); filter: blur(20px); letter-spacing: 0.2em; } }
+.aw .votes-line { margin-top: 2vh; font-size: clamp(14px, 1.4vw, 20px); letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-3); }
+.aw .sh-hud { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 26px; font-size: 12.5px; color: var(--ink-4); transition: opacity .5s; }
+.aw .stage.idle .sh-hud { opacity: 0; }
+.aw .sh-hud button { min-height: 36px; padding: 0 12px; border-radius: 8px; color: var(--ink-3); }
+.aw .sh-hud button:hover { background: rgba(255, 255, 255, 0.08); color: var(--ink); }
+.aw .sh-prog { position: fixed; left: 0; top: 0; z-index: 10; height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-hi)); transition: width .6s var(--ease); }
+.aw canvas.confetti { position: fixed; inset: 0; z-index: 2500; pointer-events: none; width: 100%; height: 100%; }
+
+/* ═════ АДАПТИВ ═════ */
+@media (max-width: 900px) {
+  .aw .hero-grid { grid-template-columns: 1fr; }
+  .aw .medal { position: absolute; right: calc(var(--gut) - 40px); top: 86px; width: 150px; opacity: 0.55; }
+  .aw .steps { grid-template-columns: 1fr; }
+  .aw .stats { grid-template-columns: 1fr 1fr; }
+  .aw .nav-r a.hide-m { display: none; }
+}
+@media (max-width: 560px) {
+  .aw .h-title .s { font-size: 31vw; }
+  .aw .h-meta { gap: 12px 26px; padding: 14px 18px; }
+  .aw .card { min-height: 0; padding: 22px 20px 18px; }
+  .aw .c-title { margin-top: 18px; }
+  .aw .dock { gap: 14px; padding-left: 18px; }
+  .aw .dock .btn { padding: 0 16px; font-size: 13px; }
+  .aw .dock .btn .long { display: none; }
+  .aw-modal { align-items: flex-end; padding: 0; }
+  .aw .sheet { border-radius: 24px 24px 0 0; max-height: 94dvh; padding-bottom: max(26px, env(safe-area-inset-bottom)); animation-name: aw-up; }
+  @keyframes aw-up { from { transform: translateY(100%); } }
+  .aw .s-actions .btn--fill { flex: 1; }
+  .aw .duo { grid-template-columns: 1fr; }
+  .aw .duo b { text-align: center; font-size: 28px; }
+  .aw .res { grid-template-columns: 1fr; }
+  .aw .stats { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aw *, .aw *::before, .aw *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .aw .card { opacity: 1; transform: none; }
+}
+</style>
+
+<div class="aw" id="aw">
+  <!-- навигация -->
+  <header class="nav" id="aw-nav">
+    <a class="logo" href="#" aria-label="AIESEC Awards 36 — к началу"><span>AIESEC</span><i></i><b>36</b></a>
+    <nav class="nav-r" aria-label="Разделы">
+      <a href="#aw-noms" class="hide-m" data-scroll>Номинации</a>
+      <a href="" id="aw-site" class="hide-m" hidden>Сайт вечера</a>
+      <button class="btn btn--sm" type="button" data-start>Голосовать</button>
+    </nav>
+  </header>
+
+  <!-- ═════ ГОЛОСОВАНИЕ ═════ -->
+  <main id="aw-vote">
+    <section class="hero" aria-labelledby="aw-h1">
+      <div class="light" aria-hidden="true"></div>
+      <div class="beam" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">AIESEC in Almaty · 36 лет</p>
+          <h1 class="h-title" id="aw-h1"><span class="w">AIESEC</span><span class="s">Awards</span></h1>
+          <p class="h-lead">Голосование за номинации вечера. Выберите, кто из команды заслуживает статуэтку: впишите имя в каждую номинацию, которую хотите заполнить. Голоса тайные — победителей объявим со сцены на AIESEC Birthday.</p>
+          <div class="h-meta" role="group" aria-label="Статус голосования">
+            <div><small>Голосование</small><strong class="live" id="aw-state">открыто</strong></div>
+            <div><small id="aw-left-l">До закрытия</small><strong id="aw-left">—</strong></div>
+            <div><small>Уже проголосовали</small><strong id="aw-count">—</strong></div>
+          </div>
+          <div class="h-actions">
+            <button class="btn btn--fill" type="button" data-start>Начать голосование <span class="arr" aria-hidden="true">→</span></button>
+            <a class="txt-btn" href="#aw-noms" data-scroll>Посмотреть номинации ↓</a>
+          </div>
+        </div>
+        <div class="medal" aria-hidden="true">
+          <div class="medal-ring"><svg viewBox="0 0 100 100"><defs><path id="aw-ring" d="M50 50 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><circle cx="50" cy="50" r="49.3" fill="none" stroke="currentColor" stroke-width=".35" opacity=".5"/><text font-size="5.6" font-weight="600" fill="currentColor" style="font-family:Montserrat,sans-serif;letter-spacing:.3px"><textPath href="#aw-ring" textLength="274" lengthAdjust="spacing">AIESEC AWARDS · ВЫБОР КОМАНДЫ · ALMATY · 1990 — 2026 ·</textPath></text></svg></div>
+          <div class="medal-core"><span>36</span><small>AWARDS</small></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="mq-track" id="aw-mq"></div></div>
+
+    <section class="sec" id="aw-noms" aria-labelledby="aw-noms-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="h2" id="aw-noms-h"><span id="aw-nom-count">14</span> номинаций. <em>Ваш выбор</em></h2>
+          <p class="lead">Не обязательно заполнять всё — достаточно одной номинации. Пока голосование открыто, свой выбор можно изменить.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><b>1</b><h3>Откройте номинацию</h3><p>Нажмите на карточку — внутри короткое описание.</p></div>
+          <div class="step"><b>2</b><h3>Впишите имя</h3><p>Имя и фамилия, чтобы мы не перепутали двух Ань. Можно добавить, почему.</p></div>
+          <div class="step"><b>3</b><h3>Запечатайте конверт</h3><p>Отправьте голос. Конверты вскроем на сцене 19 декабря.</p></div>
+        </div>
+        <div class="notice" id="aw-notice" hidden></div>
+        <ul class="grid" id="aw-grid" role="list"></ul>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="wrap">
+        <span>AIESEC in Almaty · 1990 — 2026</span>
+        <span>Голоса видят только организаторы · <a href="#admin">Для организаторов</a></span>
+      </div>
+    </footer>
+
+    <div class="dock" id="aw-dock" role="region" aria-label="Ваш бюллетень">
+      <div class="dock-p">
+        <div><span>Заполнено</span><b><span id="aw-filled">0</span> / <span id="aw-total">0</span></b></div>
+        <div class="bar"><i id="aw-bar"></i></div>
+      </div>
+      <button class="btn btn--fill" type="button" id="aw-send" disabled><span class="long">Запечатать</span><span>голос</span> <span class="arr" aria-hidden="true">→</span></button>
+    </div>
+  </main>
+
+  <!-- ═════ ДЛЯ ОРГАНИЗАТОРОВ ═════ -->
+  <main id="aw-admin" class="adm" hidden>
+    <div class="wrap">
+      <div class="login" id="aw-login">
+        <h1>Итоги</h1>
+        <p class="lead">Только для организаторов. Введите пароль — с ним видны голоса, ими можно управлять и запустить церемонию.</p>
+        <form id="aw-login-f">
+          <label class="field"><span>Пароль</span><input class="inp" type="password" id="aw-key" autocomplete="current-password" required></label>
+          <p class="err-msg" id="aw-login-err" hidden></p>
+          <button class="btn btn--fill" type="submit">Войти</button>
+        </form>
+      </div>
+      <div id="aw-board" hidden>
+        <div class="a-head">
+          <h1>Итоги <em>голосования</em></h1>
+          <div class="a-tools">
+            <button class="btn btn--fill btn--sm" type="button" id="aw-go-show">Церемония ▶</button>
+            <button class="btn btn--sm" type="button" id="aw-toggle">Закрыть голосование</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="aw-csv">Скачать CSV</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="aw-refresh">Обновить</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="aw-logout">Выйти</button>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><small>Бюллетеней</small><b id="aw-s-ballots">0</b></div>
+          <div class="stat"><small>Голосов всего</small><b id="aw-s-votes">0</b></div>
+          <div class="stat"><small>Статус</small><b id="aw-s-state">—</b></div>
+          <div class="stat"><small>Кодовое слово (пусто — без кода)</small>
+            <form class="row" id="aw-code-f"><input class="inp" id="aw-code" maxlength="40" placeholder="без кода"><button class="btn btn--sm" type="submit">OK</button></form>
+          </div>
+        </div>
+        <div class="res" id="aw-res"></div>
+        <div class="voters">
+          <h2>Кто проголосовал</h2>
+          <p class="hint">Оранжевым — одинаковые имена (возможны повторные голоса с разных телефонов). Крестик удаляет бюллетень.</p>
+          <ul class="vt-list" id="aw-voters"></ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═════ ЦЕРЕМОНИЯ ═════ -->
+  <div id="aw-show" hidden>
+    <div class="stage" id="aw-stage">
+      <div class="beam" aria-hidden="true"></div><div class="beam b2" aria-hidden="true"></div>
+      <div class="curtain l" aria-hidden="true"></div><div class="curtain r" aria-hidden="true"></div>
+      <div class="slide" id="aw-slide" aria-live="polite"></div>
+      <div class="sh-prog" id="aw-prog"></div>
+      <div class="sh-hud">
+        <span>→ / пробел / клик — дальше · ← — назад · F — полный экран · V — голоса · N — номинанты</span>
+        <span><button type="button" id="aw-sh-exit">× Выйти</button></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ══════════ CONFIG — меняйте здесь ══════════ */
+  var CONFIG = {
+    // База голосов (Supabase). Пусто — демо-режим: голоса хранятся только в этом браузере (пароль организатора: demo)
+    supabaseUrl: '',
+    supabaseKey: '',          // publishable / anon ключ (его можно показывать, голоса он не раскрывает)
+    closesAt: '2026-12-19T20:30:00+05:00', // запасной срок, если база недоступна; настоящий хранится в базе
+    eventDate: '19 декабря',
+    siteUrl: '',              // ссылка на сайт вечера (кнопка «Сайт вечера»); пусто — кнопки нет
+    nomineesOnStage: 3,       // сколько номинантов показывать на церемонии перед вскрытием конверта (0 — не показывать)
+    showVotes: false,         // показывать ли число голосов у победителя на церемонии (на сцене переключается клавишей V)
+
+    // Подсказки имён при вводе (необязательно): ['Аружан Сатпаева', 'Тимур ...', ...]
+    people: [],
+
+    // Номинации: id — латиницей, не меняйте после начала голосования; duo: true — два имени
+    nominations: [
+      { id: 'director',  title: 'Режиссёр года',            desc: 'Лидер, который собрал команду, поверил в сценарий и довёл его до финальных титров.' },
+      { id: 'debut',     title: 'Открытие года',            desc: 'Новичок, который ворвался в AIESEC и с первых дней светится, как главный герой.' },
+      { id: 'support',   title: 'Лучшая роль второго плана', desc: 'Тот, кто всегда подставит плечо и спасёт сцену — даже если его нет в титрах.' },
+      { id: 'boxoffice', title: 'Кассовый рекорд',          desc: 'Мастер продаж и партнёрств: закрывает сделки, как блокбастеры собирают кассу.' },
+      { id: 'writer',    title: 'Сценарист года',           desc: 'Генератор идей: придумал больше всех и так, что все загорелись.' },
+      { id: 'spotlight', title: 'Звезда соцсетей',          desc: 'Сторис, рилсы, фото, контент — без этого человека лента LC была бы пустой.' },
+      { id: 'duo',       title: 'Дуэт года',                desc: 'Пара, которая работает как один человек: понимают друг друга без слов.', duo: true, tag: 'Дуэт' },
+      { id: 'soul',      title: 'Душа съёмочной площадки',  desc: 'С этим человеком тепло на любом митинге, выезде и после него.' },
+      { id: 'energy',    title: 'Энергия в кадре',          desc: 'Заряжает всех вокруг — даже в 8 утра на конференции.' },
+      { id: 'deadline',  title: 'Мастер дедлайнов',         desc: 'Сдаёт всё в 23:59 — и каждый раз идеально. Монтаж в последнюю ночь — его жанр.' },
+      { id: 'meme',      title: 'Мем года',                 desc: 'Человек-цитата: его фразы, стикеры и истории знает весь LC.' },
+      { id: 'global',    title: 'Глобальный гражданин',     desc: 'Жил идеей обмена: ездил, принимал стажёров, дружит со всем миром.' },
+      { id: 'legend',    title: 'Легенда',                  desc: 'Alumni или ветеран, без которого AIESEC в Алматы не был бы прежним.' },
+      { id: 'look',      title: 'Образ вечера',             desc: 'Самый голливудский образ на AIESEC Birthday. Заполняйте прямо на вечере — до закрытия голосования.', tag: 'На вечере' }
+    ]
+  };
+
+  /* ══════════ утилиты ══════════ */
+  var root = document.getElementById('aw');
+  function $(s, c) { return (c || root).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || root).querySelectorAll(s)); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function norm(s) { return String(s || '').trim().replace(/[Ёё]/g, function (c) { return c === 'Ё' ? 'Е' : 'е'; }).replace(/\s+/g, ' ').toLowerCase(); }
+  function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function plural(n, a, b, c) { var m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? b : c; }
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  var sess = {
+    get: function (k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } },
+    set: function (k, v) { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch (e) {} }
+  };
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var b = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(b);
+    b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    var h = Array.prototype.map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join('');
+    return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
+  }
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NOMS = CONFIG.nominations;
+  var BY_ID = {}; NOMS.forEach(function (n, i) { n.no = pad(i + 1); BY_ID[n.id] = n; });
+  var ICON_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+  var ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+  function toast(msg, ms) {
+    var t = el('div', 'aw-toast'); t.setAttribute('role', 'status'); t.textContent = msg;
+    document.body.appendChild(t); setTimeout(function () { t.remove(); }, ms || 2600);
+  }
+
+  /* ══════════ API: Supabase или демо ══════════ */
+  var LIVE = !!(CONFIG.supabaseUrl && CONFIG.supabaseKey);
+  var ERR = {
+    closed: 'Голосование уже закрыто.',
+    bad_code: 'Неверное кодовое слово. Его объявляют организаторы.',
+    no_name: 'Напишите своё имя — минимум 2 буквы.',
+    empty: 'Заполните хотя бы одну номинацию.',
+    bad_key: 'Неверный пароль.',
+    net: 'Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.'
+  };
+  function rpc(fn, args) {
+    if (!LIVE) return demo(fn, args || {});
+    return fetch(CONFIG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: CONFIG.supabaseKey, Authorization: 'Bearer ' + CONFIG.supabaseKey },
+      body: JSON.stringify(args || {})
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var d = null; try { d = t ? JSON.parse(t) : null; } catch (e) {}
+        if (!r.ok) { var m = (d && d.message) || 'net'; throw new Error(ERR[m] ? m : 'net'); }
+        return d;
+      });
+    }, function () { throw new Error('net'); });
+  }
+  function errText(e) { return ERR[e && e.message] || ERR.net; }
+
+  // демо: всё в localStorage этого браузера
+  function demo(fn, a) {
+    var db = store.get('aw36-demo', null) || { open: true, code: '', closes: CONFIG.closesAt, ballots: {} };
+    function status() { return { open: db.open && (!db.closes || Date.now() < Date.parse(db.closes)), closes_at: db.closes, needs_code: !!db.code, ballots: Object.keys(db.ballots).length }; }
+    function check() { if (a.p_key !== 'demo') throw new Error('bad_key'); }
+    return new Promise(function (res) { setTimeout(res, 350); }).then(function () {
+      var out;
+      if (fn === 'ab36_status') out = status();
+      else if (fn === 'ab36_my') { var b = db.ballots[a.p_voter]; out = b ? { name: b.name, picks: b.picks } : null; }
+      else if (fn === 'ab36_vote') {
+        if (!status().open) throw new Error('closed');
+        if (db.code && norm(a.p_code) !== norm(db.code)) throw new Error('bad_code');
+        if (clean(a.p_name).length < 2) throw new Error('no_name');
+        if (!Object.keys(a.p_picks || {}).length) throw new Error('empty');
+        var prev = db.ballots[a.p_voter];
+        db.ballots[a.p_voter] = { name: clean(a.p_name), picks: a.p_picks, at: new Date().toISOString(), edits: prev ? prev.edits + 1 : 0 };
+        out = { ok: true, ballots: Object.keys(db.ballots).length };
+      } else if (fn === 'ab36_admin') {
+        check();
+        if (a.p_open != null) db.open = a.p_open;
+        if (a.p_code != null) db.code = clean(a.p_code);
+        if (a.p_clear_closes) db.closes = null; else if (a.p_closes_at) db.closes = a.p_closes_at;
+        out = status();
+      } else if (fn === 'ab36_delete') { check(); delete db.ballots[a.p_voter]; out = status(); }
+      else if (fn === 'ab36_results') {
+        check();
+        var noms = {}, voters = [];
+        Object.keys(db.ballots).forEach(function (id) {
+          var b = db.ballots[id];
+          voters.push({ id: id, name: b.name, n: Object.keys(b.picks).length, at: b.at, edits: b.edits });
+          Object.keys(b.picks).forEach(function (k) {
+            var p = b.picks[k], key = norm(p.n); if (!key) return;
+            var nm = noms[k] || (noms[k] = { total: 0, map: {} });
+            var g = nm.map[key] || (nm.map[key] = { name: clean(p.n), votes: 0, why: [] });
+            g.votes++; nm.total++; if (p.w) g.why.push(p.w);
+          });
+        });
+        Object.keys(noms).forEach(function (k) {
+          noms[k].list = Object.keys(noms[k].map).map(function (x) { return noms[k].map[x]; }).sort(function (x, y) { return y.votes - x.votes || x.name.localeCompare(y.name); });
+          delete noms[k].map;
+        });
+        voters.sort(function (x, y) { return x.at < y.at ? 1 : -1; });
+        out = { ballots: voters.length, status: status(), code: db.code, noms: noms, voters: voters };
+      }
+      store.set('aw36-demo', db);
+      return out;
+    });
+  }
+
+  /* ══════════ состояние избирателя ══════════ */
+  var voter = store.get('aw36-voter', null);
+  if (!voter) { voter = uuid(); store.set('aw36-voter', voter); }
+  var draft = store.get('aw36-draft', {});         // { nomId: { n, w } }
+  var me = store.get('aw36-me', { name: '', sent: false, code: '' });
+  var status = { open: true, closes_at: CONFIG.closesAt, needs_code: false, ballots: null };
+  function saveDraft() { store.set('aw36-draft', draft); }
+  function saveMe() { store.set('aw36-me', me); }
+  function filled() { return NOMS.filter(function (n) { return draft[n.id] && clean(draft[n.id].n); }).length; }
+  var dirty = store.get('aw36-dirty', false);
+  function setDirty(v) { dirty = v; store.set('aw36-dirty', v); }
+
+  /* ══════════ общий UI ══════════ */
+  var nav = $('#aw-nav');
+  function onScroll() { nav.classList.toggle('solid', window.scrollY > 30); dock.classList.toggle('show', !$('#aw-vote').hidden && window.scrollY > window.innerHeight * 0.55); }
+  if (CONFIG.siteUrl) { var sl = $('#aw-site'); sl.href = CONFIG.siteUrl; sl.hidden = false; }
+
+  // свет за курсором
+  var hero = $('.hero'), light = $('.light');
+  if (!reduce && hero) hero.addEventListener('pointermove', function (e) {
+    var r = hero.getBoundingClientRect();
+    light.style.setProperty('--lx', ((e.clientX - r.left) / r.width * 100) + '%');
+    light.style.setProperty('--ly', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+
+  // бегущая строка
+  (function () {
+    var s = NOMS.map(function (n) { return esc(n.title) + ' <i>✦</i>'; }).join(' ');
+    $('#aw-mq').innerHTML = '<span>' + s + '</span><span>' + s + '</span>';
+  })();
+  $('#aw-nom-count').textContent = NOMS.length;
+
+  $$('[data-scroll]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var t = document.querySelector(a.getAttribute('href')); if (!t) return;
+      e.preventDefault(); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* ══════════ карточки ══════════ */
+  var grid = $('#aw-grid'), dock = $('#aw-dock');
+  function pickText(n) { var d = draft[n.id]; return d && clean(d.n) ? d.n : ''; }
+  function renderGrid() {
+    grid.innerHTML = '';
+    NOMS.forEach(function (n, i) {
+      var li = el('li');
+      var b = el('button', 'card');
+      b.type = 'button'; b.dataset.id = n.id; b.style.setProperty('--d', (i % 3) * 0.08 + 's');
+      b.innerHTML =
+        '<div class="c-top"><span class="c-no">№ ' + n.no + '</span>' + (n.tag ? '<span class="c-tag">' + esc(n.tag) + '</span>' : '') + '</div>' +
+        '<h3 class="c-title">' + esc(n.title) + '</h3>' +
+        '<p class="c-desc">' + esc(n.desc) + '</p>' +
+        '<div class="c-foot"><div class="c-pick"><small>Ваш выбор</small><span></span></div><span class="c-act" aria-hidden="true"></span></div>';
+      b.addEventListener('click', function () { openSheet(i); });
+      b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); b.style.setProperty('--mx', (e.clientX - r.left) + 'px'); b.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+      li.appendChild(b); grid.appendChild(li);
+    });
+    updateCards();
+    // появление при прокрутке
+    var cards = $$('.card', grid);
+    if (!('IntersectionObserver' in window) || reduce) { cards.forEach(function (c) { c.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    cards.forEach(function (c) { io.observe(c); });
+  }
+  function updateCards() {
+    $$('.card', grid).forEach(function (b) {
+      var n = BY_ID[b.dataset.id], t = pickText(n);
+      b.classList.toggle('done', !!t);
+      $('.c-pick span', b).textContent = t;
+      $('.c-act', b).innerHTML = t ? ICON_OK : ICON_PLUS;
+      b.setAttribute('aria-label', 'Номинация ' + n.no + ': ' + n.title + (t ? '. Ваш выбор: ' + t : '. Не заполнено'));
+    });
+    var f = filled();
+    $('#aw-filled').textContent = f; $('#aw-total').textContent = NOMS.length;
+    $('#aw-bar').style.width = (f / NOMS.length * 100) + '%';
+    var send = $('#aw-send');
+    send.disabled = !f || !status.open;
+    $('.long', send).textContent = me.sent ? 'Обновить' : 'Запечатать';
+    renderNotice();
+  }
+  function renderNotice() {
+    var n = $('#aw-notice'); n.classList.remove('bad');
+    grid.classList.toggle('locked', !status.open);
+    if (!status.open) {
+      n.classList.add('bad'); n.hidden = false;
+      n.innerHTML = '<span><b>Голосование закрыто.</b> Спасибо всем, кто голосовал — итоги объявим со сцены.</span>';
+    } else if (me.sent && dirty) {
+      n.hidden = false;
+      n.innerHTML = '<span>Вы изменили выбор после отправки. Не забудьте отправить заново.</span><button class="btn btn--fill btn--sm" type="button" data-send>Отправить изменения</button>';
+    } else if (me.sent) {
+      n.hidden = false;
+      n.innerHTML = '<span>Ваш голос принят' + (me.name ? ', ' + esc(me.name.split(' ')[0]) : '') + '. До закрытия голосования его можно изменить.</span><span class="c-act" style="width:34px;height:34px;background:var(--gold);color:var(--bg)">' + ICON_OK + '</span>';
+    } else n.hidden = true;
+    var s = $('[data-send]', n); if (s) s.addEventListener('click', openSubmit);
+  }
+
+  /* ══════════ модальные окна ══════════ */
+  var modal = null, lastFocus = null;
+  function openModal(inner, onClose) {
+    closeModal(true);
+    lastFocus = document.activeElement;
+    var m = el('div', 'aw-modal'); m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+    var wrapper = el('div', 'aw aw-sub');
+    var sheet = el('div', 'sheet'); sheet.innerHTML = inner;
+    var x = el('button', 'x', ICON_X); x.type = 'button'; x.setAttribute('aria-label', 'Закрыть'); x.addEventListener('click', function () { closeModal(); });
+    sheet.appendChild(x);
+    wrapper.appendChild(sheet); m.appendChild(wrapper);
+    m.addEventListener('mousedown', function (e) { if (e.target === m) closeModal(); });
+    m._onClose = onClose;
+    document.body.appendChild(m); modal = m;
+    document.documentElement.style.overflow = 'hidden';
+    return sheet;
+  }
+  function closeModal(instant) {
+    if (!modal) return;
+    var m = modal; modal = null;
+    if (m._onClose) m._onClose();
+    document.documentElement.style.overflow = '';
+    if (instant) m.remove(); else { m.classList.add('out'); setTimeout(function () { m.remove(); }, 240); }
+    if (lastFocus && lastFocus.focus && !instant) lastFocus.focus({ preventScroll: true });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!modal) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+    if (e.key === 'Tab') { // ловушка фокуса
+      var f = $$('button:not([disabled]), input, textarea, [href]', modal).filter(function (x) { return x.offsetParent !== null; });
+      if (!f.length) return;
+      var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+
+  /* ── окно номинации ── */
+  function suggestions(q, exclude) {
+    if (!CONFIG.people.length) return [];
+    var k = norm(q);
+    return CONFIG.people.filter(function (p) { var pn = norm(p); return pn !== k && pn !== norm(exclude) && (!k || pn.indexOf(k) !== -1 || pn.split(' ').some(function (w) { return w.indexOf(k) === 0; })); }).slice(0, k ? 6 : 8);
+  }
+  function openSheet(i) {
+    var n = NOMS[i], d = draft[n.id] || { n: '', w: '' };
+    var parts = n.duo ? String(d.n || '').split(/\s+&\s+/) : [d.n || ''];
+    var dots = NOMS.map(function (x, j) { return '<button type="button" data-j="' + j + '" class="' + (pickText(x) ? 'f ' : '') + (j === i ? 'cur' : '') + '" aria-label="Номинация ' + x.no + (j === i ? ' (текущая)' : '') + '"></button>'; }).join('');
+    var nameField = n.duo
+      ? '<div class="field"><span>Кто этот дуэт?</span><div class="duo"><input class="inp" id="aw-n1" maxlength="38" autocomplete="off" placeholder="Первое имя" value="' + esc(parts[0] || '') + '"><b aria-hidden="true">&amp;</b><input class="inp" id="aw-n2" maxlength="38" autocomplete="off" placeholder="Второе имя" value="' + esc(parts[1] || '') + '"></div><div class="chips" id="aw-chips"></div></div>'
+      : '<label class="field"><span>Кому вручаем?</span><input class="inp" id="aw-n1" maxlength="80" autocomplete="off" placeholder="Имя и фамилия" value="' + esc(parts[0]) + '"></label><div class="chips" id="aw-chips"></div>';
+    var sheet = openModal(
+      '<div class="s-dots" role="group" aria-label="Номинации">' + dots + '</div>' +
+      '<p class="s-no">Номинация № ' + n.no + ' из ' + NOMS.length + '</p>' +
+      '<h2 class="s-title" id="aw-s-title">' + esc(n.title) + '</h2>' +
+      '<p class="s-desc">' + esc(n.desc) + '</p>' +
+      nameField +
+      '<label class="field"><span>Почему? <em>— необязательно, лучшие слова можем зачитать на сцене</em></span><textarea class="inp" id="aw-why" maxlength="280" placeholder="Пара слов о человеке">' + esc(d.w || '') + '</textarea></label>' +
+      '<div class="s-actions"><div>' +
+        (i > 0 ? '<button class="txt-btn" type="button" id="aw-prev">← Назад</button>' : '') +
+        '<button class="txt-btn" type="button" id="aw-clear"' + (pickText(n) ? '' : ' hidden') + '>Очистить</button>' +
+      '</div><button class="btn btn--fill" type="button" id="aw-next">' + (i < NOMS.length - 1 ? 'Дальше' : 'Готово') + ' <span class="arr" aria-hidden="true">→</span></button></div>' +
+      '<p class="kbd">Enter — сохранить и дальше · Esc — закрыть</p>',
+      function () { commit(); }
+    );
+    sheet.parentNode.parentNode.setAttribute('aria-labelledby', 'aw-s-title');
+    var n1 = $('#aw-n1', sheet), n2 = $('#aw-n2', sheet), why = $('#aw-why', sheet), chips = $('#aw-chips', sheet);
+    var active = n1;
+    function value() { return n.duo ? [clean(n1.value), clean(n2.value)].filter(Boolean).join(' & ') : clean(n1.value); }
+    function commit() {
+      var v = value(), w = clean(why.value);
+      var before = JSON.stringify(draft[n.id] || null);
+      if (v.length >= 2) draft[n.id] = { n: v, w: w }; else delete draft[n.id];
+      if (JSON.stringify(draft[n.id] || null) !== before && me.sent) setDirty(true);
+      saveDraft(); updateCards();
+    }
+    function renderChips() {
+      var list = suggestions(active.value, n.duo ? (active === n1 ? n2.value : n1.value) : '');
+      chips.innerHTML = list.map(function (p) { return '<button type="button" class="chip">' + esc(p) + '</button>'; }).join('');
+      $$('.chip', chips).forEach(function (c) { c.addEventListener('click', function () {
+        active.value = c.textContent;
+        if (n.duo && active === n1 && !n2.value) { active = n2; n2.focus(); } else why.focus();
+        renderChips();
+      }); });
+    }
+    [n1, n2].forEach(function (inp) {
+      if (!inp) return;
+      inp.addEventListener('focus', function () { active = inp; renderChips(); });
+      inp.addEventListener('input', function () { inp.classList.remove('err'); renderChips(); $('#aw-clear', sheet).hidden = !value(); });
+    });
+    function go(j) { commit(); modal._onClose = null; if (j >= 0 && j < NOMS.length) openSheet(j); else { closeModal(); afterLast(); } }
+    $('#aw-next', sheet).addEventListener('click', function () {
+      var v = value();
+      if (v && v.replace(/&/g, '').trim().length < 2) { n1.classList.add('err'); return; }
+      if (n.duo && (clean(n1.value) ? !clean(n2.value) : !!clean(n2.value))) { (clean(n1.value) ? n2 : n1).classList.add('err'); toast('Для дуэта нужны оба имени'); return; }
+      go(i + 1);
+    });
+    var prev = $('#aw-prev', sheet); if (prev) prev.addEventListener('click', function () { go(i - 1); });
+    $('#aw-clear', sheet).addEventListener('click', function () { n1.value = ''; if (n2) n2.value = ''; why.value = ''; renderChips(); n1.focus(); this.hidden = true; });
+    $$('.s-dots button', sheet).forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.j); }); });
+    sheet.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey && e.target.tagName !== 'BUTTON') { e.preventDefault(); $('#aw-next', sheet).click(); }
+    });
+    setTimeout(function () { (n.duo && n1.value && !n2.value ? n2 : n1).focus({ preventScroll: true }); }, reduce ? 0 : 120);
+    if (!('ontouchstart' in window)) renderChips();
+  }
+  function afterLast() {
+    if (filled()) openSubmit();
+  }
+
+  /* ── отправка ── */
+  function openSubmit() {
+    if (!status.open) { toast(ERR.closed); return; }
+    var f = filled();
+    if (!f) { toast(ERR.empty); return; }
+    var sum = NOMS.filter(function (n) { return pickText(n); }).map(function (n) { return '<li><span>' + esc(n.title) + '</span><b>' + esc(pickText(n)) + '</b></li>'; }).join('');
+    var sheet = openModal(
+      '<p class="s-no">Последний штрих</p>' +
+      '<h2 class="s-title" id="aw-s-title">Запечатать голос</h2>' +
+      '<p class="s-desc">' + f + ' ' + plural(f, 'номинация', 'номинации', 'номинаций') + ' из ' + NOMS.length + '. Имя видят только организаторы — чтобы один человек голосовал один раз.</p>' +
+      '<form id="aw-sub" novalidate>' +
+        '<label class="field"><span>Ваше имя и фамилия</span><input class="inp" id="aw-me" maxlength="80" autocomplete="name" required value="' + esc(me.name) + '" placeholder="Как вас зовут?"></label>' +
+        (status.needs_code ? '<label class="field"><span>Кодовое слово <em>— его объявляют организаторы</em></span><input class="inp" id="aw-code-in" maxlength="40" autocomplete="off" value="' + esc(me.code || '') + '"></label>' : '') +
+        '<ul class="sum">' + sum + '</ul>' +
+        '<p class="err-msg" id="aw-sub-err" role="alert" hidden></p>' +
+        '<div class="s-actions"><button class="txt-btn" type="button" id="aw-back">← Изменить выбор</button><button class="btn btn--fill" type="submit" id="aw-sub-btn">' + (me.sent ? 'Обновить голос' : 'Отправить голос') + ' <span class="arr" aria-hidden="true">→</span></button></div>' +
+      '</form>'
+    );
+    sheet.parentNode.parentNode.setAttribute('aria-labelledby', 'aw-s-title');
+    var name = $('#aw-me', sheet), code = $('#aw-code-in', sheet), err = $('#aw-sub-err', sheet), btn = $('#aw-sub-btn', sheet);
+    setTimeout(function () { (name.value ? (code || btn) : name).focus({ preventScroll: true }); }, 120);
+    $('#aw-back', sheet).addEventListener('click', function () {
+      closeModal(true);
+      var first = NOMS.findIndex(function (n) { return !pickText(n); });
+      openSheet(first < 0 ? 0 : first);
+    });
+    $('#aw-sub', sheet).addEventListener('submit', function (e) {
+      e.preventDefault(); err.hidden = true;
+      var nm = clean(name.value);
+      if (nm.length < 2) { name.classList.add('err'); name.focus(); err.textContent = ERR.no_name; err.hidden = false; return; }
+      if (code && !clean(code.value)) { code.classList.add('err'); code.focus(); return; }
+      var picks = {};
+      NOMS.forEach(function (n) { if (pickText(n)) picks[n.id] = { n: clean(draft[n.id].n), w: clean(draft[n.id].w) }; });
+      btn.disabled = true; btn.innerHTML = 'Отправляем…';
+      rpc('ab36_vote', { p_voter: voter, p_name: nm, p_code: code ? clean(code.value) : '', p_picks: picks }).then(function (r) {
+        me.name = nm; me.sent = true; if (code) me.code = clean(code.value); saveMe(); setDirty(false);
+        if (r && r.ballots != null) { status.ballots = r.ballots; renderStatus(); }
+        updateCards(); showSent();
+      }, function (ex) {
+        btn.disabled = false; btn.innerHTML = (me.sent ? 'Обновить голос' : 'Отправить голос') + ' <span class="arr" aria-hidden="true">→</span>';
+        err.textContent = errText(ex); err.hidden = false;
+        if (ex.message === 'bad_code' && code) { code.classList.add('err'); code.focus(); }
+        if (ex.message === 'closed') { status.open = false; renderStatus(); updateCards(); }
+      });
+    });
+  }
+  function showSent() {
+    var first = me.name.split(' ')[0];
+    var sheet = openModal(
+      '<div class="sent">' +
+        '<div class="env" aria-hidden="true"><div class="env-back"></div><div class="env-card">Awards</div><div class="env-front"></div><div class="env-flap"></div><div class="env-seal">36</div></div>' +
+        '<h2 id="aw-s-title">Голос принят</h2>' +
+        '<p>Спасибо, ' + esc(first) + '! Конверт запечатан — вскроем его на AIESEC Birthday ' + esc(CONFIG.eventDate) + '. До закрытия голосования выбор можно изменить.</p>' +
+        '<div class="s-actions"><button class="btn btn--fill" type="button" id="aw-ok">Отлично</button>' + (CONFIG.siteUrl ? '<a class="txt-btn" href="' + esc(CONFIG.siteUrl) + '">Сайт вечера →</a>' : '') + '</div>' +
+      '</div>'
+    );
+    sheet.parentNode.parentNode.setAttribute('aria-labelledby', 'aw-s-title');
+    $('#aw-ok', sheet).addEventListener('click', function () { closeModal(); });
+    setTimeout(function () { $('#aw-ok', sheet).focus({ preventScroll: true }); }, 100);
+    setTimeout(function () { confetti(1.0); }, reduce ? 0 : 1700);
+  }
+
+  $$('[data-start]').forEach(function (b) { b.addEventListener('click', function () {
+    if (!status.open) { $('#aw-noms').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); return; }
+    var first = NOMS.findIndex(function (n) { return !pickText(n); });
+    if (first < 0) openSubmit(); else openSheet(first);
+  }); });
+  $('#aw-send').addEventListener('click', openSubmit);
+
+  /* ══════════ статус и таймер ══════════ */
+  function renderStatus() {
+    var st = $('#aw-state');
+    st.textContent = status.open ? 'открыто' : 'закрыто';
+    st.classList.toggle('off', !status.open);
+    $('#aw-count').textContent = status.ballots == null ? '—' : status.ballots + ' ' + plural(status.ballots, 'человек', 'человека', 'человек');
+    tick();
+  }
+  function tick() {
+    var left = $('#aw-left'), lbl = $('#aw-left-l');
+    var end = status.closes_at ? Date.parse(status.closes_at) : NaN;
+    if (!status.open || isNaN(end)) {
+      lbl.textContent = status.open ? 'Срок' : 'Итоги'; left.textContent = status.open ? 'до церемонии' : 'на церемонии'; return;
+    }
+    var s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+    if (!s) { status.open = false; renderStatus(); updateCards(); return; }
+    var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+    lbl.textContent = 'До закрытия';
+    left.textContent = d ? d + ' д ' + pad(h) + ' ч ' + pad(m) + ' мин' : pad(h) + ':' + pad(m) + ':' + pad(sec);
+  }
+  function loadStatus() {
+    return rpc('ab36_status').then(function (s) { if (s) { status = s; renderStatus(); updateCards(); } }, function () { renderStatus(); });
+  }
+
+  /* ══════════ КОНФЕТТИ ══════════ */
+  function confetti(power, colors) {
+    if (reduce) return;
+    var c = el('canvas', 'confetti'); root.appendChild(c);
+    var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W, H;
+    function size() { W = c.width = innerWidth * dpr; H = c.height = innerHeight * dpr; }
+    size();
+    var pal = colors || ['#ead7a8', '#cbb07a', '#fff4d6', '#c41e34', '#b6cdfa', '#cdb3ff'];
+    var N = Math.round(160 * (power || 1)), P = [];
+    for (var i = 0; i < N; i++) {
+      var side = i % 2 ? 1 : -1;
+      P.push({ x: side < 0 ? -10 : W + 10, y: H * (0.55 + Math.random() * 0.3), vx: side * -(6 + Math.random() * 10) * dpr, vy: -(10 + Math.random() * 12) * dpr, w: (5 + Math.random() * 7) * dpr, h: (8 + Math.random() * 10) * dpr, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3, col: pal[i % pal.length], t: Math.random() * 6 });
+    }
+    var t0 = performance.now();
+    (function loop(now) {
+      var dt = Math.min(2, (now - (loop.p || now)) / 16.7); loop.p = now;
+      ctx.clearRect(0, 0, W, H);
+      P.forEach(function (p) {
+        p.vy += 0.32 * dpr * dt; p.vx *= Math.pow(0.985, dt); p.vy *= Math.pow(0.99, dt);
+        p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt; p.t += 0.1 * dt;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(1, Math.cos(p.t));
+        ctx.fillStyle = p.col; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+      });
+      if (now - t0 < 5200) requestAnimationFrame(loop); else c.remove();
+    })(t0);
+  }
+
+  /* ══════════ ОРГАНИЗАТОРЫ ══════════ */
+  var KEY = sess.get('aw36-key'), DATA = null, refreshT = 0;
+  function winners(r) {
+    if (!r || !r.list || !r.list.length) return [];
+    var top = r.list[0].votes; return r.list.filter(function (x) { return x.votes === top; });
+  }
+  function loadResults() {
+    return rpc('ab36_results', { p_key: KEY }).then(function (d) { DATA = d; return d; });
+  }
+  function renderAdmin() {
+    var d = DATA; if (!d) return;
+    var votes = 0; Object.keys(d.noms || {}).forEach(function (k) { votes += d.noms[k].total; });
+    $('#aw-s-ballots').textContent = d.ballots;
+    $('#aw-s-votes').textContent = votes;
+    $('#aw-s-state').textContent = d.status.open ? 'Открыто' : 'Закрыто';
+    $('#aw-toggle').textContent = d.status.open ? 'Закрыть голосование' : 'Открыть голосование';
+    if (document.activeElement !== $('#aw-code')) $('#aw-code').value = d.code || '';
+    $('#aw-res').innerHTML = NOMS.map(function (n) {
+      var r = d.noms[n.id], list = r ? r.list : [], max = list.length ? list[0].votes : 1, w = winners(r);
+      var tie = w.length > 1;
+      var rows = list.slice(0, 8).map(function (x) {
+        return '<li class="' + (x.votes === max ? 'win' : '') + '"><span class="nm">' + esc(x.name) + '</span><span class="vt">' + x.votes + '</span>' +
+          '<span class="bar"><i style="width:' + (x.votes / max * 100) + '%"></i></span>' +
+          (x.why && x.why.length ? '<details><summary>Почему — ' + x.why.length + '</summary>' + x.why.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</details>' : '') + '</li>';
+      }).join('');
+      return '<article class="rc"><h3><small>№ ' + n.no + '</small>' + esc(n.title) + '</h3>' +
+        '<p class="meta">' + (r ? r.total + ' ' + plural(r.total, 'голос', 'голоса', 'голосов') + ' · ' + list.length + ' ' + plural(list.length, 'кандидат', 'кандидата', 'кандидатов') + (tie ? ' · <b style="color:#ffb36b">ничья</b>' : '') : 'пока нет голосов') + '</p>' +
+        (rows ? '<ul class="rows">' + rows + '</ul>' : '<p class="empty">Ждём первые голоса</p>') +
+        (list.length > 8 ? '<p class="more">и ещё ' + (list.length - 8) + ' — в CSV</p>' : '') + '</article>';
+    }).join('');
+    var seen = {};
+    d.voters.forEach(function (v) { var k = norm(v.name); seen[k] = (seen[k] || 0) + 1; });
+    $('#aw-voters').innerHTML = d.voters.map(function (v) {
+      var t = new Date(v.at);
+      return '<li><b class="' + (seen[norm(v.name)] > 1 ? 'dup' : '') + '" style="font-weight:400">' + esc(v.name) + '</b><span>' + v.n + ' ' + plural(v.n, 'номинация', 'номинации', 'номинаций') + ' · ' + pad(t.getDate()) + '.' + pad(t.getMonth() + 1) + ' ' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + '</span><button type="button" data-del="' + esc(v.id) + '" aria-label="Удалить бюллетень ' + esc(v.name) + '">×</button></li>';
+    }).join('') || '<li><span>Пока никто не проголосовал</span></li>';
+    $$('[data-del]').forEach(function (b) { b.addEventListener('click', function () {
+      if (!confirm('Удалить бюллетень «' + b.parentNode.querySelector('b').textContent + '»? Это нельзя отменить.')) return;
+      rpc('ab36_delete', { p_key: KEY, p_voter: b.dataset.del }).then(refreshAdmin, function (e) { toast(errText(e)); });
+    }); });
+  }
+  function refreshAdmin() { return loadResults().then(renderAdmin, function (e) { if (e.message === 'bad_key') logout(); else toast(errText(e)); }); }
+  function showBoard() {
+    $('#aw-login').hidden = true; $('#aw-board').hidden = false; renderAdmin();
+    clearInterval(refreshT); refreshT = setInterval(function () { if (!document.hidden && route() === 'admin') refreshAdmin(); }, 15000);
+  }
+  function logout() { KEY = ''; sess.set('aw36-key', ''); DATA = null; $('#aw-board').hidden = true; $('#aw-login').hidden = false; clearInterval(refreshT); }
+  $('#aw-login-f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var k = $('#aw-key').value, err = $('#aw-login-err'), btn = $('button', this);
+    err.hidden = true; btn.disabled = true;
+    KEY = k;
+    loadResults().then(function () { sess.set('aw36-key', k); btn.disabled = false; showBoard(); }, function (ex) {
+      btn.disabled = false; KEY = ''; err.textContent = errText(ex); err.hidden = false; $('#aw-key').select();
+    });
+  });
+  $('#aw-logout').addEventListener('click', logout);
+  $('#aw-refresh').addEventListener('click', function () { refreshAdmin().then(function () { toast('Обновлено'); }); });
+  $('#aw-toggle').addEventListener('click', function () {
+    var open = !DATA.status.open;
+    if (!open && !confirm('Закрыть голосование? Новые голоса и изменения не будут приниматься.')) return;
+    rpc('ab36_admin', open ? { p_key: KEY, p_open: true, p_clear_closes: true } : { p_key: KEY, p_open: false }).then(function () { toast(open ? 'Голосование открыто' : 'Голосование закрыто'); refreshAdmin(); }, function (e) { toast(errText(e)); });
+  });
+  $('#aw-code-f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    rpc('ab36_admin', { p_key: KEY, p_code: $('#aw-code').value }).then(function () { toast($('#aw-code').value.trim() ? 'Кодовое слово сохранено' : 'Голосование без кода'); refreshAdmin(); }, function (ex) { toast(errText(ex)); });
+  });
+  $('#aw-csv').addEventListener('click', function () {
+    if (!DATA) return;
+    var rows = [['№', 'Номинация', 'Кандидат', 'Голосов', 'Почему']];
+    NOMS.forEach(function (n) { var r = DATA.noms[n.id]; (r ? r.list : []).forEach(function (x) { rows.push([n.no, n.title, x.name, x.votes, (x.why || []).join(' | ')]); }); });
+    var csv = '﻿' + rows.map(function (r) { return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'aiesec-awards-36.csv'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('#aw-go-show').addEventListener('click', function () { location.hash = 'show'; });
+
+  /* ══════════ ЦЕРЕМОНИЯ ══════════ */
+  var stage = $('#aw-stage'), slideEl = $('#aw-slide'), SH = { i: 0, steps: [], showVotes: CONFIG.showVotes, nominees: CONFIG.nomineesOnStage }, idleT;
+  function buildSteps() {
+    var s = [{ k: 'intro' }];
+    NOMS.forEach(function (n) {
+      var r = DATA && DATA.noms[n.id];
+      if (!r || !r.list.length) return;
+      s.push({ k: 'title', n: n });
+      if (SH.nominees > 0) s.push({ k: 'noms', n: n });
+      s.push({ k: 'env', n: n });
+      s.push({ k: 'win', n: n });
+    });
+    s.push({ k: 'end' });
+    SH.steps = s;
+  }
+  function renderSlide() {
+    var st = SH.steps[SH.i]; if (!st) return;
+    var n = st.n, r = n && DATA.noms[n.id], h = '';
+    stage.classList.toggle('open', st.k !== 'intro');
+    if (st.k === 'intro') h = '<p class="sl-k">AIESEC in Almaty · 36 лет</p><p class="sl-s">Awards</p><p class="sl-d">Церемония вручения · ' + esc(CONFIG.eventDate) + '</p>';
+    else if (st.k === 'title') h = '<p class="sl-k">Номинация № ' + n.no + '</p><h2 class="sl-t">' + esc(n.title) + '</h2><p class="sl-d">' + esc(n.desc) + '</p>';
+    else if (st.k === 'noms') {
+      var top = shuffleStable(r.list.slice(0, SH.nominees), n.id);
+      h = '<p class="sl-k">' + esc(n.title) + '</p><h2 class="sl-t" style="font-size:clamp(34px,4.6vw,72px)">Номинанты</h2><ul class="noms">' + top.map(function (x, j) { return '<li style="animation-delay:' + (0.4 + j * 0.5) + 's">' + esc(x.name) + '</li>'; }).join('') + '</ul>';
+    } else if (st.k === 'env') h = '<p class="sl-k">' + esc(n.title) + '</p><h2 class="sl-t" style="font-size:clamp(34px,4.6vw,72px)">Статуэтку получает…</h2><div class="envelope-btn" aria-hidden="true"><div class="env"><div class="env-back"></div><div class="env-front"></div><div class="env-flap"></div><div class="env-seal">36</div></div></div>';
+    else if (st.k === 'win') {
+      var w = winners(r);
+      h = '<p class="sl-k">' + esc(n.title) + '</p><p class="winner">' + w.map(function (x) { return esc(x.name); }).join('<br><span style="font-size:.5em">и</span><br>') + '</p>' +
+        (SH.showVotes ? '<p class="votes-line">' + w[0].votes + ' ' + plural(w[0].votes, 'голос', 'голоса', 'голосов') + ' из ' + r.total + '</p>' : '');
+    } else if (st.k === 'end') h = '<p class="sl-k">AIESEC in Almaty · 1990 — 2026</p><p class="sl-s">Спасибо!</p><p class="sl-d">Поздравляем всех номинантов и победителей. С днём рождения, AIESEC!</p>';
+    slideEl.innerHTML = h;
+    $('#aw-prog').style.width = (SH.i / (SH.steps.length - 1) * 100) + '%';
+    if (st.k === 'win') { confetti(1.4); setTimeout(function () { if (SH.steps[SH.i] === st) confetti(0.8); }, 900); }
+    if (st.k === 'end') confetti(1.6);
+  }
+  function shuffleStable(a, seed) { // порядок номинантов не выдаёт победителя
+    var h = 0; for (var i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+    return a.map(function (x, j) { return { x: x, k: (h ^ (j * 2654435761)) >>> 0 }; }).sort(function (p, q) { return p.k - q.k; }).map(function (p) { return p.x; });
+  }
+  function shGo(d) { var j = Math.max(0, Math.min(SH.steps.length - 1, SH.i + d)); if (j !== SH.i) { SH.i = j; renderSlide(); } }
+  function startShow() {
+    if (!KEY) { location.hash = 'admin'; toast('Сначала войдите как организатор'); return; }
+    root.classList.add('show-mode');
+    var go = function () { buildSteps(); SH.i = 0; renderSlide(); };
+    (DATA ? Promise.resolve() : loadResults()).then(go, function (e) { toast(errText(e)); location.hash = 'admin'; });
+  }
+  stage.addEventListener('click', function (e) { if (e.target.closest('.sh-hud')) return; shGo(1); });
+  stage.addEventListener('mousemove', function () { stage.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(function () { stage.classList.add('idle'); }, 2500); });
+  $('#aw-sh-exit').addEventListener('click', function () { exitFs(); location.hash = 'admin'; });
+  function exitFs() { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); }
+  document.addEventListener('keydown', function (e) {
+    if (route() !== 'show' || modal) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === ' ' || k === 'PageDown' || k === 'Enter') { e.preventDefault(); shGo(1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); shGo(-1); }
+    else if (k === 'f' || k === 'F' || k === 'а' || k === 'А') { if (document.fullscreenElement) exitFs(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
+    else if (k === 'v' || k === 'V' || k === 'м' || k === 'М') { SH.showVotes = !SH.showVotes; toast(SH.showVotes ? 'Голоса показываются' : 'Голоса скрыты', 1200); if (SH.steps[SH.i].k === 'win') renderSlide(); }
+    else if (k === 'n' || k === 'N' || k === 'т' || k === 'Т') { var cur = SH.steps[SH.i]; SH.nominees = SH.nominees ? 0 : (CONFIG.nomineesOnStage || 3); buildSteps(); var j = SH.steps.findIndex(function (s) { return s.n === cur.n && (s.k === cur.k || (cur.k === 'noms' && s.k === 'env')); }); SH.i = Math.max(0, j); renderSlide(); toast(SH.nominees ? 'Номинанты показываются' : 'Без номинантов', 1200); }
+    else if (k === 'Escape' && !document.fullscreenElement) location.hash = 'admin';
+  });
+
+  /* ══════════ маршруты ══════════ */
+  function route() { var h = location.hash.replace('#', ''); return h === 'admin' || h === 'show' ? h : 'vote'; }
+  function applyRoute() {
+    var r = route();
+    closeModal(true);
+    $('#aw-vote').hidden = r !== 'vote';
+    $('#aw-admin').hidden = r !== 'admin';
+    $('#aw-show').hidden = r !== 'show';
+    nav.hidden = r === 'show';
+    root.classList.toggle('show-mode', r === 'show');
+    if (r !== 'show') stage.classList.remove('open');
+    if (r === 'admin') { DATA = null; if (KEY) refreshAdmin().then(function () { if (DATA) showBoard(); }); else logout(); setTimeout(function () { var k = $('#aw-key'); if (!KEY && k) k.focus(); }, 50); }
+    if (r === 'show') startShow();
+    window.scrollTo(0, 0); onScroll();
+  }
+  window.addEventListener('hashchange', applyRoute);
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ══════════ старт ══════════ */
+  if (!LIVE) setTimeout(function () { if (route() === 'vote') toast('Демо-режим: голоса сохраняются только в этом браузере', 3800); }, 900);
+  renderGrid(); renderStatus(); applyRoute();
+  loadStatus();
+  // восстановить отправленный бюллетень (если черновик пуст, например на новом браузере с тем же id)
+  if (me.sent && !Object.keys(draft).length) rpc('ab36_my', { p_voter: voter }).then(function (b) { if (b && b.picks) { draft = b.picks; saveDraft(); updateCards(); } }, function () {});
+  setInterval(tick, 1000);
+  setInterval(function () { if (!document.hidden && route() === 'vote') loadStatus(); }, 30000);
+})();
+</script>
+<!-- ═══════════ AIESEC Awards · 36 — конец блока ═══════════ -->
+</body>
+</html>
