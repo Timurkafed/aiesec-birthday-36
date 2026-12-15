@@ -79,6 +79,7 @@ html, body { background: #080a14; color-scheme: dark; margin: 0; }
 .aw .beam { position: absolute; z-index: -1; top: -20%; left: 58%; width: 46vw; height: 140%; pointer-events: none; background: conic-gradient(from 180deg at 50% 0%, transparent 168deg, rgba(234, 215, 168, 0.12) 180deg, transparent 192deg); filter: blur(6px); transform-origin: 50% 0; animation: aw-beam 9s ease-in-out infinite alternate; }
 @keyframes aw-beam { from { transform: rotate(-9deg); } to { transform: rotate(7deg); } }
 .aw .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
+.aw .hero-grid > * { min-width: 0; }
 .aw .kicker { display: inline-flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold-hi); }
 .aw .kicker::before { content: ""; width: 34px; height: 1px; background: currentColor; opacity: .7; }
 .aw .h-title { margin-top: 22px; line-height: 1; }
@@ -199,6 +200,7 @@ html, body { background: #080a14; color-scheme: dark; margin: 0; }
 .aw .chip { height: 34px; padding: 0 14px; border-radius: 99px; font-size: 13.5px; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); transition: background-color .2s, color .2s, box-shadow .2s; }
 .aw .chip:hover { background: var(--gold); color: var(--bg); box-shadow: none; }
 .aw .s-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 30px; }
+.aw .s-actions > div:empty { display: none; }
 .aw .s-actions > div { display: flex; gap: 6px 18px; flex-wrap: wrap; }
 .aw .kbd { margin-top: 18px; font-size: 12px; color: var(--ink-4); }
 .aw .kbd kbd { padding: 1px 6px; border-radius: 4px; font: inherit; box-shadow: inset 0 0 0 1px var(--line-2); }
@@ -322,7 +324,8 @@ html, body { background: #080a14; color-scheme: dark; margin: 0; }
   .aw .nav-r a.hide-m { display: none; }
 }
 @media (max-width: 560px) {
-  .aw .h-title .s { font-size: 31vw; }
+  .aw .medal { display: none; }
+  .aw .h-title .s { font-size: 28vw; }
   .aw .h-meta { gap: 12px 26px; padding: 14px 18px; }
   .aw .card { min-height: 0; padding: 22px 20px 18px; }
   .aw .c-title { margin-top: 18px; }
@@ -349,9 +352,10 @@ html, body { background: #080a14; color-scheme: dark; margin: 0; }
   <header class="nav" id="aw-nav">
     <a class="logo" href="#" aria-label="AIESEC Awards 36 — к началу"><span>AIESEC</span><i></i><b>36</b></a>
     <nav class="nav-r" aria-label="Разделы">
-      <a href="#aw-noms" class="hide-m" data-scroll>Номинации</a>
+      <a href="#" id="aw-back-vote" hidden>← К голосованию</a>
+      <a href="#aw-noms" class="hide-m vote-only" data-scroll>Номинации</a>
       <a href="" id="aw-site" class="hide-m" hidden>Сайт вечера</a>
-      <button class="btn btn--sm" type="button" data-start>Голосовать</button>
+      <button class="btn btn--sm vote-only" type="button" data-start>Голосовать</button>
     </nav>
   </header>
 
@@ -479,8 +483,8 @@ html, body { background: #080a14; color-scheme: dark; margin: 0; }
   /* ══════════ CONFIG — меняйте здесь ══════════ */
   var CONFIG = {
     // База голосов (Supabase). Пусто — демо-режим: голоса хранятся только в этом браузере (пароль организатора: demo)
-    supabaseUrl: '',
-    supabaseKey: '',          // publishable / anon ключ (его можно показывать, голоса он не раскрывает)
+    supabaseUrl: 'https://mloqcfppjcuxdgqhwfid.supabase.co',
+    supabaseKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1sb3FjZnBwamN1eGRncWh3ZmlkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njk0NDQ2OTUsImV4cCI6MjA4NTAyMDY5NX0.hRy9ITynoYWRUFuBxrg6K4Y9YY6WY7eTED4dUbcYFd8',          // publishable / anon ключ (его можно показывать, голоса он не раскрывает)
     closesAt: '2026-12-19T20:30:00+05:00', // запасной срок, если база недоступна; настоящий хранится в базе
     eventDate: '19 декабря',
     siteUrl: '',              // ссылка на сайт вечера (кнопка «Сайт вечера»); пусто — кнопки нет
@@ -548,7 +552,7 @@ html, body { background: #080a14; color-scheme: dark; margin: 0; }
   }
 
   /* ══════════ API: Supabase или демо ══════════ */
-  var LIVE = !!(CONFIG.supabaseUrl && CONFIG.supabaseKey);
+  var LIVE = !!(CONFIG.supabaseUrl && CONFIG.supabaseKey) && !/[?&]demo\b/.test(location.search);
   var ERR = {
     closed: 'Голосование уже закрыто.',
     bad_code: 'Неверное кодовое слово. Его объявляют организаторы.',
@@ -607,7 +611,7 @@ html, body { background: #080a14; color-scheme: dark; margin: 0; }
             var p = b.picks[k], key = norm(p.n); if (!key) return;
             var nm = noms[k] || (noms[k] = { total: 0, map: {} });
             var g = nm.map[key] || (nm.map[key] = { name: clean(p.n), votes: 0, why: [] });
-            g.votes++; nm.total++; if (p.w) g.why.push(p.w);
+            g.votes++; nm.total++; if (p.w) g.why.push(p.w); if (/^[a-zа-яё]/.test(g.name) && /^[A-ZА-ЯЁ]/.test(clean(p.n))) g.name = clean(p.n);
           });
         });
         Object.keys(noms).forEach(function (k) {
@@ -1094,6 +1098,8 @@ html, body { background: #080a14; color-scheme: dark; margin: 0; }
     $('#aw-admin').hidden = r !== 'admin';
     $('#aw-show').hidden = r !== 'show';
     nav.hidden = r === 'show';
+    $$('.vote-only', nav).forEach(function (x) { x.hidden = r !== 'vote'; });
+    $('#aw-back-vote').hidden = r === 'vote';
     root.classList.toggle('show-mode', r === 'show');
     if (r !== 'show') stage.classList.remove('open');
     if (r === 'admin') { DATA = null; if (KEY) refreshAdmin().then(function () { if (DATA) showBoard(); }); else logout(); setTimeout(function () { var k = $('#aw-key'); if (!KEY && k) k.focus(); }, 50); }

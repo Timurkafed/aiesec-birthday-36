@@ -118,7 +118,7 @@ begin
     from public.ab36_ballots b, jsonb_each(b.picks) e
   ), g as (
     select nom, public.ab36_norm(nm) as k,
-           mode() within group (order by nm) as name,
+           (array_agg(nm order by (left(nm, 1) <> lower(left(nm, 1))) desc, nm))[1] as name,  -- с заглавной буквы, если есть
            count(*) as votes,
            coalesce(jsonb_agg(why) filter (where why is not null), '[]'::jsonb) as why
     from p group by nom, public.ab36_norm(nm)
